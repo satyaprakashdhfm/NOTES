@@ -2,17 +2,91 @@
 
 ## Index
 
-1. [short](#short)
-2. [Unix Commands & Bash Scripting](#unix-commands-bash-scripting)
-3. [Vagrant with Server Setups](#vagrant-with-server-setups)
-4. [Jenkins Core Working Guide](#jenkins-core-working-guide)
-5. [GitHub Actions Core Working Guide](#github-actions-core-working-guide)
-6. [Terraform Core Working Guide](#terraform-core-working-guide)
-7. [Ansible Core Working Guide](#ansible-core-working-guide)
+- [1. short](#short)
+- [2. Unix Commands & Bash Scripting](#unix-commands-bash-scripting)
+- [3. Vagrant with Server Setups](#vagrant-with-server-setups)
+- [4. Jenkins Core Working Guide](#jenkins-core-working-guide)
+  - [4.1 Core Vocabulary](#core-vocabulary)
+  - [4.2 Pipeline Structure](#pipeline-structure)
+  - [4.3 Agent Block](#agent-block)
+  - [4.4 Environment Block](#environment-block)
+  - [4.5 Stages Block](#stages-block)
+  - [4.6 Steps](#steps)
+  - [4.7 When Conditions](#when-conditions)
+  - [4.8 Parallel Stages](#parallel-stages)
+  - [4.9 Script Block](#script-block)
+  - [4.10 Post Block](#post-block)
+  - [4.11 File Operations](#file-operations)
+  - [4.12 Credentials](#credentials)
+  - [4.13 Built-in Variables](#built-in-variables)
+  - [4.14 Docker in Pipeline](#docker-in-pipeline)
+  - [4.15 Complete Example](#complete-example)
+  - [4.16 Common Patterns](#common-patterns)
+- [5. GitHub Actions Core Working Guide](#github-actions-core-working-guide)
+  - [5.1 Core Vocabulary](#core-vocabulary-2)
+  - [5.2 Workflow Structure](#workflow-structure)
+  - [5.3 Workflow File Location](#workflow-file-location)
+  - [5.4 Events (Triggers)](#events-triggers)
+  - [5.5 Jobs](#jobs)
+  - [5.6 Runners](#runners)
+  - [5.7 Steps](#steps-2)
+  - [5.8 Actions (uses)](#actions-uses)
+  - [5.9 Environment Variables](#environment-variables)
+  - [5.10 Secrets](#secrets)
+  - [5.11 Conditions](#conditions)
+  - [5.12 Matrix Strategy](#matrix-strategy)
+  - [5.13 Outputs](#outputs)
+  - [5.14 Artifacts](#artifacts)
+  - [5.15 Context Variables](#context-variables)
+  - [5.16 Complete CI/CD Example](#complete-ci-cd-example)
+  - [5.17 Common Patterns](#common-patterns-2)
+  - [5.18 Reusable Workflows](#reusable-workflows)
+  - [5.19 Custom Actions](#custom-actions)
+  - [5.20 Debugging](#debugging)
+- [6. Terraform Core Working Guide](#terraform-core-working-guide)
+  - [6.1 Core Vocabulary](#core-vocabulary-3)
+  - [6.2 Configuration Language (HCL)](#configuration-language-hcl)
+  - [6.3 Core Workflow](#core-workflow)
+  - [6.4 Providers](#providers)
+  - [6.5 Resources](#resources)
+  - [6.6 Data Sources](#data-sources)
+  - [6.7 Variables](#variables)
+  - [6.8 Outputs](#outputs-2)
+  - [6.9 State File](#state-file)
+  - [6.10 Local Values](#local-values)
+  - [6.11 Resource Dependencies](#resource-dependencies)
+  - [6.12 Count and For Each](#count-and-for-each)
+  - [6.13 Conditionals](#conditionals)
+  - [6.14 Modules](#modules)
+  - [6.15 Functions](#functions)
+  - [6.16 Lifecycle Rules](#lifecycle-rules)
+  - [6.17 Complete Example](#complete-example-2)
+  - [6.18 Common Commands](#common-commands)
+  - [6.19 Best Practices](#best-practices)
+- [7. Ansible Core Working Guide](#ansible-core-working-guide)
+  - [7.1 Core Vocabulary](#core-vocabulary-4)
+  - [7.2 Basic Structure](#basic-structure)
+  - [7.3 Inventory](#inventory)
+  - [7.4 Playbook Structure](#playbook-structure)
+  - [7.5 Common Modules](#common-modules)
+  - [7.6 Variables](#variables-2)
+  - [7.7 Conditionals](#conditionals-2)
+  - [7.8 Loops](#loops)
+  - [7.9 Handlers](#handlers)
+  - [7.10 Facts](#facts)
+  - [7.11 Templates](#templates)
+  - [7.12 Roles](#roles)
+  - [7.13 Error Handling](#error-handling)
+  - [7.14 Complete Example](#complete-example-3)
+  - [7.15 Common Commands](#common-commands-2)
+  - [7.16 Ansible Vault](#ansible-vault)
+  - [7.17 Best Practices](#best-practices-2)
+
+---
 
 <a id="short"></a>
 
-# short:
+# 1. short:
 
 - unix commands & bash scripting
 - git
@@ -34,7 +108,7 @@
 
 <a id="unix-commands-bash-scripting"></a>
 
-# **Unix Commands & Bash Scripting**
+# 2. **Unix Commands & Bash Scripting**
 
 * **Basic Commands**: `ls`, `cd`, `pwd`, `cp`, `mv`, `rm`, `cat`, `grep`, `find`, `chmod`, `chown`, `ps`, `top`, `kill`, `df`, `du`.
 * **Process & Service Management**: `systemctl start/stop/restart/status`, `journalctl`, `netstat`, `ss`.
@@ -318,7 +392,7 @@ git log --stat                    # Commit details with file stats
 
 <a id="vagrant-with-server-setups"></a>
 
-# **Vagrant with Server Setups**
+# 3. **Vagrant with Server Setups**
 
 *Core Concept (IaC)*
 
@@ -393,11 +467,11 @@ git log --stat                    # Commit details with file stats
 
 <a id="jenkins-core-working-guide"></a>
 
-# Jenkins Core Working Guide
+# 4. Jenkins Core Working Guide
 
 <a id="core-vocabulary"></a>
 
-## Core Vocabulary
+## 4.1 Core Vocabulary
 
 **Pipeline**: Code-defined workflow (Jenkinsfile)
 **Job**: Unit of work that gets executed
@@ -410,7 +484,7 @@ git log --stat                    # Commit details with file stats
 
 <a id="pipeline-structure"></a>
 
-## Pipeline Structure
+## 4.2 Pipeline Structure
 
 ```groovy
 pipeline {
@@ -427,7 +501,7 @@ pipeline {
 
 <a id="agent-block"></a>
 
-## Agent Block
+## 4.3 Agent Block
 **What**: Specifies where pipeline runs
 
 ```groovy
@@ -439,7 +513,7 @@ agent { docker 'node:16' }   // Inside Docker container
 
 <a id="environment-block"></a>
 
-## Environment Block
+## 4.4 Environment Block
 **What**: Sets variables for entire pipeline
 
 ```groovy
@@ -452,7 +526,7 @@ environment {
 
 <a id="stages-block"></a>
 
-## Stages Block
+## 4.5 Stages Block
 **What**: Contains all pipeline stages
 
 ```groovy
@@ -472,7 +546,7 @@ stages {
 
 <a id="steps"></a>
 
-## Steps
+## 4.6 Steps
 **What**: Individual commands inside stage
 
 ```groovy
@@ -488,7 +562,7 @@ steps {
 
 <a id="when-conditions"></a>
 
-## When Conditions
+## 4.7 When Conditions
 **What**: Controls when stage executes
 
 ```groovy
@@ -503,7 +577,7 @@ when {
 
 <a id="parallel-stages"></a>
 
-## Parallel Stages
+## 4.8 Parallel Stages
 **What**: Run stages simultaneously
 
 ```groovy
@@ -521,7 +595,7 @@ stage('Tests') {
 
 <a id="script-block"></a>
 
-## Script Block
+## 4.9 Script Block
 **What**: Run Groovy code for complex logic
 
 ```groovy
@@ -536,7 +610,7 @@ script {
 
 <a id="post-block"></a>
 
-## Post Block
+## 4.10 Post Block
 **What**: Actions after pipeline completion
 
 ```groovy
@@ -555,7 +629,7 @@ post {
 
 <a id="file-operations"></a>
 
-## File Operations
+## 4.11 File Operations
 
 ```groovy
 // Read file
@@ -575,7 +649,7 @@ archiveArtifacts artifacts: 'dist/*.jar', fingerprint: true
 
 <a id="credentials"></a>
 
-## Credentials
+## 4.12 Credentials
 **What**: Secure access to passwords, keys, tokens
 
 ```groovy
@@ -595,7 +669,7 @@ environment {
 
 <a id="built-in-variables"></a>
 
-## Built-in Variables
+## 4.13 Built-in Variables
 
 ```groovy
 ${BUILD_NUMBER}     // Current build number
@@ -609,7 +683,7 @@ ${CHANGE_ID}       // Pull request number
 
 <a id="docker-in-pipeline"></a>
 
-## Docker in Pipeline
+## 4.14 Docker in Pipeline
 
 ```groovy
 stage('Docker Build') {
@@ -627,7 +701,7 @@ stage('Docker Build') {
 
 <a id="complete-example"></a>
 
-## Complete Example
+## 4.15 Complete Example
 
 ```groovy
 pipeline {
@@ -698,7 +772,7 @@ pipeline {
 
 <a id="common-patterns"></a>
 
-## Common Patterns
+## 4.16 Common Patterns
 
 **Multi-environment Deploy**:
 ```groovy
@@ -746,11 +820,11 @@ steps {
 
 <a id="github-actions-core-working-guide"></a>
 
-# GitHub Actions Core Working Guide
+# 5. GitHub Actions Core Working Guide
 
 <a id="core-vocabulary-2"></a>
 
-## Core Vocabulary
+## 5.1 Core Vocabulary
 
 **Workflow**: Automated process defined in YAML file
 **Action**: Reusable unit of code (pre-built or custom)
@@ -762,7 +836,7 @@ steps {
 
 <a id="workflow-structure"></a>
 
-## Workflow Structure
+## 5.2 Workflow Structure
 
 ```yaml
 name: CI/CD Pipeline
@@ -777,7 +851,7 @@ jobs:
 
 <a id="workflow-file-location"></a>
 
-## Workflow File Location
+## 5.3 Workflow File Location
 **What**: YAML files in `.github/workflows/` directory
 
 ```
@@ -790,7 +864,7 @@ jobs:
 
 <a id="events-triggers"></a>
 
-## Events (Triggers)
+## 5.4 Events (Triggers)
 **What**: What starts the workflow
 
 ```yaml
@@ -814,7 +888,7 @@ on:
 
 <a id="jobs"></a>
 
-## Jobs
+## 5.5 Jobs
 **What**: Collection of steps that run on same runner
 
 ```yaml
@@ -836,7 +910,7 @@ jobs:
 
 <a id="runners"></a>
 
-## Runners
+## 5.6 Runners
 **What**: Environment where jobs execute
 
 ```yaml
@@ -849,7 +923,7 @@ runs-on: [self-hosted, linux, x64]  # Labels
 
 <a id="steps-2"></a>
 
-## Steps
+## 5.7 Steps
 **What**: Individual tasks in a job
 
 ```yaml
@@ -872,7 +946,7 @@ steps:
 
 <a id="actions-uses"></a>
 
-## Actions (uses)
+## 5.8 Actions (uses)
 **What**: Reusable code blocks
 
 ```yaml
@@ -896,7 +970,7 @@ steps:
 
 <a id="environment-variables"></a>
 
-## Environment Variables
+## 5.9 Environment Variables
 **What**: Variables available to steps
 
 ```yaml
@@ -917,7 +991,7 @@ jobs:
 
 <a id="secrets"></a>
 
-## Secrets
+## 5.10 Secrets
 **What**: Encrypted variables for sensitive data
 
 ```yaml
@@ -931,7 +1005,7 @@ steps:
 
 <a id="conditions"></a>
 
-## Conditions
+## 5.11 Conditions
 **What**: Control when jobs/steps run
 
 ```yaml
@@ -952,7 +1026,7 @@ jobs:
 
 <a id="matrix-strategy"></a>
 
-## Matrix Strategy
+## 5.12 Matrix Strategy
 **What**: Run job with multiple configurations
 
 ```yaml
@@ -971,7 +1045,7 @@ jobs:
 
 <a id="outputs"></a>
 
-## Outputs
+## 5.13 Outputs
 **What**: Pass data between jobs/steps
 
 ```yaml
@@ -991,7 +1065,7 @@ jobs:
 
 <a id="artifacts"></a>
 
-## Artifacts
+## 5.14 Artifacts
 **What**: Files to persist between jobs or download
 
 ```yaml
@@ -1011,7 +1085,7 @@ steps:
 
 <a id="context-variables"></a>
 
-## Context Variables
+## 5.15 Context Variables
 **What**: Built-in information about workflow run
 
 ```yaml
@@ -1028,7 +1102,7 @@ steps:
 
 <a id="complete-ci-cd-example"></a>
 
-## Complete CI/CD Example
+## 5.16 Complete CI/CD Example
 
 ```yaml
 name: CI/CD Pipeline
@@ -1106,7 +1180,7 @@ jobs:
 
 <a id="common-patterns-2"></a>
 
-## Common Patterns
+## 5.17 Common Patterns
 
 **Branch-based Deploy**:
 ```yaml
@@ -1155,7 +1229,7 @@ steps:
 
 <a id="reusable-workflows"></a>
 
-## Reusable Workflows
+## 5.18 Reusable Workflows
 **What**: Share workflows across repositories
 
 ```yaml
@@ -1190,7 +1264,7 @@ jobs:
 
 <a id="custom-actions"></a>
 
-## Custom Actions
+## 5.19 Custom Actions
 **What**: Create your own reusable actions
 
 ```yaml
@@ -1208,7 +1282,7 @@ runs:
 
 <a id="debugging"></a>
 
-## Debugging
+## 5.20 Debugging
 **What**: Tools to troubleshoot workflows
 
 ```yaml
@@ -1249,11 +1323,11 @@ They're often used **together**, not as alternatives.
 
 <a id="terraform-core-working-guide"></a>
 
-# Terraform Core Working Guide
+# 6. Terraform Core Working Guide
 
 <a id="core-vocabulary-3"></a>
 
-## Core Vocabulary
+## 6.1 Core Vocabulary
 
 **Infrastructure as Code (IaC)**: Define infrastructure using code files
 **Resource**: Infrastructure component (VM, database, network)
@@ -1266,7 +1340,7 @@ They're often used **together**, not as alternatives.
 
 <a id="configuration-language-hcl"></a>
 
-## Configuration Language (HCL)
+## 6.2 Configuration Language (HCL)
 
 ```hcl
 # Basic syntax
@@ -1282,7 +1356,7 @@ resource "aws_instance" "web" {
 
 <a id="core-workflow"></a>
 
-## Core Workflow
+## 6.3 Core Workflow
 
 ```bash
 terraform init     # Initialize working directory
@@ -1293,7 +1367,7 @@ terraform destroy  # Remove all resources
 
 <a id="providers"></a>
 
-## Providers
+## 6.4 Providers
 **What**: Plugins that interact with cloud platforms
 
 ```hcl
@@ -1314,7 +1388,7 @@ provider "aws" {
 
 <a id="resources"></a>
 
-## Resources
+## 6.5 Resources
 **What**: Infrastructure components you want to create
 
 ```hcl
@@ -1345,7 +1419,7 @@ resource "aws_security_group" "web_sg" {
 
 <a id="data-sources"></a>
 
-## Data Sources
+## 6.6 Data Sources
 **What**: Reference existing infrastructure
 
 ```hcl
@@ -1374,7 +1448,7 @@ resource "aws_instance" "web" {
 
 <a id="variables"></a>
 
-## Variables
+## 6.7 Variables
 **What**: Parameterize your configuration
 
 ```hcl
@@ -1415,7 +1489,7 @@ export TF_VAR_environment="prod"
 
 <a id="outputs-2"></a>
 
-## Outputs
+## 6.8 Outputs
 **What**: Return values from your configuration
 
 ```hcl
@@ -1437,7 +1511,7 @@ terraform output instance_ip
 
 <a id="state-file"></a>
 
-## State File
+## 6.9 State File
 **What**: Tracks what Terraform manages
 
 ```hcl
@@ -1457,7 +1531,7 @@ terraform {
 
 <a id="local-values"></a>
 
-## Local Values
+## 6.10 Local Values
 **What**: Computed values used multiple times
 
 ```hcl
@@ -1478,7 +1552,7 @@ resource "aws_instance" "web" {
 
 <a id="resource-dependencies"></a>
 
-## Resource Dependencies
+## 6.11 Resource Dependencies
 **What**: Control resource creation order
 
 ```hcl
@@ -1495,7 +1569,7 @@ resource "aws_instance" "web" {
 
 <a id="count-and-for-each"></a>
 
-## Count and For Each
+## 6.12 Count and For Each
 **What**: Create multiple similar resources
 
 ```hcl
@@ -1531,7 +1605,7 @@ resource "aws_instance" "web" {
 
 <a id="conditionals"></a>
 
-## Conditionals
+## 6.13 Conditionals
 **What**: Create resources conditionally
 
 ```hcl
@@ -1548,7 +1622,7 @@ resource "aws_instance" "web" {
 
 <a id="modules"></a>
 
-## Modules
+## 6.14 Modules
 **What**: Reusable groups of resources
 
 ```hcl
@@ -1575,7 +1649,7 @@ resource "aws_instance" "web" {
 
 <a id="functions"></a>
 
-## Functions
+## 6.15 Functions
 **What**: Built-in functions for data transformation
 
 ```hcl
@@ -1605,7 +1679,7 @@ resource "aws_instance" "web" {
 
 <a id="lifecycle-rules"></a>
 
-## Lifecycle Rules
+## 6.16 Lifecycle Rules
 **What**: Control resource behavior
 
 ```hcl
@@ -1623,7 +1697,7 @@ resource "aws_instance" "web" {
 
 <a id="complete-example-2"></a>
 
-## Complete Example
+## 6.17 Complete Example
 
 ```hcl
 # variables.tf
@@ -1730,7 +1804,7 @@ output "security_group_id" {
 
 <a id="common-commands"></a>
 
-## Common Commands
+## 6.18 Common Commands
 
 ```bash
 # Initialize
@@ -1768,7 +1842,7 @@ terraform refresh
 
 <a id="best-practices"></a>
 
-## Best Practices
+## 6.19 Best Practices
 
 **File Organization:**
 ```
@@ -1802,11 +1876,11 @@ project/
 
 <a id="ansible-core-working-guide"></a>
 
-# Ansible Core Working Guide
+# 7. Ansible Core Working Guide
 
 <a id="core-vocabulary-4"></a>
 
-## Core Vocabulary
+## 7.1 Core Vocabulary
 
 **Playbook**: YAML file defining tasks to run
 **Task**: Single action to perform (install package, copy file)
@@ -1820,7 +1894,7 @@ project/
 
 <a id="basic-structure"></a>
 
-## Basic Structure
+## 7.2 Basic Structure
 
 ```yaml
 # playbook.yml
@@ -1837,7 +1911,7 @@ project/
 
 <a id="inventory"></a>
 
-## Inventory
+## 7.3 Inventory
 **What**: Defines target hosts
 
 ```ini
@@ -1872,7 +1946,7 @@ all:
 
 <a id="playbook-structure"></a>
 
-## Playbook Structure
+## 7.4 Playbook Structure
 **What**: Main configuration file
 
 ```yaml
@@ -1890,7 +1964,7 @@ all:
 
 <a id="common-modules"></a>
 
-## Common Modules
+## 7.5 Common Modules
 **What**: Pre-built actions you can use
 
 ```yaml
@@ -1951,7 +2025,7 @@ all:
 
 <a id="variables-2"></a>
 
-## Variables
+## 7.6 Variables
 **What**: Store and reuse values
 
 ```yaml
@@ -1984,7 +2058,7 @@ app_user: webapp
 
 <a id="conditionals-2"></a>
 
-## Conditionals
+## 7.7 Conditionals
 **What**: Run tasks based on conditions
 
 ```yaml
@@ -2012,7 +2086,7 @@ app_user: webapp
 
 <a id="loops"></a>
 
-## Loops
+## 7.8 Loops
 **What**: Repeat tasks with different values
 
 ```yaml
@@ -2045,7 +2119,7 @@ app_user: webapp
 
 <a id="handlers"></a>
 
-## Handlers
+## 7.9 Handlers
 **What**: Tasks that run when notified
 
 ```yaml
@@ -2071,7 +2145,7 @@ handlers:
 
 <a id="facts"></a>
 
-## Facts
+## 7.10 Facts
 **What**: System information automatically gathered
 
 ```yaml
@@ -2097,7 +2171,7 @@ handlers:
 
 <a id="templates"></a>
 
-## Templates
+## 7.11 Templates
 **What**: Dynamic files using Jinja2
 
 ```jinja2
@@ -2125,7 +2199,7 @@ server {
 
 <a id="roles"></a>
 
-## Roles
+## 7.12 Roles
 **What**: Organized, reusable collections
 
 ```
@@ -2168,7 +2242,7 @@ roles/
 
 <a id="error-handling"></a>
 
-## Error Handling
+## 7.13 Error Handling
 **What**: Handle failures and retries
 
 ```yaml
@@ -2193,7 +2267,7 @@ roles/
 
 <a id="complete-example-3"></a>
 
-## Complete Example
+## 7.14 Complete Example
 
 ```yaml
 # site.yml
@@ -2285,7 +2359,7 @@ roles/
 
 <a id="common-commands-2"></a>
 
-## Common Commands
+## 7.15 Common Commands
 
 ```bash
 # Run playbook
@@ -2320,7 +2394,7 @@ ansible databases -m package -a "name=mysql-server state=present" --become
 
 <a id="ansible-vault"></a>
 
-## Ansible Vault
+## 7.16 Ansible Vault
 **What**: Encrypt sensitive data
 
 ```bash
@@ -2358,7 +2432,7 @@ ansible-playbook site.yml --vault-password-file vault-pass.txt
 
 <a id="best-practices-2"></a>
 
-## Best Practices
+## 7.17 Best Practices
 
 **File Organization:**
 ```

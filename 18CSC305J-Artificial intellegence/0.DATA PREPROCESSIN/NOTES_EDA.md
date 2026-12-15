@@ -4,33 +4,104 @@
 
 ## Index
 
-1. [granularity of data](#granularity-of-data)
-2. [column analysis](#column-analysis)
-3. [Easy reports for data to look](#easy-reports-for-data-to-look)
-4. [from here we do data handling one type for data analysis and one type for modelling](#from-here-we-do-data-handling-one-type-for-data-an)
-5. [Handling Missing Values](#handling-missing-values)
-6. [Handling Zeroes](#handling-zeroes)
-7. [handling negative values if needed](#handling-negative-values-if-needed)
-8. [EDA PLOTS AND REPRESENTATION](#eda-plots-and-representation)
-9. [Model related EDA](#model-related-eda)
-10. [Imbalanced Datasets](#imbalanced-datasets)
-11. [Noise and Outliers](#noise-and-outliers)
-12. [Detection](#detection)
-13. [Isolation Forest](#isolation-forest)
-14. [Encoding Categorical Variables](#encoding-categorical-variables)
-15. [Example Scenario](#example-scenario)
-16. [Feature Engineering](#feature-engineering)
-17. [Feature Selection](#feature-selection)
-18. [when to use entropy vs gini impurity](#when-to-use-entropy-vs-gini-impurity)
-19. [Dimensionality Reduction-- MOST USEFUL FOR REPRESENTATION OF HIGHER DIMENSIONAL DATA INTO …](#dimensionality-reduction-most-useful-for-represent)
-20. [Non- linear relationship](#non-linear-relationship)
-21. [kernel pca](#kernel-pca)
-22. [Training, Testing, and Validation Splits in Datasets](#training-testing-and-validation-splits-in-datasets)
-23. [Handling Overfitting and Underfitting](#handling-overfitting-and-underfitting)
-24. [Model Evaluation Metrics](#model-evaluation-metrics)
-25. [Important Terminology from Algorithms](#important-terminology-from-algorithms)
-26. [hyperparameter tuning ?](#hyperparameter-tuning)
-27. [Definitions](#definitions)
+- [1. Understanding the Data](#1-understanding-the-data)
+  - [1.1 granularity of data](#granularity-of-data)
+  - [1.2 column analysis](#column-analysis)
+  - [1.3 Easy reports for data to look](#easy-reports-for-data-to-look)
+- [2. Data Cleaning](#2-data-cleaning)
+  - [2.1 from here we do data handling one type for data analysis and one type for mod...](#from-here-we-do-data-handling-one-type-for-data-an)
+  - [2.2 Handling Missing Values](#handling-missing-values)
+  - [2.3 Handling Zeroes](#handling-zeroes)
+  - [2.4 handling negative values if needed](#handling-negative-values-if-needed)
+- [3. EDA Plots and Model-related EDA](#3-eda-plots-and-model-related-eda)
+  - [3.1 EDA PLOTS AND REPRESENTATION](#eda-plots-and-representation)
+    - [3.1.1 Histogram](#311-histogram)
+    - [3.1.2 Box Plot](#312-box-plot)
+    - [3.1.3 Scatter Plot](#313-scatter-plot)
+    - [3.1.4 Pair Plot](#314-pair-plot)
+    - [3.1.5 Heatmap](#315-heatmap)
+    - [3.1.6 Violin Plot](#316-violin-plot)
+    - [3.1.7 Bar Plot](#317-bar-plot)
+    - [3.1.8 Line Plot](#318-line-plot)
+    - [3.1.9 Pie Chart](#319-pie-chart)
+    - [3.1.10 Facet Grid](#3110-facet-grid)
+    - [3.1.11 Time Series Plot](#3111-time-series-plot)
+  - [3.2 Model related EDA --](#model-related-eda)
+- [4. Imbalance, Noise and Outliers](#4-imbalance-noise-and-outliers)
+  - [4.1 Imbalanced Datasets](#imbalanced-datasets)
+    - [4.1.1 Methods used for Imbalance problem](#411-methods-used-for-imbalance-problem)
+    - [4.1.2 How SMOTETomek Works](#412-how-smotetomek-works)
+  - [4.2 Noise and Outliers](#noise-and-outliers)
+    - [4.2.1 Anomalies in Wrong Data (Data Entry Errors)](#421-anomalies-in-wrong-data-data-entry-errors)
+    - [4.2.2 Anomalies in Categorical Values (Noise)](#422-anomalies-in-categorical-values-noise)
+    - [4.2.3 Anomalies as Outliers in Discrete and Continuous Data](#423-anomalies-as-outliers-in-discrete-and-continuous-data)
+  - [4.3 Detection](#detection)
+    - [4.3.1 Treating Outliers](#431-treating-outliers)
+  - [4.4 Isolation Forest](#isolation-forest)
+    - [4.4.1 Robust Random Cut Forest (RRCF)](#441-robust-random-cut-forest-rrcf)
+    - [4.4.2 Comparison](#442-comparison)
+    - [4.4.3 Summary](#443-summary)
+- [5. Encoding and Feature Engineering](#5-encoding-and-feature-engineering)
+  - [5.1 Encoding Categorical Variables](#encoding-categorical-variables)
+  - [5.2 Example Scenario](#example-scenario)
+    - [5.2.1 Dataset](#521-dataset)
+    - [5.2.2 Steps for TF-IDF-like Encoding](#522-steps-for-tf-idf-like-encoding)
+    - [5.2.3 Conclusion](#523-conclusion)
+  - [5.3 Feature Engineering](#feature-engineering)
+    - [5.3.1 Data Cleaning](#531-data-cleaning)
+    - [5.3.2 Feature Scaling](#532-feature-scaling)
+    - [5.3.3 Feature Transformation](#533-feature-transformation)
+  - [5.4 Feature Selection](#feature-selection)
+    - [5.4.1 Feature Selection](#541-feature-selection)
+    - [5.4.2 - Feature Importance:](#542-feature-importance-u-can-refer-hyper-parameter-tuning-se)
+  - [5.5 when to use entropy vs gini impurity](#when-to-use-entropy-vs-gini-impurity)
+    - [5.5.1 Gini Impurity](#551-gini-impurity)
+    - [5.5.2 Entropy](#552-entropy)
+    - [5.5.3 Example 1: Two classes](#553-example-1-two-classes)
+    - [5.5.4 Example 2: Three classes](#554-example-2-three-classes)
+    - [5.5.5 Summary](#555-summary)
+- [6. Dimensionality Reduction](#6-dimensionality-reduction)
+  - [6.1 Dimensionality Reduction](#dimensionality-reduction-most-useful-for-represent)
+    - [6.1.1 Covariance, Co-linearity, and Multi-colinearity](#611-covariance-co-linearity-and-multi-colinearity)
+    - [6.1.2 Dimensionality Reduction](#612-dimensionality-reduction)
+  - [6.2 Non- linear relationship](#non-linear-relationship)
+  - [6.3 kernel pca](#kernel-pca)
+- [7. Model Training and Evaluation](#7-model-training-and-evaluation)
+  - [7.1 Training, Testing, and Validation Splits in Datasets](#training-testing-and-validation-splits-in-datasets)
+    - [7.1.1 Purpose of Splits](#711-purpose-of-splits)
+    - [7.1.2 Common Splitting Methods](#712-common-splitting-methods)
+    - [7.1.3 Summary](#713-summary)
+    - [7.1.4 conclusion](#714-conclusion)
+  - [7.2 Handling Overfitting and Underfitting](#handling-overfitting-and-underfitting)
+    - [7.2.1 Overfitting](#721-overfitting)
+    - [7.2.2 Underfitting](#722-underfitting)
+  - [7.3 Model Evaluation Metrics](#model-evaluation-metrics)
+    - [7.3.1 Regression Metrics](#731-regression-metrics)
+    - [7.3.2 Classification Metrics](#732-classification-metrics)
+    - [7.3.3 Clustering Metricshttps://youtu.be/AtxQ0rvdQIA?si=z24p8u8tdb6loC2v](#733-clustering-metricshttpsyoutubeatxq0rvdqiasiz24p8u8tdb6lo)
+    - [7.3.4 Silhouette Coefficient Formula](#734-silhouette-coefficient-formula)
+    - [7.3.5 Interpretation](#735-interpretation)
+  - [7.4 Important Terminology from Algorithms](#important-terminology-from-algorithms)
+    - [7.4.1 Bias and Variance](#741-bias-and-variance)
+    - [7.4.2 Cost Function](#742-cost-function)
+    - [7.4.3 Overfitting and Underfitting](#743-overfitting-and-underfitting)
+    - [7.4.4 Precision and Recall](#744-precision-and-recall)
+    - [7.4.5 Regularization](#745-regularization)
+    - [7.4.6 Interquartile Range (IQR)](#746-interquartile-range-iqr)
+    - [7.4.7 Box Plots, Percentiles, Entropy, and Information Gain](#747-box-plots-percentiles-entropy-and-information-gain)
+    - [7.4.8 Box Plots](#748-box-plots)
+    - [7.4.9 Percentiles](#749-percentiles)
+    - [7.4.10 Entropy](#7410-entropy)
+    - [7.4.11 Information Gain](#7411-information-gain)
+  - [7.5 hyperparameter tuning ?](#hyperparameter-tuning)
+  - [7.6 Definitions](#definitions)
+    - [7.6.1 Parameters and Hyperparameters Table](#761-parameters-and-hyperparameters-table)
+    - [7.6.2 Regression Models](#762-regression-models)
+    - [7.6.3 Classification Models](#763-classification-models)
+    - [7.6.4 Ensembling Techniques](#764-ensembling-techniques)
+    - [7.6.5 Deep Learning Models](#765-deep-learning-models)
+
+---
 
 **Essential Steps for Any Data Analysis**
 
@@ -94,9 +165,13 @@
 
 ---
 
+<a id="1-understanding-the-data"></a>
+
+# 1. Understanding the Data
+
 <a id="granularity-of-data"></a>
 
-# granularity of data:
+## 1.1 granularity of data:
 - In acg example..the data flows like..product(100M capsules) -> batches(5X20 M capsules & can be 1shift or 10days(each day 3 shifts)) -> shift -> machine (out of 8).
 - here finding those path flow of data can be hard.....confusing because of relationships(many to one....like that) but relationship have not effect on granularities....both are two differnet topics helpfull for each other  example: shifts and batches are many to many ...but granularity is batche to shift
 - Granularity means the level of detail in your data:
@@ -105,11 +180,9 @@
 
 ---
 
----
-
 <a id="column-analysis"></a>
 
-# column analysis:
+## 1.2 column analysis:
 1. any columns need to remove because of representing duplicate data and all
 2. any columns need to make into a new columns
 3. make sure the date and time formats are in original in future it is useful even if want make as year and month based too
@@ -120,31 +193,32 @@
     - Use Project & Home Characteristics to segment or profile projects/homes.(around 5 columns)
     - Use Metrics & Costs for numerical analysis, trends, and savings evaluation.(around 8 columns)
     - Use Utility Flags to filter by service territory or cross-compare utilities.(around 7 columns)
----
 
 ---
 
 <a id="easy-reports-for-data-to-look"></a>
 
-# Easy reports for data to look:
+## 1.3 Easy reports for data to look:
 
 - **Pandas Profiling** is a tool for quick, automated EDA, offering insights like data types, statistics, missing values, correlations, and visualizations. 
 
 - **LIME** explains individual predictions of any ML model by approximating them locally with interpretable models, improving transparency and trust.
----
----
 
 ---
+
+<a id="2-data-cleaning"></a>
+
+# 2. Data Cleaning
 
 <a id="from-here-we-do-data-handling-one-type-for-data-an"></a>
 
-# from here we do data handling one type for data analysis and one type for modelling
+## 2.1 from here we do data handling one type for data analysis and one type for modelling
 
 ---
 
 <a id="handling-missing-values"></a>
 
-# Handling Missing Values:
+## 2.2 Handling Missing Values:
 
 
 - for handling missing values or zeros its based on question we ask for modelling yes we should do something..for some data anaylsis questions yes...based on question we can proceed
@@ -222,13 +296,11 @@ Categorical Data :
  * Most frequent or mode
  * Using deep learning library - Datawig (Imputation)
 
-
----
 ---
 
 <a id="handling-zeroes"></a>
 
-# Handling Zeroes:
+## 2.3 Handling Zeroes:
 
 Data Analysis
 
@@ -262,88 +334,110 @@ Lower $\sigma_X$ from zeros leads to misleading relationships.
 4. Zero inflation violates distribution assumptions in many models (e.g., Poisson, Gaussian), leading to poor fit or biased predictions, as these models expect data generated from specific probability distributions without excessive zeros.
 
 ---
----
 
 <a id="handling-negative-values-if-needed"></a>
 
-# handling negative values if needed 
+## 2.4 handling negative values if needed
 
 ---
----
 
----
+<a id="3-eda-plots-and-model-related-eda"></a>
+
+# 3. EDA Plots and Model-related EDA
 
 <a id="eda-plots-and-representation"></a>
 
-# EDA PLOTS AND REPRESENTATION:
+## 3.1 EDA PLOTS AND REPRESENTATION:
 
-### 1. **Histogram**
+<a id="311-histogram"></a>
+
+### 3.1.1 **Histogram**
 - **What It Plots:** Distribution of a single variable.
 - **X-axis:** Bins representing ranges of the variable.
 - **Y-axis:** Frequency (count) of observations in each bin.
 - **How to Read:** Taller bars indicate more observations in that range; useful for understanding the distribution (e.g., normal, skewed).
 - **Usefulness:** Identifying the shape of data distribution, spotting outliers, and determining the need for transformation.
 
-### 2. **Box Plot**
+<a id="312-box-plot"></a>
+
+### 3.1.2 **Box Plot**
 - **What It Plots:** Distribution summary including median, quartiles, and outliers.
 - **X-axis:** Categorical variable (if applicable).
 - **Y-axis:** Continuous variable.
 - **How to Read:** The central line represents the median, the box shows the interquartile range (IQR), and points outside the "whiskers" are potential outliers.
 - **Usefulness:** Comparing distributions between groups and identifying outliers.
 
-### 3. **Scatter Plot**
+<a id="313-scatter-plot"></a>
+
+### 3.1.3 **Scatter Plot**
 - **What It Plots:** Relationship between two continuous variables.
 - **X-axis:** One continuous variable.
 - **Y-axis:** Another continuous variable.
 - **How to Read:** Each point represents an observation; patterns indicate correlations or trends.
 - **Usefulness:** Assessing relationships, correlations, and potential trends or clusters.
 
-### 4. **Pair Plot**
+<a id="314-pair-plot"></a>
+
+### 3.1.4 **Pair Plot**
 - **What It Plots:** Pairwise relationships in a dataset.
 - **X-axis and Y-axis:** All combinations of continuous variables.
 - **How to Read:** Each subplot shows scatter plots for combinations of two variables and histograms for single variables.
 - **Usefulness:** Understanding interactions between multiple variables and spotting correlations.
 
-### 5. **Heatmap**
+<a id="315-heatmap"></a>
+
+### 3.1.5 **Heatmap**
 - **What It Plots:** Correlation matrix of variables.
 - **X-axis and Y-axis:** Variables being compared (both axes represent the same variables).
 - **How to Read:** Color intensity indicates strength and direction of correlation (positive or negative).
 - **Usefulness:** Quickly identifying strong correlations among multiple variables.
 
-### 6. **Violin Plot**
+<a id="316-violin-plot"></a>
+
+### 3.1.6 **Violin Plot**
 - **What It Plots:** Distribution of a continuous variable across different categories.
 - **X-axis:** Categorical variable.
 - **Y-axis:** Continuous variable.
 - **How to Read:** Combines a box plot and a density plot; wider sections indicate more observations.
 - **Usefulness:** Comparing distributions while also visualizing density.
 
-### 7. **Bar Plot**
+<a id="317-bar-plot"></a>
+
+### 3.1.7 **Bar Plot**
 - **What It Plots:** Comparison of different categories.
 - **X-axis:** Categorical variable.
 - **Y-axis:** Values of the variable (count, mean, etc.).
 - **How to Read:** Bar height indicates the value; taller bars represent higher values.
 - **Usefulness:** Comparing sizes or frequencies of different categories.
 
-### 8. **Line Plot**
+<a id="318-line-plot"></a>
+
+### 3.1.8 **Line Plot**
 - **What It Plots:** Trends over time.
 - **X-axis:** Time or sequential variable.
 - **Y-axis:** Value of the variable.
 - **How to Read:** Lines indicate trends; upward slopes show increases, while downward slopes indicate decreases.
 - **Usefulness:** Analyzing time series data to identify trends or cyclic patterns.
 
-### 9. **Pie Chart**
+<a id="319-pie-chart"></a>
+
+### 3.1.9 **Pie Chart**
 - **What It Plots:** Proportions of categories.
 - **X-axis and Y-axis:** Not applicable (visual representation of categories as slices).
 - **How to Read:** Each slice represents a category's proportion; larger slices indicate larger proportions.
 - **Usefulness:** Showing relative sizes of categories; best for a small number of categories.
 
-### 10. **Facet Grid**
+<a id="3110-facet-grid"></a>
+
+### 3.1.10 **Facet Grid**
 - **What It Plots:** Multiple plots for different subsets of data.
 - **X-axis and Y-axis:** Variables of interest.
 - **How to Read:** Each subplot represents a subset of the data based on a categorical variable.
 - **Usefulness:** Analyzing how a variable behaves across different categories.
 
-### 11. **Time Series Plot**
+<a id="3111-time-series-plot"></a>
+
+### 3.1.11 **Time Series Plot**
 - **What It Plots:** Data points over a period.
 - **X-axis:** Time (dates, hours, etc.).
 - **Y-axis:** Values of the variable.
@@ -354,13 +448,17 @@ Lower $\sigma_X$ from zeros leads to misleading relationships.
 
 <a id="model-related-eda"></a>
 
-# Model related EDA --
+## 3.2 Model related EDA --
 
 ---
 
+<a id="4-imbalance-noise-and-outliers"></a>
+
+# 4. Imbalance, Noise and Outliers
+
 <a id="imbalanced-datasets"></a>
 
-# Imbalanced Datasets
+## 4.1 Imbalanced Datasets
 
  1. **Characteristics of Imbalanced Datasets**
    - **Description:** Datasets where one class significantly outnumbers the other.
@@ -385,7 +483,9 @@ Lower $\sigma_X$ from zeros leads to misleading relationships.
 | **Naive Bayes**                  | N/A                    | Adjust probabilities manually based on class frequencies |
 
 
-### Methods used for Imbalance problem:
+<a id="411-methods-used-for-imbalance-problem"></a>
+
+### 4.1.1 Methods used for Imbalance problem:
 
 | **Technique**               | **Models That Use It**                                                                 | **Why Use It**                                                                                   | **What Happens When Used**                                                                                   |
 |-----------------------------|----------------------------------------------------------------------------------------|--------------------------------------------------------------------------------------------------|----------------------------------------------------------------------------------------------------------------|
@@ -399,7 +499,9 @@ Lower $\sigma_X$ from zeros leads to misleading relationships.
 
 - ***oversmapling-SMOTETomek*** is indeed a popular technique used for addressing class imbalance in datasets. It combines both the Synthetic Minority Over-sampling Technique (SMOTE) and Tomek links to create a balanced dataset. Here's a brief overview of how it works:
 
-### How SMOTETomek Works:
+<a id="412-how-smotetomek-works"></a>
+
+### 4.1.2 How SMOTETomek Works:
 
   1. **SMOTE (Synthetic Minority Over-sampling Technique):**
     - SMOTE generates synthetic examples of the minority class by interpolating between existing minority class instances. 
@@ -455,13 +557,9 @@ X_train_res1, y_train_res1 = os_us.fit_sample(X, Y)
 
 ---
 
----
-
----
-
 <a id="noise-and-outliers"></a>
 
-# Noise and Outliers
+## 4.2 Noise and Outliers
 
 
 - **Noise**: Unwanted or wrong data.
@@ -485,7 +583,9 @@ X_train_res1, y_train_res1 = os_us.fit_sample(X, Y)
 
 Certainly! Let's break down the three types of issues you've mentioned—wrong data, noise in categorical values, and outliers in discrete and continuous data—and provide detection and curing techniques for each.
 
-### 1. Anomalies in Wrong Data (Data Entry Errors)
+<a id="421-anomalies-in-wrong-data-data-entry-errors"></a>
+
+### 4.2.1 Anomalies in Wrong Data (Data Entry Errors)
 **Definition**: This includes errors such as mixing data types (e.g., integers with floats), incorrect formatting, or invalid entries.
 
 #### Detection Techniques:
@@ -498,7 +598,9 @@ Certainly! Let's break down the three types of issues you've mentioned—wrong d
 - **Standardization**: Apply consistent formatting (e.g., ensuring dates are in the same format).
 - **Imputation**: If incorrect data entries are extensive, consider replacing them with the mean, median, or mode of the correct data type.
 
-### 2. Anomalies in Categorical Values (Noise)
+<a id="422-anomalies-in-categorical-values-noise"></a>
+
+### 4.2.2 Anomalies in Categorical Values (Noise)
 **Definition**: This refers to unexpected or ambiguous categories in categorical data, which may not represent meaningful information.
 
 #### Detection Techniques:
@@ -512,10 +614,15 @@ Certainly! Let's break down the three types of issues you've mentioned—wrong d
 - **Reclassification**: Assign ambiguous or unclear categories to predefined categories based on context or domain knowledge.
 
 
-### Anomalies as Outliers in Discrete and Continuous Data
+<a id="423-anomalies-as-outliers-in-discrete-and-continuous-data"></a>
+
+### 4.2.3 Anomalies as Outliers in Discrete and Continuous Data
+
+---
+
 <a id="detection"></a>
 
-# Detection:
+## 4.3 Detection:
 - **Z-score**--   If the absolute value of the Z-score for a data point is greater than 3, it is often flagged as an outlier. This is based on the empirical rule, which states that for a normally distributed dataset, approximately 99.7% of the data points lie within three standard deviations from the mean.   
 - **Boxplot**
 - **DBSCAN Clustering**: Identifies points that don’t belong to any cluster.
@@ -523,7 +630,9 @@ Certainly! Let's break down the three types of issues you've mentioned—wrong d
 - **Robust Random Cut Forest**--both numeric and catergorical
 
 
-### **Treating Outliers**
+<a id="431-treating-outliers"></a>
+
+### 4.3.1 **Treating Outliers**
 - **Transformation**: Use log or square root transformations to reduce the impact of outliers.
 - **Feature Transformation Techniques**:
   - **Standardization**
@@ -538,9 +647,11 @@ Certainly! Let's break down the three types of issues you've mentioned—wrong d
 
 **Isolation Forest** and **Robust Random Cut Forest** are both algorithms designed for outlier detection, but they have different underlying principles and approaches. Here’s an overview of each:
 
+---
+
 <a id="isolation-forest"></a>
 
-### Isolation Forest
+## 4.4 Isolation Forest
 
 **Overview**:
 - The **Isolation Forest** algorithm is based on the idea that outliers are easier to isolate than normal points. It constructs a forest of random trees, where the goal is to separate outliers from the rest of the data.
@@ -565,7 +676,9 @@ Certainly! Let's break down the three types of issues you've mentioned—wrong d
 - Efficient and effective for high-dimensional datasets.
 - It works well with large datasets and can handle categorical variables.
 
-### Robust Random Cut Forest (RRCF)
+<a id="441-robust-random-cut-forest-rrcf"></a>
+
+### 4.4.1 Robust Random Cut Forest (RRCF)
 
 **Overview**:
 - The **Robust Random Cut Forest** is an extension of the Isolation Forest algorithm that aims to provide more robustness to noise and improve performance in datasets with varying densities.
@@ -588,21 +701,27 @@ Certainly! Let's break down the three types of issues you've mentioned—wrong d
 - Better performance in datasets with significant noise or varying density.
 - It can identify anomalies more effectively, particularly in complex datasets.
 
-### Comparison
+<a id="442-comparison"></a>
+
+### 4.4.2 Comparison
 - **Algorithm Type**: Both algorithms are ensemble methods based on tree structures, but RRCF enhances the robustness of the traditional Isolation Forest approach.
 - **Handling Noise**: RRCF is specifically designed to be more resilient against noise and varying densities compared to Isolation Forest.
 - **Performance**: In many cases, RRCF may outperform Isolation Forest, especially in datasets with complex distributions or a significant presence of noise.
 
-### Summary
+<a id="443-summary"></a>
+
+### 4.4.3 Summary
 - **Isolation Forest** is a straightforward and efficient method for outlier detection based on random partitioning, while **Robust Random Cut Forest** builds upon this concept with enhancements to improve performance in noisy and complex datasets. Both methods are widely used in various applications for anomaly detection.
 
 ---
 
----
+<a id="5-encoding-and-feature-engineering"></a>
+
+# 5. Encoding and Feature Engineering
 
 <a id="encoding-categorical-variables"></a>
 
-### Encoding Categorical Variables
+## 5.1 Encoding Categorical Variables
 
 1. **Algorithms:**
    - **Naive Bayes:** Works well with categorical data.
@@ -639,11 +758,15 @@ Certainly! Let's break down the three types of issues you've mentioned—wrong d
 
 Here's the explanation formatted with double dollar signs for use in a Jupyter notebook:
 
+---
+
 <a id="example-scenario"></a>
 
-### Example Scenario
+## 5.2 Example Scenario
 
-#### Dataset
+<a id="521-dataset"></a>
+
+### 5.2.1 Dataset
 Suppose we have a dataset of products with the following features:
 - **Product**: Name of the product.
 - **Category**: Categorical feature with categories such as `['Electronics', 'Clothing', 'Home', 'Toys']`.
@@ -660,7 +783,9 @@ Suppose we have a dataset of products with the following features:
 | Blender          | Home         | 1         |
 | Puzzle           | Toys         | 0         |
 
-### Steps for TF-IDF-like Encoding
+<a id="522-steps-for-tf-idf-like-encoding"></a>
+
+### 5.2.2 Steps for TF-IDF-like Encoding
 
 1. **Calculate Term Frequency (TF)**:
    - **Defective Count**: Count the number of defective products in each category.
@@ -703,20 +828,26 @@ Suppose we have a dataset of products with the following features:
      - Home: $$0.67 \times 0.92 \approx 0.62$$
      - Toys: $$0.50 \times 1.0 = 0.50$$
 
-### Conclusion
+<a id="523-conclusion"></a>
+
+### 5.2.3 Conclusion
 Using TF-IDF-like encoding for categorical variables helps retain the importance of categories in relation to the target variable. This technique is especially useful in large datasets with many unique values, where other encoding methods like one-hot encoding might lead to significant increases in dimensionality.
 
 ---
 
 <a id="feature-engineering"></a>
 
-# Feature Engineering
+## 5.3 Feature Engineering
 
-#### 1. **Data Cleaning**
+<a id="531-data-cleaning"></a>
+
+### 5.3.1 **Data Cleaning**
    - **Dropping:** 
      - **Description:** Removing unnecessary or irrelevant data to improve the quality of the dataset.
 
-#### 2. **Feature Scaling**
+<a id="532-feature-scaling"></a>
+
+### 5.3.2 **Feature Scaling**
    - **Normalization and Standardization:**
      - **Normalization:**
        - **Min-Max Scaling:**
@@ -727,7 +858,9 @@ Using TF-IDF-like encoding for categorical variables helps retain the importance
          - **Description:** Scales data to have a mean of 0 and a standard deviation of 1.
          - **Usage:** Required for distance-based algorithms and when data should follow a normal distribution.
 
-#### 3. **Feature Transformation**
+<a id="533-feature-transformation"></a>
+
+### 5.3.3 **Feature Transformation**
    - **Transforming Features:**
      - **Description:** Converting features from one domain to another to meet the assumptions of the model.
      - **Assumption for Linear and Logistic Regression:** Data should follow a normal (Gaussian) distribution.
@@ -768,9 +901,11 @@ This version should display correctly in Jupyter Notebook. If you need any furth
 
 <a id="feature-selection"></a>
 
-### Feature Selection
+## 5.4 Feature Selection
 
-#### 1. **Feature Selection**
+<a id="541-feature-selection"></a>
+
+### 5.4.1 **Feature Selection**
    - **Lasso Regression:**
      - **Description:** A regularization technique that selects features by shrinking some coefficients to zero, thus performing automatic feature selection.
 
@@ -812,7 +947,9 @@ This version should display correctly in Jupyter Notebook. If you need any furth
      - Recursive Feature Elimination (RFE) is a feature selection method that works by recursively removing the least important features, building the model each time, and using the model’s performance to rank the features. The goal is to select the most important subset of features.to go notebook
 
 
-### - **Feature Importance:**-----u can refer hyper parameter tuning section for all methods
+<a id="542-feature-importance-u-can-refer-hyper-parameter-tuning-se"></a>
+
+### 5.4.2 - **Feature Importance:**-----u can refer hyper parameter tuning section for all methods
 - Feature Importance from Tree-Based Models
 
     How Feature Importance is Calculated in Tree-Based Models:
@@ -872,9 +1009,11 @@ https://youtu.be/FuTRucXB9rA?si=-QzbEhbNeW11ZZOv
     - shuffle(interchange but it is not mean removing data) one feature (e.g., age) and check the new accuracy = 0.70.
     - The drop in accuracy (0.85 - 0.70 = 0.15) indicates that the age feature is important for the model.
 
+---
+
 <a id="when-to-use-entropy-vs-gini-impurity"></a>
 
-# when to use entropy vs gini impurity:
+## 5.5 when to use entropy vs gini impurity:
 - **Use Gini Impurity** for faster computation and simplicity, especially in binary classification tasks, as it tends to produce slightly less complex trees.  
 - **Use Entropy** when you want to measure information gain explicitly, making it suitable for multi-class classification problems.  
 - Gini focuses on minimizing misclassification probability, while entropy emphasizes reducing uncertainty.  
@@ -882,14 +1021,18 @@ https://youtu.be/FuTRucXB9rA?si=-QzbEhbNeW11ZZOv
 
 In the formulas, here's how the class accounting differs:
 
-### **Gini Impurity**:
+<a id="551-gini-impurity"></a>
+
+### 5.5.1 **Gini Impurity**:
 $$
 Gini = 1 - \sum_{i=1}^{C} p_i^2
 $$
 - Gini focuses on **squared probabilities** \( p_i^2 \) of each class, summing them to get a measure of how mixed the classes are.
 - It doesn't explicitly factor in the logarithmic effect that accounts for information or uncertainty between multiple classes.
 
-### **Entropy**:
+<a id="552-entropy"></a>
+
+### 5.5.2 **Entropy**:
 $$
 Entropy = -\sum_{i=1}^{C} p_i \log_2(p_i)
 $$
@@ -897,7 +1040,9 @@ $$
 - The log function makes entropy sensitive to the number of classes and their distribution, leading to higher values when there is more uncertainty (e.g., when probabilities across classes are similar).
 Let's compare **Gini Impurity** and **Entropy** using some numbers to show how **logarithms** affect entropy with different class distributions.
 
-### Example 1: Two classes
+<a id="553-example-1-two-classes"></a>
+
+### 5.5.3 Example 1: Two classes
 Let’s assume two classes with the following probabilities:
 - \( p_1 = 0.9 \)
 - \( p_2 = 0.1 \)
@@ -920,7 +1065,9 @@ Let’s assume two classes with the following probabilities:
    Entropy = -(0.9 \times -0.152 + 0.1 \times -3.321) = 0.1368 + 0.3321 = 0.4689
    $$
 
-### Example 2: Three classes
+<a id="554-example-2-three-classes"></a>
+
+### 5.5.4 Example 2: Three classes
 Now, let’s assume three classes with the following probabilities:
 - \( p_1 = 0.5 \)
 - \( p_2 = 0.3 \)
@@ -945,7 +1092,9 @@ Now, let’s assume three classes with the following probabilities:
    Entropy = -(0.5 \times -1 + 0.3 \times -1.737 + 0.2 \times -2.322) = 0.5 + 0.5211 + 0.4644 = 1.4855
    $$
 
-### Summary:
+<a id="555-summary"></a>
+
+### 5.5.5 Summary:
 - With **2 classes**, the Gini Impurity is 0.18, while Entropy is 0.4689.
 - With **3 classes**, Gini Impurity increases to 0.62, and Entropy increases significantly to 1.4855 due to the presence of more classes and more uncertainty.
   
@@ -1026,13 +1175,17 @@ Now, let’s assume three classes with the following probabilities:
 
 ---
 
----
+<a id="6-dimensionality-reduction"></a>
+
+# 6. Dimensionality Reduction
 
 <a id="dimensionality-reduction-most-useful-for-represent"></a>
 
-### Dimensionality Reduction-- MOST USEFUL FOR REPRESENTATION OF HIGHER DIMENSIONAL DATA INTO LOWER DIMENSION THEN DIMENSION ELIMINATION WE DO IN ML.GREATER THAN JUST NORMAL ML EDA PROCESS
+## 6.1 Dimensionality Reduction-- MOST USEFUL FOR REPRESENTATION OF HIGHER DIMENSIONAL DATA INTO LOWER DIMENSION THEN DIMENSION ELIMINATION WE DO IN ML.GREATER THAN JUST NORMAL ML EDA PROCESS
 
-#### 1. **Covariance, Co-linearity, and Multi-colinearity**
+<a id="611-covariance-co-linearity-and-multi-colinearity"></a>
+
+### 6.1.1 **Covariance, Co-linearity, and Multi-colinearity**
    - **Covariance:**
      - **Description:** Measures the relationship between two variables; indicates how much two variables change together.
    - **Co-linearity:**
@@ -1064,7 +1217,9 @@ Now, let’s assume three classes with the following probabilities:
      - **PCA (Principal Component Analysis):**
        - **Description:** Creates new, uncorrelated features (principal components) to address multicollinearity.
 
-### 2. **Dimensionality Reduction**
+<a id="612-dimensionality-reduction"></a>
+
+### 6.1.2 **Dimensionality Reduction**
 - **Purpose:**
   - **Description:** Reduces the number of features while preserving essential information in the data.
   - **Benefits:**
@@ -1109,20 +1264,19 @@ Here's the updated summary table including Kernel PCA:
 | **Autoencoders**       | Non-linear dimensionality reduction and feature learning | Neural networks that compress input data into a lower-dimensional representation and reconstruct it.                     | Image denoising, anomaly detection, feature extraction. |
 | **Isomap**             | Preserving global data structure                     | Extends MDS by preserving geodesic distances, modeling manifold structures.                                            | Manifold learning in computer vision, NLP, and biology. |
 | **Kernel PCA**         | Non-linear dimensionality reduction with flexibility | Applies the kernel trick to perform PCA in a high-dimensional feature space, enabling the capture of non-linear structures. | Image processing, gene expression data analysis, and any complex datasets requiring non-linear separation. |
----
 
 ---
 
 <a id="non-linear-relationship"></a>
 
-# Non- linear relationship
+## 6.2 Non- linear relationship
 ![image-3.png](images/notes-eda/cell19_image-3.png)
 
 ---
 
 <a id="kernel-pca"></a>
 
-# kernel pca:
+## 6.3 kernel pca:
 In Kernel PCA, the goal is to apply PCA in a higher-dimensional space where the data becomes more linearly separable. Here's a simplified explanation of the process:
 
 1. **Mapping to Higher Dimension**: Instead of directly applying PCA in the original space, Kernel PCA transforms the data into a higher-dimensional space using a *kernel function*. This transformation is implicit, meaning we don't actually calculate the higher-dimensional features directly. For example, if you have a 2D dataset that forms a non-linear pattern (like a spiral), Kernel PCA can map this to a higher-dimensional space (3D or more) where the data might become linearly separable.
@@ -1137,13 +1291,17 @@ In summary, Kernel PCA transforms the data to a higher-dimensional space using a
 
 ---
 
----
+<a id="7-model-training-and-evaluation"></a>
+
+# 7. Model Training and Evaluation
 
 <a id="training-testing-and-validation-splits-in-datasets"></a>
 
-### Training, Testing, and Validation Splits in Datasets
+## 7.1 Training, Testing, and Validation Splits in Datasets
 
-#### 1. **Purpose of Splits**
+<a id="711-purpose-of-splits"></a>
+
+### 7.1.1 **Purpose of Splits**
    - **Training Set:**
      - **Description:** Used to train the model by adjusting its parameters based on the data.
    - **Validation Set:**
@@ -1151,7 +1309,9 @@ In summary, Kernel PCA transforms the data to a higher-dimensional space using a
    - **Testing Set:**
      - **Description:** Used to assess the final performance of the model after training and validation.
 
-#### 2. **Common Splitting Methods**
+<a id="712-common-splitting-methods"></a>
+
+### 7.1.2 **Common Splitting Methods**
 
    - **Simple Split:**
      - **Description:** Fixed proportions are used to divide the data into training, validation, and test sets.
@@ -1190,13 +1350,17 @@ In summary, Kernel PCA transforms the data to a higher-dimensional space using a
 - **Use Case:** Essential for forecasting models to avoid future data being used to predict past events.
 
  
-### Summary
+<a id="713-summary"></a>
+
+### 7.1.3 Summary
 - **Training Set:** For fitting the model's parameters.
 - **Validation Set:** For tuning model parameters and selecting the best model.
 - **Testing Set:** For evaluating final model performance.
 
 
-### conclusion:
+<a id="714-conclusion"></a>
+
+### 7.1.4 conclusion:
 
 - **K-Fold Cross-Validation:** Divides data into \(k\) folds for multiple training and validation rounds.
 
@@ -1214,13 +1378,13 @@ In summary, Kernel PCA transforms the data to a higher-dimensional space using a
 
 ---
 
----
-
 <a id="handling-overfitting-and-underfitting"></a>
 
-### Handling Overfitting and Underfitting
+## 7.2 Handling Overfitting and Underfitting
 
-#### 1. **Overfitting**
+<a id="721-overfitting"></a>
+
+### 7.2.1 **Overfitting**
    - **Description:** Occurs when a model learns the noise in the training data rather than the underlying pattern, leading to poor performance on new data.
 
    - **Techniques to Handle Overfitting:**
@@ -1237,7 +1401,9 @@ In summary, Kernel PCA transforms the data to a higher-dimensional space using a
      - **Data Augmentation:**
        - **Description:** Increases the diversity of the training data by applying transformations like rotations, flips, or scaling, particularly in image data.
 
-#### 2. **Underfitting**
+<a id="722-underfitting"></a>
+
+### 7.2.2 **Underfitting**
    - **Description:** Occurs when a model is too simple to capture the underlying pattern in the data, leading to poor performance on both training and new data.
 
    - **Techniques to Handle Underfitting:**
@@ -1278,12 +1444,12 @@ Summary:Data augmentation is a powerful technique that helps enhance the trainin
 
 ---
 
----
-
 <a id="model-evaluation-metrics"></a>
 
-### Model Evaluation Metrics
-#### 1. **Regression Metrics**
+## 7.3 Model Evaluation Metrics
+<a id="731-regression-metrics"></a>
+
+### 7.3.1 **Regression Metrics**
    - **R-squared (R²):**
      - **Description:** Measures the proportion of variance in the dependent variable explained by the model.
      - **Purpose:** Assesses model fit and explanatory power.
@@ -1299,7 +1465,9 @@ Summary:Data augmentation is a powerful technique that helps enhance the trainin
    - **Root Mean Squared Error (RMSE):**
      - **Description:** The square root of the MSE, giving a measure in the same units as the target variable.
      - **Purpose:** Provides a more interpretable measure of prediction error compared to MSE.
-#### 2. **Classification Metrics**
+<a id="732-classification-metrics"></a>
+
+### 7.3.2 **Classification Metrics**
    - **Confusion Matrix:**
      - **Description:** A table summarizing the performance of a classification model by showing true positives, true negatives, false positives, and false negatives.
    - **Precision:**
@@ -1341,7 +1509,9 @@ The choice of curve depends on what you're focusing on—ROC is good for overall
     A high ROC AUC score suggests the model is good at separating positive and negative instances, which typically means a good balance of True Positives and False Positives.
     
     
-#### 3. **Clustering Metrics**https://youtu.be/AtxQ0rvdQIA?si=z24p8u8tdb6loC2v
+<a id="733-clustering-metricshttpsyoutubeatxq0rvdqiasiz24p8u8tdb6lo"></a>
+
+### 7.3.3 **Clustering Metrics**https://youtu.be/AtxQ0rvdQIA?si=z24p8u8tdb6loC2v
    - **Elbow curve** :
       1. **X-axis:** Number of clusters \(k\).  
       2. **Y-axis:** Inertia or Within-Cluster Sum of Squares (WCSS), which measures cluster compactness.  
@@ -1355,14 +1525,18 @@ The choice of curve depends on what you're focusing on—ROC is good for overall
 
 calculation will be like we find each shiloute cofficient for each cluster like how close within cluster to how far nearest cluster and plot in graph....differetn graphs compared
 
-### Silhouette Coefficient Formula
+<a id="734-silhouette-coefficient-formula"></a>
+
+### 7.3.4 Silhouette Coefficient Formula
 The silhouette coefficient for a point \(i\) is given by:
 $$
 s(i) = \frac{b(i) - a(i)}{\max(a(i), b(i))}
 $$
 where \(a(i)\) is the average distance to points in the same cluster, and \(b(i)\) is the average distance to points in the nearest cluster.
 
-### Interpretation
+<a id="735-interpretation"></a>
+
+### 7.3.5 Interpretation
 - **+1:** Well-clustered.
 - **0:** Ambiguous (boundary).
 - **-1:** Misclassified.
@@ -1375,72 +1549,90 @@ where \(a(i)\) is the average distance to points in the same cluster, and \(b(i)
    - **Calinski-Harabasz Index:**
      - **Description:** Measures the ratio of between-cluster variance to within-cluster variance.
      - **Purpose:** Higher values indicate more distinct clusters.
----
 
 ---
 
 <a id="important-terminology-from-algorithms"></a>
 
-### Important Terminology from Algorithms
+## 7.4 Important Terminology from Algorithms
 
-#### 1. **Bias and Variance**
+<a id="741-bias-and-variance"></a>
+
+### 7.4.1 **Bias and Variance**
    - **Bias:**
      - **Definition:** Error due to model assumptions; systematic error.
    - **Variance:**
      - **Definition:** Error due to variability in model predictions across different training sets.
 
-#### 2. **Cost Function**
+<a id="742-cost-function"></a>
+
+### 7.4.2 **Cost Function**
    - **Definition:** Measures the model's error; guides model training by minimizing error.
 
-#### 3. **Overfitting and Underfitting**
+<a id="743-overfitting-and-underfitting"></a>
+
+### 7.4.3 **Overfitting and Underfitting**
    - **Overfitting:**
      - **Definition:** Model performs well on training data but poorly on unseen data.
    - **Underfitting:**
      - **Definition:** Model performs poorly on both training and test data.
 
-#### 4. **Precision and Recall**
+<a id="744-precision-and-recall"></a>
+
+### 7.4.4 **Precision and Recall**
    - **Precision:**
      - **Definition:** Proportion of true positives among all positive predictions.
    - **Recall:**
      - **Definition:** Proportion of true positives among all actual positives.
 
-#### 5. **Regularization**
+<a id="745-regularization"></a>
+
+### 7.4.5 **Regularization**
    - **Purpose:** Prevents overfitting by penalizing complex models.
    - **L1 Regularization (Lasso):** Encourages sparsity by setting some coefficients to zero.
    - **L2 Regularization (Ridge):** Reduces the magnitude of coefficients.
 
-#### 6. **Interquartile Range (IQR)**
+<a id="746-interquartile-range-iqr"></a>
+
+### 7.4.6 **Interquartile Range (IQR)**
    - **Definition:** Measure of dispersion; distance between the first and third quartiles.
    - **Purpose:** Excludes outliers to show the spread of the central 50% of the data.
 
-### Box Plots, Percentiles, Entropy, and Information Gain
+<a id="747-box-plots-percentiles-entropy-and-information-gain"></a>
 
-#### 1. **Box Plots**
+### 7.4.7 Box Plots, Percentiles, Entropy, and Information Gain
+
+<a id="748-box-plots"></a>
+
+### 7.4.8 **Box Plots**
    - **IQR:** Distance between the first (Q1) and third quartiles (Q3).
    - **Outliers:** Data points outside 1.5 times the IQR from the quartiles.
    - **Whiskers:** Extend from the box to the max/min within 1.5 times the IQR.
 
-#### 2. **Percentiles**
+<a id="749-percentiles"></a>
+
+### 7.4.9 **Percentiles**
    - **Definition:** Percentage of values below a certain threshold.
    - **Calculation:** \( \frac{\text{Number below the value}}{\text{Total number of values}} \times 100 \)
 
-#### 3. **Entropy**
+<a id="7410-entropy"></a>
+
+### 7.4.10 **Entropy**
    - **Definition:** Measure of impurity or uncertainty in a dataset.
    - **Higher Entropy:** More uncertainty.
    - **Lower Entropy:** More homogeneity.
 
-#### 4. **Information Gain**
+<a id="7411-information-gain"></a>
+
+### 7.4.11 **Information Gain**
    - **Definition:** Reduction in entropy after splitting the dataset based on a feature.
    - **Higher Information Gain:** More informative feature for classification.
-
-
-   ---
 
 ---
 
 <a id="hyperparameter-tuning"></a>
 
-# hyperparameter tuning ?
+## 7.5 hyperparameter tuning ?
 
 Feature importance techniques help identify which features have the most impact on your model's predictions. This is crucial for understanding your model, improving it, and gaining business insights. Here are several methods to determine feature importance:
 
@@ -1529,11 +1721,9 @@ Would you like me to help you implement one of these methods for your specific c
 
 ---
 
----
-
 <a id="definitions"></a>
 
-### Definitions
+## 7.6 Definitions
 - **Parameters:** 
   - These are the internal variables of the model that are learned from the training data. They are adjusted automatically during the training process to minimize the loss function.
   - **Examples:** Weights and biases in a neural network, coefficients in linear regression.
@@ -1542,10 +1732,14 @@ Would you like me to help you implement one of these methods for your specific c
   - These are the external configurations set before the training process begins. Hyperparameters are not learned from the data and must be tuned manually or using automated techniques to optimize model performance.
   - **Examples:** Learning rate, number of trees in a forest, max depth of a tree.
 
-### Parameters and Hyperparameters Table
+<a id="761-parameters-and-hyperparameters-table"></a>
+
+### 7.6.1 Parameters and Hyperparameters Table
 Here's a structured overview of machine learning models organized by type, including their parameters, hyperparameters, tuning techniques, and input settings.
 
-### Regression Models
+<a id="762-regression-models"></a>
+
+### 7.6.2 Regression Models
 
 | **Model**                   | **Parameters**                              | **Hyperparameters**                        | **Tuning Techniques**                  | **Input Parameters**                         |
 |-----------------------------|---------------------------------------------|-------------------------------------------|----------------------------------------|----------------------------------------------|
@@ -1555,7 +1749,9 @@ Here's a structured overview of machine learning models organized by type, inclu
 | **Elastic Net**             | - Weights <br> - Bias                       | - Regularization Strength (alpha, l1_ratio)| - Grid Search <br> - Random Search    | - Solver type, max_iter                     |
 | **Polynomial Regression**   | - Weights <br> - Bias                       | - Degree of the polynomial                 | - Grid Search <br> - Random Search    | - Interaction terms, degree                 |
 
-### Classification Models
+<a id="763-classification-models"></a>
+
+### 7.6.3 Classification Models
 
 | **Model**                   | **Parameters**                              | **Hyperparameters**                        | **Tuning Techniques**                  | **Input Parameters**                         |
 |-----------------------------|---------------------------------------------|-------------------------------------------|----------------------------------------|----------------------------------------------|
@@ -1566,7 +1762,9 @@ Here's a structured overview of machine learning models organized by type, inclu
 | **K-Nearest Neighbors (KNN)** | - Distance calculations (internal)        | - Number of Neighbors <br> - Weighting    | - Grid Search <br> - Random Search    | - Distance metric (Euclidean, Manhattan)    |
 | **Naive Bayes**             | - Class probabilities                        | - Laplace Smoothing                        | - Fixed (not typically tuned)         | - Prior probabilities                          |
 
-### Ensembling Techniques
+<a id="764-ensembling-techniques"></a>
+
+### 7.6.4 Ensembling Techniques
 
 | **Model**                   | **Parameters**                              | **Hyperparameters**                        | **Tuning Techniques**                  | **Input Parameters**                         |
 |-----------------------------|---------------------------------------------|-------------------------------------------|----------------------------------------|----------------------------------------------|
@@ -1575,7 +1773,9 @@ Here's a structured overview of machine learning models organized by type, inclu
 | **Stacking**                | - Predictions from base models              | - Base Learner Parameters                  | - Grid Search <br> - Random Search    | - Meta-learner type, level of stacking      |
 | **Voting Classifier**       | - Predictions from different classifiers    | - Voting method (hard/soft)               | - Fixed (not typically tuned)         | - Base classifiers                           |
 
-### Deep Learning Models
+<a id="765-deep-learning-models"></a>
+
+### 7.6.5 Deep Learning Models
 
 | **Model**                   | **Parameters**                              | **Hyperparameters**                        | **Tuning Techniques**                  | **Input Parameters**                         |
 |-----------------------------|---------------------------------------------|-------------------------------------------|----------------------------------------|----------------------------------------------|

@@ -2,28 +2,40 @@
 
 ## Index
 
-1. [INDEX](#index)
-2. [simple math](#simple-math)
-3. [What is Deep Learning](#what-is-deep-learning)
-4. [McCulloch and Pitts Neuron](#mcculloch-and-pitts-neuron)
-5. [Perceptron](#perceptron)
-6. [Multi-layer Perceptron](#multi-layer-perceptron)
-7. [Backpropagation](#backpropagation)
-   - [Review: The chain rule](#review-the-chain-rule)
-8. [Notation](#notation)
-9. [Backpropagation in general](#backpropagation-in-general)
-10. [Backpropagation in practice](#backpropagation-in-practice)
-11. [Backpropagation in practice](#backpropagation-in-practice-2)
-12. [Neural Network Forward and Backward Propagation](#neural-network-forward-and-backward-propagation)
-   - [Network Architecture](#network-architecture)
-   - [Data](#data)
-   - [Initial Weights and Biases](#initial-weights-and-biases)
-   - [Step 1: Forward Propagation](#step-1-forward-propagation)
-   - [Step 2: Backpropagation](#step-2-backpropagation)
-13. [Activation Functions: Comparison Table](#activation-functions-comparison-table)
-14. [Loss functions](#loss-functions)
-15. [optimizers](#optimizers)
-16. [why bais is there in parameters?](#why-bais-is-there-in-parameters)
+- [1. Foundations](#1-foundations)
+  - [1.1 simple math](#simple-math)
+  - [1.2 What is Deep Learning](#what-is-deep-learning)
+- [2. Neurons and Perceptrons](#2-neurons-and-perceptrons)
+  - [2.1 McCulloch and Pitts Neuron](#mcculloch-and-pitts-neuron)
+  - [2.2 Perceptron](#perceptron)
+    - [2.2.1 Learning with Perceptrons](#221-learning-with-perceptrons)
+  - [2.3 Multi-layer Perceptron](#multi-layer-perceptron)
+- [3. Backpropagation](#3-backpropagation)
+  - [3.1 Backpropagation](#backpropagation)
+    - [3.1.1 Review: The chain rule](#review-the-chain-rule)
+  - [3.2 Notation](#notation)
+  - [3.3 Backpropagation in general](#backpropagation-in-general)
+    - [3.3.1 $W^{m + 1\top}$ is weight of previous layer from backward perspective...so it...](#331-wm-1top-is-weight-of-previous-layer-from-backward-perspe)
+  - [3.4 Backpropagation in practice](#backpropagation-in-practice)
+    - [3.4.1 Example: Sigmoid network with cross-entropy loss using gradient descent](#341-example-sigmoid-network-with-cross-entropy-loss-using-gr)
+  - [3.5 Backpropagation in practice](#backpropagation-in-practice-2)
+    - [3.5.1 Example: Sigmoid network with cross-entropy loss using gradient descent](#351-example-sigmoid-network-with-cross-entropy-loss-using-gr)
+  - [3.6 Neural Network Forward and Backward Propagation](#neural-network-forward-and-backward-propagation)
+    - [3.6.1 Network Architecture](#network-architecture)
+    - [3.6.2 Data](#data)
+    - [3.6.3 Initial Weights and Biases](#initial-weights-and-biases)
+    - [3.6.4 Step 1: Forward Propagation](#step-1-forward-propagation)
+    - [3.6.5 Step 2: Backpropagation](#step-2-backpropagation)
+- [4. Training Components](#4-training-components)
+  - [4.1 Activation Functions: Comparison Table](#activation-functions-comparison-table)
+  - [4.2 Loss functions](#loss-functions)
+  - [4.3 optimizers](#optimizers)
+  - [4.4 why bais is there in parameters?](#why-bais-is-there-in-parameters)
+    - [4.4.1 When to Use Bias](#441-when-to-use-bias)
+    - [4.4.2 When Not to Use Bias](#442-when-not-to-use-bias)
+    - [4.4.3 Summary](#443-summary)
+
+---
 
 <a id="index"></a>
 
@@ -39,9 +51,13 @@
 
 ---
 
+<a id="1-foundations"></a>
+
+# 1. Foundations
+
 <a id="simple-math"></a>
 
-# simple math
+## 1.1 simple math
 
 
 1. Gradient Descent Core Math:
@@ -140,13 +156,12 @@ This combination of mathematics and intuitive understanding is crucial for:
 - Debugging issues
 - Optimizing performance
 - Understanding behavior
- 
 
 ---
 
 <a id="what-is-deep-learning"></a>
 
-# What is Deep Learning
+## 1.2 What is Deep Learning
 
 ***deep learning automate the processs of ridge and lasso in neurone with dead neurons kind of things and handling categorical values at one neuron.....most of the ml hyperparameter tuning is done by neurones like one step one step by one neurones***
 
@@ -163,9 +178,13 @@ DL models often have millions or billions of parameters, while traditional ML mo
 
 ---
 
+<a id="2-neurons-and-perceptrons"></a>
+
+# 2. Neurons and Perceptrons
+
 <a id="mcculloch-and-pitts-neuron"></a>
 
-## McCulloch and Pitts Neuron
+## 2.1 McCulloch and Pitts Neuron
 
 In 1943, McCulloch and Pitts introduced a mathematical model of a neuron. It consisted of three components:
 
@@ -194,9 +213,11 @@ A single neuron is not interesting, nor useful, from a learning perspective. It 
 
 Learning takes place by changing the weights of the connections in a neural network, and by changing the parameters of the activation functions of neurons.
 
+---
+
 <a id="perceptron"></a>
 
-## Perceptron
+## 2.2 Perceptron
 
 A collection of McCullough and Pitts neurons, along with a set of input nodes connected to the inputs via weighted edges, is a perceptron, the simplest neural network.
 
@@ -220,7 +241,9 @@ An additional input node is typically added to the perceptron model, which is a 
 
 ![bias](http://d.pr/i/105b5+)
 
-## Learning with Perceptrons
+<a id="221-learning-with-perceptrons"></a>
+
+### 2.2.1 Learning with Perceptrons
 
 1. Initialize weights $w_{ij}$ to small, random numbers.
 2. For each t in T iterations
@@ -239,7 +262,7 @@ Let's see how the perceptron learns by training it on a couple of of logical fun
 
 <a id="multi-layer-perceptron"></a>
 
-# Multi-layer Perceptron
+## 2.3 Multi-layer Perceptron
 
 The solution to fitting more complex (*i.e.* non-linear) models with neural networks is to use a more complex network that consists of more than just a single perceptron. The take-home message from the perceptron is that all of the learning happens by adapting the synapse weights until prediction is satisfactory. Hence, a reasonable guess at how to make a perceptron more complex is to simply **add more weights**.
 
@@ -262,9 +285,13 @@ In this sense, it is similar to a single-layer perceptron, except it has to be d
 
 ---
 
+<a id="3-backpropagation"></a>
+
+# 3. Backpropagation
+
 <a id="backpropagation"></a>
 
-# Backpropagation
+## 3.1 Backpropagation
 
 Backpropagation is a method for efficiently computing the gradient of the cost function of a neural network with respect to its parameters.  These partial derivatives can then be used to update the network's parameters using, e.g., gradient descent.  This may be the most common method for training neural networks.  Deriving backpropagation involves numerous clever applications of the chain rule for functions of vectors. 
 
@@ -273,7 +300,7 @@ Backpropagation is a method for efficiently computing the gradient of the cost f
 
 <a id="review-the-chain-rule"></a>
 
-## Review: The chain rule
+### 3.1.1 Review: The chain rule
 
 The chain rule is a way to compute the derivative of a function whose variables are themselves functions of other variables.  If $C$ is a scalar-valued function of a scalar $z$ and $z$ is itself a scalar-valued function of another scalar variable $w$, then the chain rule states that
 $$
@@ -288,7 +315,7 @@ $$
 
 <a id="notation"></a>
 
-## Notation
+## 3.2 Notation
 
 In the following derivation, we'll use the following notation:
 
@@ -314,7 +341,7 @@ $C$ - Cost/error function of the network, which is a function of $a^L$ (the netw
 
 <a id="backpropagation-in-general"></a>
 
-## Backpropagation in general
+## 3.3 Backpropagation in general
 
 In order to train the network using a gradient descent algorithm, we need to know the gradient of each of the parameters with respect to the cost/error function $C$; that is, we need to know $\frac{\partial C}{\partial W^m}$ and $\frac{\partial C}{\partial b^m}$.  It will be sufficient to derive an expression for these gradients in terms of the following terms, which we can compute based on the neural network's architecture:
 
@@ -405,7 +432,9 @@ where the last simplification was made because by convention $\frac{\partial C}{
 $$\frac{\partial C}{\partial z^m} = \left(W^{m + 1\top} \frac{\partial C}{\partial z^{m + 1}}\right) \circ \frac{\partial a^m}{\partial z^m}$$
 ---
 
-### $W^{m + 1\top}$ is weight of previous layer from backward perspective...so it considers previous weights to and similarly for bias too........
+<a id="331-wm-1top-is-weight-of-previous-layer-from-backward-perspe"></a>
+
+### 3.3.1 $W^{m + 1\top}$ is weight of previous layer from backward perspective...so it considers previous weights to and similarly for bias too........
 
 ---
 Note that we now have the ingredients to efficiently compute the gradient of the cost function with respect to the network's parameters:  First, we compute $\frac{\partial C}{\partial z^L_k}$ based on the choice of cost function and nonlinearity.  Then, we recursively can compute $\frac{\partial C}{\partial z^m}$ layer-by-layer based on the term $\frac{\partial C}{\partial z^{m + 1}}$ computed from the previous layer and the nonlinearity of the layer (this is called the "backward pass").
@@ -418,7 +447,7 @@ Note that we now have the ingredients to efficiently compute the gradient of the
 
 <a id="backpropagation-in-practice"></a>
 
-## Backpropagation in practice
+## 3.4 Backpropagation in practice
 
 As discussed above, the exact form of the updates depends on both the chosen cost function and each layer's chosen nonlinearity.  The following two table lists the some common choices for nonlinearities and the required partial derivative for deriving the gradient for each layer:
 
@@ -452,7 +481,9 @@ to obtain the updates.
 ---
 ---
 
-### Example: Sigmoid network with cross-entropy loss using gradient descent
+<a id="341-example-sigmoid-network-with-cross-entropy-loss-using-gr"></a>
+
+### 3.4.1 Example: Sigmoid network with cross-entropy loss using gradient descent
 
 A common network architecture is one with fully connected layers where each layer's nonlinearity is the sigmoid function $a^m = \frac{1}{1 + e^{z^m}}$ and the cost function is the cross-entropy loss $(y - 1)\log(1 - a^L) - y\log(a^L)$.  To compute the updates for gradient descent, we first compute (based on the tables above)
 \begin{align*}
@@ -483,7 +514,7 @@ where $\lambda$ is the learning rate.  This process is repeated until some stopp
 
 <a id="backpropagation-in-practice-2"></a>
 
-## Backpropagation in practice
+## 3.5 Backpropagation in practice
 
 As discussed above, the exact form of the updates depends on both the chosen cost function and each layer's chosen nonlinearity.  The following two table lists the some common choices for nonlinearities and the required partial derivative for deriving the gradient for each layer:
 
@@ -517,7 +548,9 @@ to obtain the updates.
 ---
 ---
 
-### Example: Sigmoid network with cross-entropy loss using gradient descent
+<a id="351-example-sigmoid-network-with-cross-entropy-loss-using-gr"></a>
+
+### 3.5.1 Example: Sigmoid network with cross-entropy loss using gradient descent
 
 A common network architecture is one with fully connected layers where each layer's nonlinearity is the sigmoid function $a^m = \frac{1}{1 + e^{z^m}}$ and the cost function is the cross-entropy loss $(y - 1)\log(1 - a^L) - y\log(a^L)$.  To compute the updates for gradient descent, we first compute (based on the tables above)
 \begin{align*}
@@ -544,19 +577,15 @@ $$W^m = W^m - \lambda \frac{\partial C}{\partial W^m}$$
 $$b^m = b^m - \lambda \frac{\partial C}{\partial b^m}$$
 where $\lambda$ is the learning rate.  This process is repeated until some stopping criteria is met.
 
-
----
----
-
 ---
 
 <a id="neural-network-forward-and-backward-propagation"></a>
 
-# Neural Network Forward and Backward Propagation
+## 3.6 Neural Network Forward and Backward Propagation
 
 <a id="network-architecture"></a>
 
-## Network Architecture
+### 3.6.1 Network Architecture
 - **Input Layer (Layer 1)**: 2 neurons
 - **Hidden Layer (Layer 2)**: 2 neurons
 - **Output Layer (Layer 3)**: 1 neuron
@@ -564,14 +593,14 @@ where $\lambda$ is the learning rate.  This process is repeated until some stopp
 
 <a id="data"></a>
 
-## Data
+### 3.6.2 Data
 | **Input** $$ (x_1, x_2) $$ | **Target Output** $$ (y) $$ |
 |-----------------------------|-----------------------------|
 | (0.5, 0.8)                  | 1                           |
 
 <a id="initial-weights-and-biases"></a>
 
-## Initial Weights and Biases
+### 3.6.3 Initial Weights and Biases
 - **Weights from Input to Hidden Layer** $$ W^1 $$:
 $$
 W^1 = \begin{pmatrix}
@@ -599,9 +628,9 @@ $$
 
 <a id="step-1-forward-propagation"></a>
 
-## Step 1: Forward Propagation
+### 3.6.4 Step 1: Forward Propagation
 
-### 1.1. Pre-activation $$ z^2 $$ for Hidden Layer
+#### 1.1. Pre-activation $$ z^2 $$ for Hidden Layer
 $$
 z^2 = W^1 x + b^1
 $$
@@ -618,7 +647,7 @@ $$
 z^2 = \begin{pmatrix} 0.52 \\ 0.91 \end{pmatrix}
 $$
 
-### 1.2. Activation $$ a^2 $$ for Hidden Layer
+#### 1.2. Activation $$ a^2 $$ for Hidden Layer
 $$
 a^2 = \sigma(z^2) = \frac{1}{1 + e^{-z^2}}
 $$
@@ -632,7 +661,7 @@ $$
 a^2 = \begin{pmatrix} 0.627 \\ 0.713 \end{pmatrix}
 $$
 
-### 1.3. Pre-activation $$ z^3 $$ for Output Layer
+#### 1.3. Pre-activation $$ z^3 $$ for Output Layer
 $$
 z^3 = W^2 a^2 + b^2
 $$
@@ -643,7 +672,7 @@ $$
 z^3 = 0.5 \cdot 0.627 + 0.6 \cdot 0.713 + 0.3 = 1.0413
 $$
 
-### 1.4. Activation $$ a^3 $$ for Output Layer
+#### 1.4. Activation $$ a^3 $$ for Output Layer
 $$
 a^3 = \sigma(z^3) = \frac{1}{1 + e^{-1.0413}} \approx 0.739
 $$
@@ -655,9 +684,9 @@ $$
 
 <a id="step-2-backpropagation"></a>
 
-## Step 2: Backpropagation
+### 3.6.5 Step 2: Backpropagation
 
-### 2.1. Error at Output Layer
+#### 2.1. Error at Output Layer
 The cost function $$ J $$ (MSE):
 $$
 J = \frac{1}{2} (y - \hat{y})^2
@@ -680,7 +709,7 @@ $$
 \frac{\partial J}{\partial z^3} = (0.739 - 1) \cdot 0.1929 = -0.0503
 $$
 
-### 2.2. Gradient for $$ W^2 $$ and $$ b^2 $$
+#### 2.2. Gradient for $$ W^2 $$ and $$ b^2 $$
 $$
 \frac{\partial J}{\partial W^2} = \frac{\partial J}{\partial z^3} \cdot (a^2)^T
 $$
@@ -698,7 +727,7 @@ $$
 \frac{\partial J}{\partial b^2} = \frac{\partial J}{\partial z^3} = -0.0503
 $$
 
-### 2.3. Backpropagate to Hidden Layer
+#### 2.3. Backpropagate to Hidden Layer
 $$
 \frac{\partial J}{\partial z^2} = \left( W^2 \right)^T \cdot \frac{\partial J}{\partial z^3} \cdot \sigma'(z^2)
 $$
@@ -728,7 +757,7 @@ $$
 \frac{\partial J}{\partial z^2} = \begin{pmatrix} -0.00588 \\ -0.00617 \end{pmatrix}
 $$
 
-### 2.4. Gradient for $$ W^1 $$ and $$ b^1 $$
+#### 2.4. Gradient for $$ W^1 $$ and $$ b^1 $$
 $$
 \frac{\partial J}{\partial W^1} = \frac{\partial J}{\partial z^2} \cdot (x)^T
 $$
@@ -745,19 +774,21 @@ $$
 
 ---
 
-### Summary of Gradient Updates:
+#### Summary of Gradient Updates:
 - **$ \Delta W^2 $**: $ \begin{pmatrix} -0.03155 \\ -0.03587 \end{pmatrix} $  
 - **$ \Delta b^2 $**: $ -0.0503 $  
 - **$ \Delta W^1 $**: $ \begin{pmatrix} -0.00294 \\ -0.00308 \end{pmatrix} $ 
 - **$ \Delta b^1 $**: $ \begin{pmatrix} -0.00588 \\ -0.00617 \end{pmatrix} $ 
 
- 
-
 ---
+
+<a id="4-training-components"></a>
+
+# 4. Training Components
 
 <a id="activation-functions-comparison-table"></a>
 
-# Activation Functions: Comparison Table
+## 4.1 Activation Functions: Comparison Table
 
 | Function | Equation | Derivative | Use Cases | Advantages | Disadvantages |
 |----------|----------|------------|-----------|------------|---------------|
@@ -777,7 +808,7 @@ $$
 
 <a id="loss-functions"></a>
 
-# Loss functions:
+## 4.2 Loss functions:
 
 | Loss Function | Equation | Use Cases | Advantages | Disadvantages |
 |---------------|----------|-----------|------------|---------------|
@@ -794,7 +825,7 @@ $$
 
 <a id="optimizers"></a>
 
-# optimizers:
+## 4.3 optimizers:
 ![z.jpeg](images/dlnotes/cell29_z.jpeg)
 
 | Optimizer | Where It's Used | Update Strategy | Advantages | Disadvantages |
@@ -844,17 +875,17 @@ In practice, standard ReLU is often chosen unless the model experiences vanishin
 | **Overfitting and Underfitting** | **Overfitting**: Model performs well on training data but poorly on unseen data.<br>**Underfitting**: Model performs poorly on both training and unseen data. | - How do you detect overfitting?<br>- What methods can you use to mitigate it?                | Bias-variance tradeoff, generalization, cross-validation, regularization methods                  |
 | **Weight Initialization**     | Strategy for setting the initial values of the weights before training starts.  | - How do different initialization methods affect training?<br>- What’s the Xavier/He initialization? | Xavier initialization, He initialization, convergence speed, symmetry breaking                   |
 
- 
-
 ---
 
 <a id="why-bais-is-there-in-parameters"></a>
 
-### why bais is there in parameters?
+## 4.4 why bais is there in parameters?
 
 In neural networks, **bias** is an important parameter that plays a crucial role alongside weights in determining the output of a neuron. Here's when and why to use bias:
 
-### When to Use Bias
+<a id="441-when-to-use-bias"></a>
+
+### 4.4.1 When to Use Bias
 1. **Every Neuron**: 
    - In most architectures, each neuron (or unit) in a layer should have an associated bias. This is true for fully connected layers, convolutional layers, and recurrent layers. 
    - The bias allows the activation function to shift to the left or right, which enables the model to better fit the training data.
@@ -865,7 +896,9 @@ In neural networks, **bias** is an important parameter that plays a crucial role
 3. **Learning Complex Functions**:
    - Bias helps the model learn more complex functions. For example, if you consider a linear model \(y = wx + b\), the weight \(w\) determines the slope, while the bias \(b\) allows the model to fit data that doesn't necessarily pass through the origin.
 
-### When Not to Use Bias
+<a id="442-when-not-to-use-bias"></a>
+
+### 4.4.2 When Not to Use Bias
 1. **Certain Architectures**:
    - Some specific architectures or configurations might not use bias, such as:
      - **Output Layer of Some Models**: For example, in some cases, particularly when performing regression tasks, the output layer might not use bias if the problem is strictly linear and passes through the origin.
@@ -874,7 +907,9 @@ In neural networks, **bias** is an important parameter that plays a crucial role
 2. **Zero Initialization**:
    - When initializing weights, biases are often initialized to zero, but for some specific architectures, especially those using techniques like Layer Normalization or Batch Normalization, you may decide to omit bias to avoid redundancy.
 
-### Summary
+<a id="443-summary"></a>
+
+### 4.4.3 Summary
 - **Bias is generally essential** for neural networks as it allows for flexibility in the model and enhances its capacity to learn from the data.
 - **In most scenarios**, it is advisable to include bias in each layer, especially in fully connected and convolutional layers, to achieve better learning performance. 
 

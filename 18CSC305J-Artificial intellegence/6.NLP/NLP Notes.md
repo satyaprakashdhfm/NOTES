@@ -4,36 +4,36 @@
 
 ## Index
 
-1. [INDEX](#index)
-2. [RNN--are sequence models...not limited to nlp](#rnn-are-sequence-models-not-limited-to-nlp)
-3. [Recurrent Neural Network (RNN) Formulas](#recurrent-neural-network-rnn-formulas)
-4. [Simple RNN with 4 Neurons](#simple-rnn-with-4-neurons)
-   - [RNN Structure](#rnn-structure)
-   - [Parameter Calculation](#parameter-calculation)
-   - [Summary](#summary)
-5. [Code Overview](#code-overview)
-6. [Understanding the Vanishing Gradient Problem in RNNs](#understanding-the-vanishing-gradient-problem-in-rn)
-   - [Why the Vanishing Gradient Problem Occurs](#why-the-vanishing-gradient-problem-occurs)
-   - [Solutions for the Vanishing Gradient Problem](#solutions-for-the-vanishing-gradient-problem)
-   - [Solutions for the Exploding Gradient Problem](#solutions-for-the-exploding-gradient-problem)
-   - [Conclusion](#conclusion)
-7. [NLP Models Overview](#nlp-models-overview)
-8. [Bidirectional RNN (BiRNN)](#bidirectional-rnn-birnn)
-9. [LSTM (Long Short-Term Memory)](#lstm-long-short-term-memory)
-10. [Bidirectional LSTM (BiLSTM)](#bidirectional-lstm-bilstm)
-11. [Gated Recurrent Unit (GRU)](#gated-recurrent-unit-gru)
-12. [Sequence-to-Sequence (Seq2Seq) Architecture](#sequence-to-sequence-seq2seq-architecture)
-13. [1. Attention Mechanism](#1-attention-mechanism)
-14. [Attention Mechanism Overview--Self-Attention: A broader concept that can be used independe…](#attention-mechanism-overview-self-attention-a-broa)
-15. [Self-Attention Calculation](#self-attention-calculation)
-16. [mistral 7b model prediction](#mistral-7b-model-prediction)
-17. [Transformer Architecture-Attention in Transformers-2017 : Transformers can be thought of a…](#transformer-architecture-attention-in-transformers)
-18. [Parameters Count in Transformer Architecture](#parameters-count-in-transformer-architecture)
-19. [BERT Overview](#bert-overview)
-20. [GPT Overview](#gpt-overview)
-21. [GPT Model Evolution Overview](#gpt-model-evolution-overview)
-22. [DeepSeek R1 Overview](#deepseek-r1-overview)
-23. [now](#now)
+- [1. Recurrent Neural Networks](#1-recurrent-neural-networks)
+  - [1.1 RNN--are sequence models...not limited to nlp](#rnn-are-sequence-models-not-limited-to-nlp)
+  - [1.2 Recurrent Neural Network (RNN) Formulas](#recurrent-neural-network-rnn-formulas)
+  - [1.3 Simple RNN with 4 Neurons](#simple-rnn-with-4-neurons)
+  - [1.4 Code Overview](#code-overview)
+  - [1.5 Understanding the Vanishing Gradient Problem in RNNs](#understanding-the-vanishing-gradient-problem-in-rn)
+- [2. Sequence Models](#2-sequence-models)
+  - [2.1 NLP Models Overview](#nlp-models-overview)
+  - [2.2 Bidirectional RNN (BiRNN)](#bidirectional-rnn-birnn)
+  - [2.3 LSTM (Long Short-Term Memory)](#lstm-long-short-term-memory)
+  - [2.4 Bidirectional LSTM (BiLSTM)](#bidirectional-lstm-bilstm)
+  - [2.5 Gated Recurrent Unit (GRU)](#gated-recurrent-unit-gru)
+- [3. Encoder-Decoder Models](#3-encoder-decoder-models)
+  - [3.1 Sequence-to-Sequence (Seq2Seq) Architecture](#sequence-to-sequence-seq2seq-architecture)
+  - [3.2 Encoders and Decoders: Types and Variants](#encoders-and-decoders)
+- [4. Attention and Transformers](#4-attention-and-transformers)
+  - [4.1 Attention Mechanism](#1-attention-mechanism)
+  - [4.2 Attention Mechanism Overview](#attention-mechanism-overview-self-attention-a-broa)
+  - [4.3 Self-Attention Calculation](#self-attention-calculation)
+  - [4.4 mistral 7b model prediction](#mistral-7b-model-prediction)
+  - [4.5 Transformer Architecture-Attention in Transformers-2017 : Transformers can be...](#transformer-architecture-attention-in-transformers)
+  - [4.6 Parameters Count in Transformer Architecture](#parameters-count-in-transformer-architecture)
+- [5. Pre-trained Models: BERT, GPT, DeepSeek](#5-pre-trained-models-bert-gpt-deepseek)
+  - [5.1 BERT Overview](#bert-overview)
+  - [5.2 GPT Overview](#gpt-overview)
+  - [5.3 GPT Model Evolution Overview](#gpt-model-evolution-overview)
+  - [5.4 DeepSeek R1 Overview](#deepseek-r1-overview)
+  - [5.5 now](#now)
+
+---
 
 <a id="index"></a>
 
@@ -56,21 +56,29 @@
 
 ---
 
+<a id="1-recurrent-neural-networks"></a>
+
+# 1. Recurrent Neural Networks
+
 <a id="rnn-are-sequence-models-not-limited-to-nlp"></a>
 
-# RNN--are sequence models...not limited to nlp
+## 1.1 RNN--are sequence models...not limited to nlp
 https://karpathy.github.io/2015/05/21/rnn-effectiveness/
 
 ---
 
 https://medium.com/@thisislong/building-a-recurrent-neural-network-from-scratch-ba9b27a42856
 
+---
+
 <a id="recurrent-neural-network-rnn-formulas"></a>
 
-# Recurrent Neural Network (RNN) Formulas
+## 1.2 Recurrent Neural Network (RNN) Formulas
 ![image.png](images/nlp-notes/cell09_image.png)
 
-### Input Transformation
+<a id="121-input-transformation"></a>
+
+### 1.2.1 Input Transformation
 1. At each time step $t$, the input vector $x_t$ is transformed by weights:
 
    $$
@@ -80,13 +88,17 @@ https://medium.com/@thisislong/building-a-recurrent-neural-network-from-scratch-
    - $W$ and $U$ are weight matrices for the hidden state and input.
    - $b$ is the bias term.
 
-### Activation Function
+<a id="122-activation-function"></a>
+
+### 1.2.2 Activation Function
 2. The hidden state $s_t$ is passed through an activation function (e.g., $\tanh$) to obtain $a_t$:
    $$
    a_t = \tanh(s_t)
    $$
 
-### Output Prediction
+<a id="123-output-prediction"></a>
+
+### 1.2.3 Output Prediction
 3. Output is calculated using weights $V$:
    $$
    o_t = V \cdot a_t + c
@@ -98,13 +110,17 @@ https://medium.com/@thisislong/building-a-recurrent-neural-network-from-scratch-
    \hat{y}_t = \text{softmax}(o_t)
    $$
 
-### Loss Calculation
+<a id="124-loss-calculation"></a>
+
+### 1.2.4 Loss Calculation
 5. Cross-entropy loss is used for each time step:
    $$
    L_t = -y_t \cdot \log(\hat{y}_t)
    $$
 
-### Backpropagation Through Time (BPTT)
+<a id="125-backpropagation-through-time-bptt"></a>
+
+### 1.2.5 Backpropagation Through Time (BPTT)
 ![image-2.png](images/nlp-notes/cell09_image-2.png)
 #### Gradients at Output Layer
 6. Gradient of loss w.r.t. output $\hat{y}_t$:
@@ -153,18 +169,18 @@ This ensures dependencies across time steps are considered when updating weights
 
 <a id="simple-rnn-with-4-neurons"></a>
 
-# Simple RNN with 4 Neurons
+## 1.3 Simple RNN with 4 Neurons
 
 <a id="rnn-structure"></a>
 
-## RNN Structure
+### 1.3.1 RNN Structure
 
 For our RNN, we will assume:
 - **Input size**: 3 (features)
 - **Hidden layer size**: 4 (neurons)
 - **Output size**: 1 (for simplicity)
 
-### Diagram of the RNN
+#### Diagram of the RNN
 
 ```
 Input Layer         Hidden Layer         Output Layer
@@ -181,14 +197,14 @@ Input Layer         Hidden Layer         Output Layer
 
 <a id="parameter-calculation"></a>
 
-## Parameter Calculation
+### 1.3.2 Parameter Calculation
 
 To compute the number of parameters in this RNN, we consider:
 1. **Input weights**: The weights connecting the input layer to the hidden layer.
 2. **Recurrent weights**: The weights connecting the hidden layer to itself.
 3. **Biases**: Each neuron in the hidden layer has a bias.
 
-### Formula for RNN Parameters
+#### Formula for RNN Parameters
 
 The number of parameters can be calculated using the following formula:
 
@@ -202,7 +218,7 @@ Where:
 - Biases for hidden layer = $ \text{hidden size} $
 - Bias for output layer = $ 1 $
 
-### Applying Values
+#### Applying Values
 
 For our RNN:
 - Input size ($i$) = 3
@@ -216,7 +232,7 @@ Now substituting into the formula:
 3. Hidden biases: $ 4 $
 4. Output bias: $ 1 $
 
-### Total Calculation
+#### Total Calculation
 
 Now, summing these values:
 
@@ -228,7 +244,7 @@ Thus, the total number of parameters in this simple RNN is **33**.
 
 <a id="summary"></a>
 
-## Summary
+### 1.3.3 Summary
 
 In summary, we constructed a simple RNN with:
 - **Input Size**: 3
@@ -262,9 +278,11 @@ Where:
 
 ![xyz.png](images/nlp-notes/cell14_xyz.png)
 
+---
+
 <a id="code-overview"></a>
 
-### Code Overview
+## 1.4 Code Overview
 
 The code implements a basic RNN to classify sentences as positive or negative sentiment. It involves the following main components:
 
@@ -280,9 +298,13 @@ The code implements a basic RNN to classify sentences as positive or negative se
 
 6. **Prediction Function**: A separate function to make predictions on new input sentences.
 
-### Detailed Explanation
+<a id="141-detailed-explanation"></a>
 
-#### 1. **Activation Functions**
+### 1.4.1 Detailed Explanation
+
+<a id="142-activation-functions"></a>
+
+### 1.4.2 **Activation Functions**
 
 ```python
 def sigmoid(x):
@@ -291,7 +313,9 @@ def sigmoid(x):
 
 - The **sigmoid function** maps any real-valued number to the range (0, 1). This is useful for modeling probabilities, which is suitable for binary classification tasks.
 
-#### 2. **Weight Initialization**
+<a id="143-weight-initialization"></a>
+
+### 1.4.3 **Weight Initialization**
 
 Weights and biases are initialized randomly and set to zeros:
 
@@ -308,7 +332,9 @@ by = np.zeros((output_size, 1))
 - `Why`: Weights connecting the hidden layer to the output layer.
 - `bh` and `by`: Biases for the hidden and output layers.
 
-#### 3. **Data Preparation**
+<a id="144-data-preparation"></a>
+
+### 1.4.4 **Data Preparation**
 
 ```python
 data = [
@@ -338,7 +364,9 @@ def one_hot_encode(sentence):
 
 - The `one_hot_encode` function converts each sentence into a one-hot encoded vector that represents the presence of each word in the vocabulary.
 
-#### 4. **Forward and Backward Pass Function**
+<a id="145-forward-and-backward-pass-function"></a>
+
+### 1.4.5 **Forward and Backward Pass Function**
 
 ```python
 def forward_backward(X, Y, h_prev):
@@ -383,7 +411,9 @@ def forward_backward(X, Y, h_prev):
 - **Weight Update**:
   - The weights and biases are updated based on the calculated gradients and the learning rate `alpha`.
 
-#### 5. **Training Loop**
+<a id="146-training-loop"></a>
+
+### 1.4.6 **Training Loop**
 
 ```python
 for epoch in range(epochs):
@@ -396,7 +426,9 @@ for epoch in range(epochs):
 - The outer loop runs for a specified number of `epochs`, and the inner loop processes each training example.
 - The hidden state is updated for each example, and the loss is printed every 10 epochs to monitor training progress.
 
-#### 6. **Prediction Function**
+<a id="147-prediction-function"></a>
+
+### 1.4.7 **Prediction Function**
 
 ```python
 def predict(sentence):
@@ -409,23 +441,23 @@ def predict(sentence):
 
 - The `predict` function takes a sentence as input, encodes it to a one-hot vector, computes the hidden state and prediction, and returns a label based on a threshold (0.5 in this case).
 
-### Conclusion
+<a id="148-conclusion"></a>
+
+### 1.4.8 Conclusion
 
 The provided code implements a simple RNN for sentiment classification. It involves encoding sentences into a suitable format, performing forward and backward passes to learn the weights through training, and predicting sentiment for new sentences. The key concepts illustrated include activation functions, weight initialization, forward and backward propagation, and the training loop. 
 
 ---
 
----
----
 <a id="understanding-the-vanishing-gradient-problem-in-rn"></a>
 
-# Understanding the Vanishing Gradient Problem in RNNs
+## 1.5 Understanding the Vanishing Gradient Problem in RNNs
 
 The **vanishing gradient problem** is a significant issue in training Recurrent Neural Networks (RNNs). It occurs when gradients of the loss function become too small as they are propagated backward through the network, making it difficult for the model to learn long-term dependencies.
 
 <a id="why-the-vanishing-gradient-problem-occurs"></a>
 
-## Why the Vanishing Gradient Problem Occurs
+### 1.5.1 Why the Vanishing Gradient Problem Occurs
 
 1. **Activation Functions**:
    - Many activation functions, like the sigmoid or tanh, squash their inputs to a small range (e.g., 0 to 1 for sigmoid). This can lead to very small gradients during backpropagation, especially when the inputs to these functions are large or small.
@@ -438,7 +470,7 @@ The **vanishing gradient problem** is a significant issue in training Recurrent 
 
 <a id="solutions-for-the-vanishing-gradient-problem"></a>
 
-## Solutions for the Vanishing Gradient Problem
+### 1.5.2 Solutions for the Vanishing Gradient Problem
 
 1. **Weight Initialization**:
    - Using advanced weight initialization techniques like **He initialization** helps to keep the gradients in a suitable range during the early stages of training.
@@ -451,11 +483,11 @@ The **vanishing gradient problem** is a significant issue in training Recurrent 
 
 <a id="solutions-for-the-exploding-gradient-problem"></a>
 
-## Solutions for the Exploding Gradient Problem
+### 1.5.3 Solutions for the Exploding Gradient Problem
 
 While the vanishing gradient problem is significant, RNNs also face the **exploding gradient problem**, where gradients grow exponentially during backpropagation, leading to unstable updates.
 
-### Common Solutions
+#### Common Solutions
 
 1. **Truncated Backpropagation**:
    - Limit the backpropagation to a fixed number of time steps, which can prevent the gradients from exploding due to a very long sequence.
@@ -468,7 +500,7 @@ While the vanishing gradient problem is significant, RNNs also face the **explod
 
 <a id="conclusion"></a>
 
-## Conclusion
+### 1.5.4 Conclusion
 
 The vanishing gradient problem is a common challenge in training RNNs, making it difficult for the model to learn long-term dependencies. Employing solutions such as weight initialization, LSTM/GRU architectures, and techniques for mitigating the exploding gradient problem can significantly improve training effectiveness.
 
@@ -480,9 +512,15 @@ The vanishing gradient problem is a common challenge in training RNNs, making it
 
 Here’s a list of some of the most famous NLP models along with their development years and purposes:
 
+---
+
+<a id="2-sequence-models"></a>
+
+# 2. Sequence Models
+
 <a id="nlp-models-overview"></a>
 
-# NLP Models Overview
+## 2.1 NLP Models Overview
 
 1. RNN (1986) - Developed for processing sequential data.
 
@@ -509,13 +547,17 @@ Here’s a list of some of the most famous NLP models along with their developme
 12. Claude (2023) - Developed to enhance conversational AI with a focus on context and relevance.
 
 
-### Definitions
+<a id="211-definitions"></a>
+
+### 2.1.1 Definitions
 
 - **Context Length**: The maximum number of tokens a model can process and retain context for at a time. Longer context lengths allow models to consider more text at once but increase computational requirements.
 - **Input Sentence Length**: The total number of tokens in the input sequence, which a model handles as it processes the sentence. Models often truncate or split inputs exceeding their maximum context length.
 
 
-### Table of Models with Context Length, Input Sentence Length Capabilities, and Parameter Counts
+<a id="212-table-of-models-with-context-length-input-sentence-lengt"></a>
+
+### 2.1.2 Table of Models with Context Length, Input Sentence Length Capabilities, and Parameter Counts
 
 | Model                    | Context Length (tokens) | Input Sentence Length (tokens) | Parameter Count       |
 |--------------------------|-------------------------|--------------------------------|-----------------------|
@@ -536,23 +578,34 @@ Here’s a list of some of the most famous NLP models along with their developme
 ---
 
 BiRNN is an acyclic graph.
+
+---
+
 <a id="bidirectional-rnn-birnn"></a>
 
-## Bidirectional RNN (BiRNN)
+## 2.2 Bidirectional RNN (BiRNN)
 
-### Overview
+<a id="221-overview"></a>
+
+### 2.2.1 Overview
 A Bidirectional RNN (BiRNN) is a type of Recurrent Neural Network that processes input sequences in both forward and backward directions. This allows the model to capture context from both past and future states, enhancing its understanding of sequential data.
 
-### Key Features
+<a id="222-key-features"></a>
+
+### 2.2.2 Key Features
 - **Dual Processing**: Consists of two RNN layers—one processing the sequence from start to end (forward) and the other from end to start (backward).
 - **Contextual Awareness**: Improves performance on tasks by utilizing information from both directions.
 
-### Architecture
+<a id="223-architecture"></a>
+
+### 2.2.3 Architecture
 1. **Forward RNN**: Processes the input sequence from beginning to end.
 2. **Backward RNN**: Processes the input sequence from end to beginning.
 3. **Output Combination**: Outputs from both directions are combined (e.g., concatenated or summed).
 
-### Parameters
+<a id="224-parameters"></a>
+
+### 2.2.4 Parameters
 The total number of parameters can be calculated as:
 
 $$
@@ -563,28 +616,33 @@ Where:
 - $i$ = input size
 - $h$ = number of hidden units
 
-### Applications
+<a id="225-applications"></a>
+
+### 2.2.5 Applications
 - **Sentiment Analysis**
 - **Machine Translation**
 - **Named Entity Recognition (NER)**
 - **Speech Recognition**
 
-### Advantages
+<a id="226-advantages"></a>
+
+### 2.2.6 Advantages
 - **Enhanced Contextual Understanding**: Captures dependencies more effectively than unidirectional models.
 
-### Disadvantages
-- **Increased Complexity**: Requires more computational resources and longer training times.
+<a id="227-disadvantages"></a>
 
----
- 
+### 2.2.7 Disadvantages
+- **Increased Complexity**: Requires more computational resources and longer training times.
 
 ---
 
 <a id="lstm-long-short-term-memory"></a>
 
-## LSTM (Long Short-Term Memory)
+## 2.3 LSTM (Long Short-Term Memory)
 
-### Summary Table
+<a id="231-summary-table"></a>
+
+### 2.3.1 Summary Table
 
 | Layer Type        | Number of Units               |
 |-------------------|-------------------------------|
@@ -593,14 +651,20 @@ Where:
 | **Output Layer**  | 1 (binary) / number of classes (multi-class) |
 
 
-### Overview
+<a id="232-overview"></a>
+
+### 2.3.2 Overview
 LSTM is a type of Recurrent Neural Network (RNN) architecture designed to overcome the limitations of traditional RNNs, particularly the vanishing gradient problem. It was introduced by Hochreiter and Schmidhuber in 1997 and is particularly effective for tasks involving sequential data.
 
-### Key Features
+<a id="233-key-features"></a>
+
+### 2.3.3 Key Features
 - **Memory Cell**: LSTM includes a memory cell that can maintain information over long periods, allowing it to learn long-term dependencies.
 - **Gating Mechanism**: LSTMs use three gates (input gate, forget gate, output gate) to control the flow of information into and out of the memory cell.
 
-### Architecture
+<a id="234-architecture"></a>
+
+### 2.3.4 Architecture
 
 ![image.png](images/nlp-notes/cell21_image.png)
 
@@ -620,39 +684,52 @@ LSTM is a type of Recurrent Neural Network (RNN) architecture designed to overco
    - **Hidden State Update ($h_t$)**: Produces the output for the current time step.
      $$ h_t = o_t \cdot \tanh(c_t) $$
 
-### Applications
+<a id="235-applications"></a>
+
+### 2.3.5 Applications
 LSTMs are widely used in various NLP tasks and other sequential data applications, including:
 - **Language Translation**: Translating sentences from one language to another.
 - **Speech Recognition**: Converting spoken language into text.
 - **Time Series Forecasting**: Predicting future values based on past sequences.
 - **Text Generation**: Generating coherent text based on input prompts.
 
-### Advantages
+<a id="236-advantages"></a>
+
+### 2.3.6 Advantages
 - **Long-Term Dependencies**: Capable of learning dependencies over long sequences, making them suitable for complex tasks.
 - **Robustness to Vanishing Gradient**: Designed to mitigate the vanishing gradient problem common in traditional RNNs.
 
-### Disadvantages
+<a id="237-disadvantages"></a>
+
+### 2.3.7 Disadvantages
 - **Complexity**: More complex than standard RNNs, requiring more computational resources and time for training.
 - **Overfitting**: Prone to overfitting, especially on smaller datasets.
 
-### Summary
+<a id="238-summary"></a>
+
+### 2.3.8 Summary
 LSTM networks are a powerful tool for modeling sequential data due to their ability to retain and manipulate information over long periods. Their architecture, which includes a memory cell and gating mechanisms, allows them to effectively learn from complex patterns in data, making them a popular choice for various NLP tasks and beyond.
- 
 
 ---
 
 <a id="bidirectional-lstm-bilstm"></a>
 
-### Bidirectional LSTM (BiLSTM)
+## 2.4 Bidirectional LSTM (BiLSTM)
 
-#### Overview
+<a id="241-overview"></a>
+
+### 2.4.1 Overview
 A Bidirectional LSTM (BiLSTM) is an advanced type of Recurrent Neural Network (RNN) that processes sequential data in both forward and backward directions. This dual processing allows the model to capture context from both past and future states, making it particularly effective for tasks in Natural Language Processing (NLP).
 
-#### Key Features
+<a id="242-key-features"></a>
+
+### 2.4.2 Key Features
 - **Dual LSTM Layers**: BiLSTM consists of two LSTM layers—one processing the input sequence in the forward direction and the other in the backward direction.
 - **Improved Context Understanding**: By considering both preceding and following words, BiLSTMs enhance the model's ability to understand word meanings based on their context.
 
-#### Architecture
+<a id="243-architecture"></a>
+
+### 2.4.3 Architecture
 The architecture of a BiLSTM can be illustrated as follows:
 
 1. **Forward LSTM**: Processes the input sequence from start to end.
@@ -662,13 +739,17 @@ The outputs from both LSTMs are combined to produce the final output, which can 
 
 ![image.png](images/nlp-notes/cell22_image.png)
 
-#### Working Principles
+<a id="244-working-principles"></a>
+
+### 2.4.4 Working Principles
 1. **Input Sequence**: The input sequence is fed into both LSTMs.
 2. **Forward Processing**: The forward LSTM captures information from previous time steps.
 3. **Backward Processing**: The backward LSTM captures information from subsequent time steps.
 4. **Output Combination**: The outputs from both directions are merged to form a comprehensive representation of the input sequence.
 
-#### Parameters
+<a id="245-parameters"></a>
+
+### 2.4.5 Parameters
 The total number of parameters in a BiLSTM can be calculated using the formula:
 
 $$
@@ -679,7 +760,9 @@ Where:
 - $i$ = input size (number of features)
 - $h$ = number of hidden units
 
-#### Explanation of Parameters:
+<a id="246-explanation-of-parameters"></a>
+
+### 2.4.6 Explanation of Parameters:
 1. **Input Weights**:
    - Each gate in both LSTMs has weights connecting inputs to hidden states, contributing $h \times i$ for each direction.
 2. **Recurrent Weights**:
@@ -689,22 +772,30 @@ Where:
 
 Since there are two sets of LSTMs (forward and backward), we multiply by 2.
 
-#### Applications
+<a id="247-applications"></a>
+
+### 2.4.7 Applications
 BiLSTMs are widely used in various NLP tasks, including:
 - **Sentiment Analysis**: Understanding sentiment by considering context from both directions.
 - **Machine Translation**: Translating sentences while capturing context effectively.
 - **Named Entity Recognition (NER)**: Identifying entities within text using contextual clues.
 - **Text Classification**: Classifying text into categories based on comprehensive context.
 
-#### Advantages
+<a id="248-advantages"></a>
+
+### 2.4.8 Advantages
 - **Enhanced Contextual Understanding**: Captures dependencies more effectively than unidirectional models.
 - **Improved Performance**: Often leads to better performance in NLP tasks due to richer context utilization.
 
-#### Disadvantages
+<a id="249-disadvantages"></a>
+
+### 2.4.9 Disadvantages
 - **Increased Computational Complexity**: Requires more resources and time for training compared to unidirectional LSTMs.
 - **Slower Training Times**: The dual processing may lead to longer training durations.
 
-### Summary
+<a id="2410-summary"></a>
+
+### 2.4.10 Summary
 Bidirectional LSTMs are a powerful extension of traditional LSTMs, enabling them to process information from both past and future contexts. This capability makes them particularly effective for various NLP applications, enhancing performance in tasks that require a deep understanding of language structure and meaning.
  
 
@@ -715,18 +806,26 @@ Bidirectional LSTMs are a powerful extension of traditional LSTMs, enabling them
 
 ![image.png](images/nlp-notes/cell23_image.png)
 
+---
+
 <a id="gated-recurrent-unit-gru"></a>
 
-## Gated Recurrent Unit (GRU)
+## 2.5 Gated Recurrent Unit (GRU)
 
-### Overview
+<a id="251-overview"></a>
+
+### 2.5.1 Overview
 The Gated Recurrent Unit (GRU) is a type of Recurrent Neural Network (RNN) architecture introduced by Cho et al. in 2014. It simplifies the LSTM architecture while maintaining similar performance in modeling sequential data. GRUs are designed to capture dependencies in time series and natural language data effectively.
 
-### Key Features
+<a id="252-key-features"></a>
+
+### 2.5.2 Key Features
 - **Simplified Structure**: GRUs have two gates (update gate and reset gate) compared to LSTMs, which have three gates.
 - **Fewer Parameters**: Due to their simpler architecture, GRUs typically have fewer parameters than LSTMs, making them faster to train and less prone to overfitting.
 
-### Architecture
+<a id="253-architecture"></a>
+
+### 2.5.3 Architecture
 The GRU architecture consists of:
 1. **Update Gate ($z_t$)**: Determines how much of the past information needs to be passed along to the future.
    $$
@@ -748,7 +847,9 @@ The GRU architecture consists of:
    h_t = (1 - z_t) \odot h_{t-1} + z_t \odot \tilde{h}_t
    $$
 
-### Parameters
+<a id="254-parameters"></a>
+
+### 2.5.4 Parameters
 The total number of parameters in a GRU can be calculated using the following formula:
 
 $$
@@ -769,39 +870,56 @@ Where:
 
 Since there are three components (update gate, reset gate, and candidate hidden state), we multiply by 3.
 
-### Applications
+<a id="255-applications"></a>
+
+### 2.5.5 Applications
 GRUs are widely used in various NLP tasks and other sequential data applications, including:
 - **Language Modeling**: Predicting the next word in a sentence.
 - **Machine Translation**: Translating sentences from one language to another.
 - **Speech Recognition**: Converting spoken language into text.
 - **Time Series Prediction**: Forecasting future values based on historical data.
 
-### Advantages
+<a id="256-advantages"></a>
+
+### 2.5.6 Advantages
 - **Efficiency**: Faster training times due to fewer parameters compared to LSTMs.
 - **Performance**: Often achieves comparable performance to LSTMs on various tasks.
 
-### Disadvantages
+<a id="257-disadvantages"></a>
+
+### 2.5.7 Disadvantages
 - **Limited Control**: Lacks an explicit cell state like LSTMs, which may impact performance on certain tasks requiring fine-grained memory control.
 
-### Summary
+<a id="258-summary"></a>
+
+### 2.5.8 Summary
 GRUs are a powerful alternative to traditional RNNs and LSTMs for modeling sequential data. Their simplified architecture allows for efficient training while still capturing essential patterns in time-dependent data.
- 
 
 ---
 
+<a id="3-encoder-decoder-models"></a>
+
+# 3. Encoder-Decoder Models
+
 <a id="sequence-to-sequence-seq2seq-architecture"></a>
 
-### Sequence-to-Sequence (Seq2Seq) Architecture
+## 3.1 Sequence-to-Sequence (Seq2Seq) Architecture
 ![image.png](images/nlp-notes/cell25_image.png)
 ![image-2.png](images/nlp-notes/cell25_image-2.png)
 
-### Encoder-Decoder Architecture and Its Evolution
+<a id="311-encoder-decoder-architecture-and-its-evolution"></a>
+
+### 3.1.1 Encoder-Decoder Architecture and Its Evolution
 
 
-#### Overview
+<a id="312-overview"></a>
+
+### 3.1.2 Overview
 The Sequence-to-Sequence (Seq2Seq) architecture is a model designed to transform one sequence into another. It is particularly useful for tasks where the input and output sequences may differ in length, such as machine translation, text summarization, and conversational agents.
 
-#### Components
+<a id="313-components"></a>
+
+### 3.1.3 Components
 1. **Encoder**:
    - The encoder processes the input sequence and converts it into a context vector (a fixed-length representation). This vector captures the essential information from the input sequence.
    - Typically implemented using RNNs, LSTMs, or GRUs.
@@ -810,7 +928,9 @@ The Sequence-to-Sequence (Seq2Seq) architecture is a model designed to transform
    - The decoder takes the context vector produced by the encoder and generates the output sequence one element at a time.
    - It uses the context vector as its initial hidden state and may also incorporate previously generated outputs to inform future predictions.
 
-#### How It Works
+<a id="314-how-it-works"></a>
+
+### 3.1.4 How It Works
 1. **Encoding Phase**:
    - The input sequence is fed into the encoder, which processes it step-by-step.
    - At each time step, the encoder updates its hidden state based on the current input and the previous hidden state.
@@ -821,24 +941,165 @@ The Sequence-to-Sequence (Seq2Seq) architecture is a model designed to transform
    - It generates the output sequence by predicting one element at a time until a special end-of-sequence token is produced.
    - During decoding, attention mechanisms can be applied to allow the decoder to focus on different parts of the input sequence for each output element.
 
-#### Applications
+<a id="315-applications"></a>
+
+### 3.1.5 Applications
 - **Machine Translation**: Converting sentences from one language to another (e.g., English to Spanish).
 - **Text Summarization**: Creating concise summaries of longer documents.
 - **Speech Recognition**: Transcribing spoken language into text.
 - **Chatbots**: Generating responses based on user input.
 
-#### Advantages
+<a id="316-advantages"></a>
+
+### 3.1.6 Advantages
 - Flexibility in handling variable-length sequences for both input and output.
 - Capable of learning complex mappings between sequences.
 
-#### Summary
+<a id="317-summary"></a>
+
+### 3.1.7 Summary
 The Seq2Seq architecture is a powerful framework for transforming sequences in various applications, leveraging encoders and decoders to handle diverse tasks in natural language processing and beyond. Its ability to manage variable-length sequences makes it particularly effective for complex tasks like translation and summarization.
 
 ---
 
+<a id="encoders-and-decoders"></a>
+
+## 3.2 Encoders and Decoders: Types and Variants
+
+> Added section (not from the original notebook). It builds on the Seq2Seq section above and leads into Attention and Transformers below.
+
+- **Encoder**: reads the input and turns it into vectors (one context vector, or one vector per token) that capture its meaning.
+- **Decoder**: produces the output one token at a time, using what it has generated so far and, if there is an encoder, the encoder's vectors.
+
+<a id="321-three-families-of-models"></a>
+
+### 3.2.1 Three Families of Models
+
+| Family | What it has | Attention used | Typical pre-training | Good for | Examples |
+|---|---|---|---|---|---|
+| **Encoder-only** | Encoder stack | Bidirectional self-attention (every token sees every token) | Masked language modeling (predict hidden words) | Understanding: classification, NER, embeddings, search | BERT, RoBERTa, DistilBERT, ALBERT, ELECTRA, DeBERTa |
+| **Decoder-only** | Decoder stack | Causal (masked) self-attention (a token sees only earlier tokens) | Next-token prediction | Generation: chat, code, completion | GPT series, LLaMA, Mistral, DeepSeek |
+| **Encoder-decoder** | Both, joined by cross-attention | Encoder: bidirectional; decoder: causal + cross-attention | Denoising / span corruption, translation | Input → different output: translation, summarization, speech-to-text | Original Transformer, T5, BART, mT5, MarianMT, Whisper |
+
+<a id="322-different-encoders"></a>
+
+### 3.2.2 Different Encoders
+
+#### 1. RNN / LSTM / GRU Encoder
+- Reads tokens left to right and updates a hidden state at each step.
+- The **last hidden state** becomes the context vector passed to the decoder.
+- **Problem**: the whole sentence is squeezed into one fixed-size vector (the bottleneck), so long inputs lose information.
+
+#### 2. Bidirectional RNN Encoder (BiLSTM / BiGRU)
+- Runs one RNN forward and one backward, then concatenates both hidden states for every token.
+- Each token's vector knows the words on its left and on its right.
+- Used with attention in early neural machine translation (Bahdanau et al., 2014) and in ELMo embeddings.
+
+#### 3. CNN Encoder
+- Stacks 1D convolutions over the token sequence; each layer widens the window of words a position can see.
+- Runs in parallel (no step-by-step recurrence), so it trains faster than RNNs.
+- Examples: ConvS2S (Gehring et al., 2017), ByteNet. In image captioning a CNN (e.g. ResNet) is the image encoder.
+
+#### 4. Transformer Encoder
+- Each layer = **multi-head self-attention** (no mask) + **feed-forward network**, each with a residual connection and LayerNorm.
+- **Positional encodings** are added to the token embeddings because attention itself has no sense of order.
+- Output: one contextual vector per input token, computed for all tokens in parallel.
+
+#### 5. Pre-trained Encoder-only Models
+- **BERT** (2018): masked language modeling + next sentence prediction.
+- **RoBERTa**: BERT trained longer on more data, without next sentence prediction.
+- **DistilBERT / ALBERT**: smaller and faster versions (distillation, parameter sharing).
+- **ELECTRA**: learns to spot replaced tokens instead of predicting masked ones, which uses training data more efficiently.
+- **DeBERTa**: separates content and position information in attention.
+- **Sentence encoders** (e.g. Sentence-BERT): produce one vector per sentence, used for semantic search and RAG retrieval.
+
+#### 6. Encoders for Other Data Types
+- **Vision Transformer (ViT)**: splits an image into patches and treats them like tokens.
+- **CLIP**: a text encoder and an image encoder trained so matching text and images land close together.
+- **Whisper / wav2vec**: audio encoders that turn speech into vectors.
+- **Autoencoder / VAE encoder**: compresses the input into a small latent vector (a VAE outputs a mean and variance).
+
+<a id="323-different-decoders"></a>
+
+### 3.2.3 Different Decoders
+
+#### 1. RNN / LSTM / GRU Decoder
+- Starts from the encoder's context vector as its first hidden state.
+- At each step it takes the previous output token, updates its hidden state and predicts the next token, until it outputs an end-of-sequence token.
+- **Teacher forcing**: during training the correct previous token is fed in instead of the model's own guess, which speeds up learning.
+
+#### 2. Attention-based RNN Decoder
+- Instead of one fixed context vector, at every step the decoder computes a **new context vector** as a weighted sum of all encoder states.
+- **Bahdanau (additive) attention**, 2014: scores with a small feed-forward network.
+- **Luong (multiplicative) attention**, 2015: scores with a dot product, which is simpler and faster.
+- Removes the fixed-vector bottleneck; this is the step that led to the Transformer.
+
+#### 3. Transformer Decoder (in an Encoder-Decoder Model)
+Each layer has three parts:
+1. **Masked self-attention** over the tokens generated so far (cannot look ahead).
+2. **Cross-attention**: queries come from the decoder, keys and values from the encoder output.
+3. **Feed-forward network**, with residual connections and LayerNorm around each part.
+
+#### 4. Decoder-only Transformer (GPT style)
+- Same as above but **without cross-attention**: the prompt and the answer are one sequence.
+- Trained only on next-token prediction over huge amounts of text.
+- Uses a **KV cache** at inference so earlier tokens' keys and values are not recomputed.
+- Examples: GPT-1/2/3/4, LLaMA, Mistral, DeepSeek.
+
+#### 5. Pointer / Copy Decoder
+- Can either generate a word from the vocabulary or **copy a word straight from the input**.
+- Helps with names and rare words in summarization (pointer-generator network, See et al., 2017).
+
+#### 6. Decoders for Other Data Types
+- **Autoencoder / VAE decoder**: rebuilds the input from the latent vector.
+- **Image decoders**: upsampling / transposed convolutions; the U-Net in diffusion models acts as an encoder-decoder.
+- **CTC decoding** in speech recognition: aligns audio frames to characters without a separate decoder network.
+
+<a id="324-pre-trained-encoder-decoder-models"></a>
+
+### 3.2.4 Pre-trained Encoder-Decoder Models
+- **Original Transformer** (2017): built for translation.
+- **T5** (2019): treats every task as text-to-text ("translate English to German: ...", "summarize: ..."); pre-trained by filling in removed spans.
+- **BART** (2019): BERT-like encoder + GPT-like decoder, pre-trained to repair corrupted text; strong at summarization.
+- **mT5, MarianMT, NLLB**: multilingual translation.
+- **Whisper**: audio encoder + text decoder for speech recognition and translation.
+
+<a id="325-decoding-strategies-how-the-decoder-picks-the-next-token"></a>
+
+### 3.2.5 Decoding Strategies (How the Decoder Picks the Next Token)
+| Strategy | How it works | Effect |
+|---|---|---|
+| **Greedy** | Always take the highest-probability token | Fast, but can be repetitive |
+| **Beam search** | Keep the best *k* partial sentences at each step | Better for translation and summarization |
+| **Top-k sampling** | Sample from the *k* most likely tokens | More varied text |
+| **Top-p (nucleus) sampling** | Sample from the smallest set of tokens whose probabilities add up to *p* | Varied but still sensible; common in chat models |
+| **Temperature** | Divides the scores before softmax: low = safer, high = more random | Controls creativity |
+
+<a id="326-attention-masks-at-a-glance"></a>
+
+### 3.2.6 Attention Masks at a Glance
+| Where | Query from | Key / Value from | Mask |
+|---|---|---|---|
+| Encoder self-attention | Encoder | Encoder | None (sees the whole input) |
+| Decoder self-attention | Decoder | Decoder | Causal (sees only earlier tokens) |
+| Cross-attention | Decoder | Encoder | None over the encoder outputs |
+
+<a id="327-summary"></a>
+
+### 3.2.7 Summary
+- Encoders **understand** the input; decoders **generate** the output.
+- Evolution: RNN encoder-decoder → + attention → Transformer → split into encoder-only (BERT), decoder-only (GPT) and encoder-decoder (T5, BART) families.
+- Pick encoder-only for classification and embeddings, decoder-only for open-ended generation, and encoder-decoder when the output is a transformed version of the input (translation, summarization, speech-to-text).
+
+---
+
+<a id="4-attention-and-transformers"></a>
+
+# 4. Attention and Transformers
+
 <a id="1-attention-mechanism"></a>
 
-### 1. **Attention Mechanism**
+## 4.1 **Attention Mechanism**
    - **Improvement over LSTMs**: 
       - Attention lets models focus on relevant parts of the input for each output token rather than relying on the final hidden state. This selective focus reduces the memory limitations of LSTMs, which often lose contextual information in long sequences.
       - Enables “soft alignment” between input and output, which is particularly valuable in tasks like translation where certain input tokens correspond closely to specific output tokens.
@@ -846,7 +1107,9 @@ The Seq2Seq architecture is a powerful framework for transforming sequences in v
       - While attention enhances sequence handling, it still depends on LSTM/GRU backbones in traditional Seq2Seq models, so some sequential limitations remain.
       - Increases computational complexity due to attention score calculations for every token pair.
 
-### 2. **Transformer Architecture**
+<a id="411-transformer-architecture"></a>
+
+### 4.1.1 **Transformer Architecture**
    - **Improvement over LSTMs and RNNs**:
       - Removes sequential dependencies by replacing RNNs with self-attention, allowing all tokens to be processed simultaneously and improving computation speed.
       - Scales more effectively with data and enables parallel processing, overcoming the inefficiency of sequential RNNs.
@@ -855,7 +1118,9 @@ The Seq2Seq architecture is a powerful framework for transforming sequences in v
       - Transformers are computationally expensive and require substantial memory, especially for long sequences due to the quadratic scaling of self-attention.
       - For smaller datasets or less complex tasks, the Transformer’s scale can lead to overfitting or unnecessarily high resource usage.
 
-### 3. **BERT-style Bidirectional Encoding**
+<a id="412-bert-style-bidirectional-encoding"></a>
+
+### 4.1.2 **BERT-style Bidirectional Encoding**
    - **Improvement over LSTM-based Bi-directional Models**:
       - BERT’s masked language modeling allows it to consider both left and right contexts fully, enhancing the capture of bidirectional dependencies.
       - Pre-trained bidirectional embeddings enable fine-tuning for downstream tasks, yielding more nuanced, context-rich embeddings than what LSTMs or basic bidirectional RNNs offer.
@@ -863,25 +1128,31 @@ The Seq2Seq architecture is a powerful framework for transforming sequences in v
       - BERT-style models cannot generate output sequences natively (e.g., translations); they’re mainly used for understanding tasks and require additional architectural changes for generation.
       - Masked language modeling adds complexity during pre-training, which demands significant resources for training large models like BERT.
 
- 
-
 ---
 
 <a id="attention-mechanism-overview-self-attention-a-broa"></a>
 
-### Attention Mechanism Overview--Self-Attention: A broader concept that can be used independently of any specific architecture.
+## 4.2 Attention Mechanism Overview--Self-Attention: A broader concept that can be used independently of any specific architecture.
 
-#### Model Name
+<a id="421-model-name"></a>
+
+### 4.2.1 Model Name
 **Attention Mechanism**
 
-#### Year Introduced
+<a id="422-year-introduced"></a>
+
+### 4.2.2 Year Introduced
 - The foundational attention model was introduced in **2014** by Bahdanau et al. in their paper titled "Neural Machine Translation by Jointly Learning to Align and Translate."
 
-#### Improvements Over Previous Models
+<a id="423-improvements-over-previous-models"></a>
+
+### 4.2.3 Improvements Over Previous Models
 - **Handling Long Sequences**: Attention mechanisms allow models to focus on relevant parts of the input sequence, improving the ability to handle long sequences compared to traditional RNNs.
 - **Dynamic Weighting**: Instead of relying solely on the last hidden state, attention provides dynamic weights (attention scores) that determine the importance of each input token for generating each output token.
 
-#### Architecture Details
+<a id="424-architecture-details"></a>
+
+### 4.2.4 Architecture Details
 1. **Global Attention**:
    - Considers all encoder states to compute attention weights for each decoder step.
    - The attention weights are calculated using:
@@ -901,7 +1172,9 @@ The Seq2Seq architecture is a powerful framework for transforming sequences in v
    - Combines multiple attention heads to capture different types of relationships within the data.
    - Each head computes its own set of attention scores and outputs, which are concatenated and linearly transformed.
 
-#### Parameters Count
+<a id="425-parameters-count"></a>
+
+### 4.2.5 Parameters Count
 
 ![image.png](images/nlp-notes/cell29_image.png)
 
@@ -961,7 +1234,9 @@ To calculate the parameters in an attention mechanism, consider the following co
      \end{align*}
      $$
 
-### Example Calculation
+<a id="426-example-calculation"></a>
+
+### 4.2.6 Example Calculation
 Assuming a model with:
 - Model dimension ($d_{\text{model}}$) = 512
 - Feed-forward dimension ($d_{\text{ff}}$) = 2048
@@ -993,18 +1268,22 @@ Assuming a model with:
    N \times (\text{Total Parameters per layer}) = 6 \times 3,146,752 = 18,880,512
    $$
 
-### Conclusion
+<a id="427-conclusion"></a>
+
+### 4.2.7 Conclusion
 The attention mechanism has revolutionized how neural networks process sequential data by allowing models to dynamically focus on relevant information. The parameter count provides insights into the model's complexity and capacity to learn from data effectively.
 
 ---
 
 <a id="self-attention-calculation"></a>
 
-## **Self-Attention Calculation**
+## 4.3 **Self-Attention Calculation**
 
 Let's consider a simple example where we have an input sequence with **3 tokens**, and each token is represented as a **3-dimensional vector**.
 
-### **Step 1: Input Matrix**
+<a id="431-step-1-input-matrix"></a>
+
+### 4.3.1 **Step 1: Input Matrix**
 Let’s define the input matrix **X** as:
 
 $$
@@ -1015,7 +1294,9 @@ X = \begin{bmatrix}
 \end{bmatrix}
 $$
 
-### **Step 2: Weight Matrices for Queries, Keys, and Values**
+<a id="432-step-2-weight-matrices-for-queries-keys-and-values"></a>
+
+### 4.3.2 **Step 2: Weight Matrices for Queries, Keys, and Values**
 We define learnable weight matrices **W_Q**, **W_K**, and **W_V**:
 
 $$
@@ -1036,7 +1317,9 @@ W_V = \begin{bmatrix}
 \end{bmatrix}
 $$
 
-### **Step 3: Compute Queries, Keys, and Values**
+<a id="433-step-3-compute-queries-keys-and-values"></a>
+
+### 4.3.3 **Step 3: Compute Queries, Keys, and Values**
 
 $$
 Q = X W_Q, \quad K = X W_K, \quad V = X W_V
@@ -1069,7 +1352,9 @@ K = \begin{bmatrix} 1 & 2 & 0 \\ -1 & 1 & 2 \\ 1 & 1 & 0 \end{bmatrix}, \quad
 V = \begin{bmatrix} 2 & -1 & 1 \\ -1 & 2 & 2 \\ 1 & 0 & 1 \end{bmatrix}
 $$
 
-### **Step 4: Compute Attention Scores**
+<a id="434-step-4-compute-attention-scores"></a>
+
+### 4.3.4 **Step 4: Compute Attention Scores**
 The attention scores are calculated using the scaled dot-product:
 
 $$
@@ -1094,7 +1379,9 @@ $$
 S = \text{softmax}(A)
 $$
 
-### **Step 5: Compute Weighted Sum**
+<a id="435-step-5-compute-weighted-sum"></a>
+
+### 4.3.5 **Step 5: Compute Weighted Sum**
 
 $$
 O = S \times V
@@ -1104,7 +1391,9 @@ Final output matrix **O** contains the attended values.
 
 ---
 
-## **Multi-Head Attention**
+<a id="436-multi-head-attention"></a>
+
+### 4.3.6 **Multi-Head Attention**
 
 For **multi-head attention**, we repeat the self-attention calculation multiple times with different **W_Q, W_K, W_V** matrices, then concatenate the results before applying a final projection.
 
@@ -1114,13 +1403,11 @@ $$
 
 where **h** is the number of heads.
 
- 
-
 ---
 
 <a id="mistral-7b-model-prediction"></a>
 
-## mistral 7b model prediction
+## 4.4 mistral 7b model prediction
 
 <img src="/workspaces/ML--DL--NOTES/new_attention.png" width="500" alt="Attention Diagram">
 
@@ -1159,9 +1446,13 @@ where **h** is the number of heads.
 Would you like me to expand on any of these or organize them differently?
 [10:01, 26/2/2025] 🙃🙃🙃🙃: # 🚀 From RNNs to Transformers: Evolution, Math, and Theory  
 
-## *1️⃣ Recurrent Neural Networks (RNNs) and Their Limitations*  
+<a id="441-1-recurrent-neural-networks-rnns-and-their-limitations"></a>
 
-### *What are RNNs?*  
+### 4.4.1 *1️⃣ Recurrent Neural Networks (RNNs) and Their Limitations*
+
+<a id="442-what-are-rnns"></a>
+
+### 4.4.2 *What are RNNs?*
 Recurrent Neural Networks (RNNs) process sequences *one step at a time* by maintaining a *hidden state* that carries information across time steps. Given an input sequence x_1, x_2, ..., x_T, an RNN updates its hidden state as:  
 
 \[
@@ -1174,30 +1465,38 @@ where:
 - f is an activation function (e.g., \tanh, ReLU),  
 - x_t is the input at step t.  
 
-### *Why Did RNNs Fail for Long Sequences?*  
+<a id="443-why-did-rnns-fail-for-long-sequences"></a>
 
-#### *1️⃣ Vanishing and Exploding Gradients*  
+### 4.4.3 *Why Did RNNs Fail for Long Sequences?*
+
+#### *1️⃣ Vanishing and Exploding Gradients*
 Backpropagation Through Time (BPTT) computes gradients across *many time steps*, leading to:  
 - *Vanishing gradients* → Long-range dependencies are lost.  
 - *Exploding gradients* → Large gradients cause instability.  
 
-#### *2️⃣ Sequential Computation (No Parallelism)*  
+#### *2️⃣ Sequential Computation (No Parallelism)*
 - *Each token must wait* for the previous token's computation.  
 - *GPU acceleration is limited*, making RNNs slow.  
 
-#### *3️⃣ Memory Bottlenecks*  
+#### *3️⃣ Memory Bottlenecks*
 - *Fixed-size hidden state* limits how much past information can be stored.  
 - Even *LSTMs and GRUs* (which introduced gates) struggle with very long contexts.  
 
-## *2️⃣ The Birth of Transformers: Overcoming RNN Limitations*  
+<a id="444-2-the-birth-of-transformers-overcoming-rnn-limitations"></a>
 
-### *What Are Transformers?*  
+### 4.4.4 *2️⃣ The Birth of Transformers: Overcoming RNN Limitations*
+
+<a id="445-what-are-transformers"></a>
+
+### 4.4.5 *What Are Transformers?*
 Instead of processing text *sequentially, **transformers* use *self-attention* to process *all tokens at once*.  
 
 🔹 *Key Concept: Attention Mechanism* 🔹  
 Instead of a fixed hidden state, each token dynamically interacts with all other tokens using *Query (Q), Key (K), and Value (V) vectors*.
 
-### *Self-Attention (Scaled Dot-Product Attention)*
+<a id="446-self-attention-scaled-dot-product-attention"></a>
+
+### 4.4.6 *Self-Attention (Scaled Dot-Product Attention)*
 For a sequence of n tokens:  
 1. Compute *Query (Q), Key (K), and Value (V) matrices*:  
 \[
@@ -1224,14 +1523,18 @@ For a sequence of n tokens:
 - *Each token attends to every other token* → Requires an n \times n attention matrix.  
 - *Faster than RNNs* because *all tokens are processed simultaneously*.  
 
-## *3️⃣ Transformer Architecture (From Attention to Full Model)*  
+<a id="447-3-transformer-architecture-from-attention-to-full-model"></a>
+
+### 4.4.7 *3️⃣ Transformer Architecture (From Attention to Full Model)*
 
 A Transformer consists of *multiple layers*, each with:  
 1. *Multi-Head Self-Attention (MHA):* Expands attention by splitting Q, K, V into multiple heads.  
 2. *Feed-Forward Network (FFN):* Applies a two-layer MLP to each token.  
 3. *Residual Connections & Layer Normalization:* Stabilize training.  
 
-### *Full Transformer Block Equation*  
+<a id="448-full-transformer-block-equation"></a>
+
+### 4.4.8 *Full Transformer Block Equation*
 Each layer updates its representation as:  
 
 \[
@@ -1244,37 +1547,57 @@ H'' = \text{LayerNorm}(H' + \text{FFN}(H'))
 
 where H is the input representation.  
 
-## *4️⃣ Evolution of Transformers: From Basic to Long-Context Models*  
+<a id="449-4-evolution-of-transformers-from-basic-to-long-context-m"></a>
 
-### *1️⃣ Original Transformer (Vaswani et al., 2017)*
+### 4.4.9 *4️⃣ Evolution of Transformers: From Basic to Long-Context Models*
+
+<a id="4410-1-original-transformer-vaswani-et-al-2017"></a>
+
+### 4.4.10 *1️⃣ Original Transformer (Vaswani et al., 2017)*
 - *Used for translation tasks (e.g., English → French).*
 - *Max token length = 512*.
 
-### *2️⃣ BERT (2018)*
+<a id="4411-2-bert-2018"></a>
+
+### 4.4.11 *2️⃣ BERT (2018)*
 - *Bidirectional transformer* for contextual embeddings.  
 - Used *masked language modeling (MLM)*.  
 
-### *3️⃣ GPT Series (2018 - Present)*
+<a id="4412-3-gpt-series-2018-present"></a>
+
+### 4.4.12 *3️⃣ GPT Series (2018 - Present)*
 - *GPT-2 (2019):* 1,024 tokens.  
 - *GPT-3 (2020):* 2,048 tokens.  
 - *GPT-4 (2023):* 8,192 - 32,768 tokens.  
 
-### *4️⃣ Long-Context Models*
+<a id="4413-4-long-context-models"></a>
+
+### 4.4.13 *4️⃣ Long-Context Models*
 - *BigBird, Longformer (2020):* Sparse attention for 4K+ tokens.  
 - *Claude 3 (2024):* Up to 200K tokens.  
 
-## *5️⃣ Why Do Transformers Still Have Context Limits?*  
+<a id="4414-5-why-do-transformers-still-have-context-limits"></a>
 
-### *1️⃣ Quadratic Attention Cost (O(n^2))*
+### 4.4.14 *5️⃣ Why Do Transformers Still Have Context Limits?*
+
+<a id="4415-1-quadratic-attention-cost-on2"></a>
+
+### 4.4.15 *1️⃣ Quadratic Attention Cost (O(n^2))*
 Each attention layer requires a full *n \times n attention matrix*, making longer sequences expensive.
 
-### *2️⃣ GPU Memory Constraints*
+<a id="4416-2-gpu-memory-constraints"></a>
+
+### 4.4.16 *2️⃣ GPU Memory Constraints*
 Each token requires *Q, K, V matrices, gradients, and activations*, quickly exhausting GPU memory.
 
-### *3️⃣ Fixed Positional Encodings*
+<a id="4417-3-fixed-positional-encodings"></a>
+
+### 4.4.17 *3️⃣ Fixed Positional Encodings*
 Many transformers use *fixed-length embeddings*, making it harder to extrapolate to longer texts.
 
-## *6️⃣ Modern Solutions for Longer Contexts*  
+<a id="4418-6-modern-solutions-for-longer-contexts"></a>
+
+### 4.4.18 *6️⃣ Modern Solutions for Longer Contexts*
 
 🔹 *1️⃣ Sparse Attention (BigBird, Longformer):*  
    - Each token *attends only to nearby or important tokens* → Reduces complexity to O(n).  
@@ -1288,7 +1611,9 @@ Many transformers use *fixed-length embeddings*, making it harder to extrapolate
 🔹 *4️⃣ Retrieval-Augmented Generation (RAG):*  
    - Instead of increasing tokens, *retrieves external knowledge*.  
 
-## *7️⃣ Summary: Why Transformers Won & What’s Next?*  
+<a id="4419-7-summary-why-transformers-won-whats-next"></a>
+
+### 4.4.19 *7️⃣ Summary: Why Transformers Won & What’s Next?*
 
 ✅ *Why Transformers Replaced RNNs:*  
 - *Parallelism:* All tokens processed simultaneously.  
@@ -1417,17 +1742,23 @@ Attention mechanism was added later to allow better access to previous states.
 
 <a id="transformer-architecture-attention-in-transformers"></a>
 
-### Transformer Architecture-Attention in Transformers-2017 : Transformers can be thought of as an evolution of sequence-to-sequence (seq2seq) models that incorporate attention mechanisms more extensively. Integral to the architecture itself, replacing the need for recurrent layers and allowing for parallel processing of input sequences.
+## 4.5 Transformer Architecture-Attention in Transformers-2017 : Transformers can be thought of as an evolution of sequence-to-sequence (seq2seq) models that incorporate attention mechanisms more extensively. Integral to the architecture itself, replacing the need for recurrent layers and allowing for parallel processing of input sequences.
 
-#### Model Name
+<a id="451-model-name"></a>
+
+### 4.5.1 Model Name
 **Transformer**
 
-#### Improvements Over Previous Models
+<a id="452-improvements-over-previous-models"></a>
+
+### 4.5.2 Improvements Over Previous Models
 The Transformer architecture significantly improves upon traditional models like RNNs and LSTMs by:
 - **Context Handling**: It can process entire sequences simultaneously, allowing for better handling of long-range dependencies without the vanishing gradient problem.
 - **Scalability**: The architecture scales well with larger datasets and longer sequences due to its parallel processing capabilities.
 
-#### Architecture Details
+<a id="453-architecture-details"></a>
+
+### 4.5.3 Architecture Details
 1. **Encoder-Decoder Structure**:
    - **Encoder**: Consists of multiple layers, each containing:
      - **Multi-Head Self-Attention Mechanism**: Computes attention scores across all tokens in the input sequence.
@@ -1447,18 +1778,24 @@ The Transformer architecture significantly improves upon traditional models like
 3. **Positional Encoding**:
    - Since Transformers do not have a built-in sense of order, positional encodings are added to input embeddings to provide information about token positions.
 
-#### Advantages
+<a id="454-advantages"></a>
+
+### 4.5.4 Advantages
 - **Parallel Processing**: Unlike RNNs, which process sequentially, Transformers can process all tokens simultaneously, leading to faster training times.
 - **Long-Range Dependencies**: Effectively captures relationships between distant tokens in a sequence.
 - **Flexibility**: Can be adapted for various tasks, including text generation, translation, and summarization.
 
-#### Good for Tasks
+<a id="455-good-for-tasks"></a>
+
+### 4.5.5 Good for Tasks
 - **Machine Translation**: Highly effective in translating text between languages.
 - **Text Summarization**: Generates concise summaries from longer texts.
 - **Image Captioning**: Generates textual descriptions based on visual inputs.
 - **Conversational AI**: Powers chatbots and virtual assistants with contextual understanding.
 
-### Summary
+<a id="456-summary"></a>
+
+### 4.5.6 Summary
 The Transformer architecture revolutionizes how sequential data is processed by leveraging self-attention mechanisms and parallel processing. Its ability to handle long-range dependencies and scalability makes it a foundational model in modern natural language processing tasks.
 
  
@@ -1469,11 +1806,13 @@ The Transformer architecture revolutionizes how sequential data is processed by 
 
 <a id="parameters-count-in-transformer-architecture"></a>
 
-### Parameters Count in Transformer Architecture
+## 4.6 Parameters Count in Transformer Architecture
 
 The number of parameters in a Transformer model can be calculated based on its architecture components, particularly focusing on the encoder and decoder layers. Here’s how to determine the parameter count:
 
-#### Key Components
+<a id="461-key-components"></a>
+
+### 4.6.1 Key Components
 1. **Embedding Layer**:
    - For both input and output embeddings, the number of parameters is given by:
      $$
@@ -1520,7 +1859,9 @@ The number of parameters in a Transformer model can be calculated based on its a
      \end{align*}
      $$
 
-### Example Calculation
+<a id="462-example-calculation"></a>
+
+### 4.6.2 Example Calculation
 Assuming a Transformer with:
 - Vocabulary size ($\text{vocab\_size}$) = 30,000
 - Model dimension ($\text{d}_{\text{model}}$) = 512
@@ -1558,26 +1899,40 @@ Assuming a Transformer with:
    (6 + 6) \times 2,884,608 + (15,360,000) = 34,615,296 + 15,360,000 = 49,975,296
    $$
 
-### Conclusion
+<a id="463-conclusion"></a>
+
+### 4.6.3 Conclusion
 The total number of parameters in a Transformer model can vary significantly based on its architecture specifics such as dimensions and number of layers. This example illustrates how to calculate these parameters systematically based on each component's contributions to the overall architecture.
 
 ---
 
+<a id="5-pre-trained-models-bert-gpt-deepseek"></a>
+
+# 5. Pre-trained Models: BERT, GPT, DeepSeek
+
 <a id="bert-overview"></a>
 
-### BERT Overview
+## 5.1 BERT Overview
 
-#### Model Name
+<a id="511-model-name"></a>
+
+### 5.1.1 Model Name
 **BERT (Bidirectional Encoder Representations from Transformers)**
 
-#### Year Introduced
+<a id="512-year-introduced"></a>
+
+### 5.1.2 Year Introduced
 - BERT was released on **October 11, 2018**.
 
-#### Improvements Over Previous Models
+<a id="513-improvements-over-previous-models"></a>
+
+### 5.1.3 Improvements Over Previous Models
 - **Bidirectionality**: Unlike previous models that processed text in a unidirectional manner (left-to-right or right-to-left), BERT processes text bidirectionally, allowing it to consider the context from both directions simultaneously.
 - **Contextual Understanding**: BERT improves contextual understanding by using the entire sentence as input, which helps in understanding the nuances of language better than traditional models.
 
-#### Architecture Details
+<a id="514-architecture-details"></a>
+
+### 5.1.4 Architecture Details
 1. **Encoder-Only Architecture**:
    - BERT is based solely on the encoder part of the Transformer architecture, which allows it to handle various natural language processing tasks effectively.
    - It consists of multiple layers of transformers (typically 12 for BERT Base and 24 for BERT Large).
@@ -1593,7 +1948,9 @@ The total number of parameters in a Transformer model can vary significantly bas
    - **Masked Language Model (MLM)**: Randomly masks some tokens in the input and trains the model to predict them based on their context.
    - **Next Sentence Prediction (NSP)**: Trains the model to understand relationships between sentences by predicting if one sentence follows another.
 
-#### Parameters Count
+<a id="515-parameters-count"></a>
+
+### 5.1.5 Parameters Count
 - **BERT Base**: 
   - Contains **110 million parameters**.
 - **BERT Large**: 
@@ -1601,7 +1958,7 @@ The total number of parameters in a Transformer model can vary significantly bas
 
 ![image.png](images/nlp-notes/cell39_image.png)
 
-##### Parameter Calculation Path
+#### Parameter Calculation Path
 1. **Embedding Layer**:
    - Vocabulary size ($V$) multiplied by embedding dimension ($d_{\text{model}}$):
      $$
@@ -1635,38 +1992,50 @@ The total number of parameters in a Transformer model can vary significantly bas
    \text{Total Parameters} = N \times (\text{Total Parameters per layer}) + V \times d_{\text{model}}
    $$
 
-### Advantages
+<a id="516-advantages"></a>
+
+### 5.1.6 Advantages
 - **Versatility**: BERT can be fine-tuned for a variety of NLP tasks such as sentiment analysis, question answering, and named entity recognition.
 - **State-of-the-Art Performance**: Achieved state-of-the-art results on several NLP benchmarks upon its release.
 
-### Good for Tasks
+<a id="517-good-for-tasks"></a>
+
+### 5.1.7 Good for Tasks
 - **Question Answering**: Understanding and generating answers based on context.
 - **Sentiment Analysis**: Classifying text based on sentiment.
 - **Named Entity Recognition (NER)**: Identifying entities within text.
 - **Text Classification**: Classifying documents into predefined categories.
 
-### Summary
-BERT represents a significant advancement in natural language processing by leveraging bidirectional context and a robust transformer architecture. Its ability to understand language nuances has made it a foundational model for many subsequent NLP tasks and developments.
+<a id="518-summary"></a>
 
- 
+### 5.1.8 Summary
+BERT represents a significant advancement in natural language processing by leveraging bidirectional context and a robust transformer architecture. Its ability to understand language nuances has made it a foundational model for many subsequent NLP tasks and developments.
 
 ---
 
 <a id="gpt-overview"></a>
 
-### GPT Overview
+## 5.2 GPT Overview
 
-#### Model Name
+<a id="521-model-name"></a>
+
+### 5.2.1 Model Name
 **GPT (Generative Pre-trained Transformer)**
 
-#### Year Introduced
+<a id="522-year-introduced"></a>
+
+### 5.2.2 Year Introduced
 - GPT was released in **June 2018**.
 
-#### Improvements Over Previous Models
+<a id="523-improvements-over-previous-models"></a>
+
+### 5.2.3 Improvements Over Previous Models
 - **Unidirectional Training**: GPT processes text in a unidirectional manner (left-to-right), focusing on predicting the next token in a sequence, which enhances its ability to generate coherent text.
 - **Transfer Learning**: GPT introduced the concept of transfer learning in NLP, allowing the model to be pre-trained on a large corpus and then fine-tuned for specific tasks.
 
-#### Architecture Details
+<a id="524-architecture-details"></a>
+
+### 5.2.4 Architecture Details
 1. **Decoder-Only Architecture**:
    - GPT is based solely on the decoder part of the Transformer architecture, which is designed for generative tasks.
    - It consists of multiple layers of transformers (12 for GPT, 24 for GPT-2, and up to 96 for GPT-3).
@@ -1682,7 +2051,9 @@ BERT represents a significant advancement in natural language processing by leve
    - **Pre-training**: The model is trained on a diverse dataset using unsupervised learning to predict the next token in a sequence.
    - **Fine-tuning**: The pre-trained model can be fine-tuned on specific tasks, leveraging its generative capabilities for various applications.
 
-#### Parameters Count
+<a id="525-parameters-count"></a>
+
+### 5.2.5 Parameters Count
 - **GPT**: 
   - Contains **117 million parameters**.
 - **GPT-2**: 
@@ -1691,7 +2062,7 @@ BERT represents a significant advancement in natural language processing by leve
   - Contains **175 billion parameters**.
 
 
-##### Parameter Calculation Path
+#### Parameter Calculation Path
 1. **Embedding Layer**:
    - Vocabulary size ($V$) multiplied by embedding dimension ($d_{\text{model}}$):
      $$
@@ -1725,26 +2096,34 @@ BERT represents a significant advancement in natural language processing by leve
    \text{Total Parameters} = N \times (\text{Total Parameters per layer}) + V \times d_{\text{model}}
    $$
 
-### Advantages
+<a id="526-advantages"></a>
+
+### 5.2.6 Advantages
 - **Text Generation**: GPT excels at generating human-like text, making it suitable for creative writing and content generation.
 - **Flexibility**: Can be adapted for various tasks, including summarization, translation, and dialogue systems.
 
-### Good for Tasks
+<a id="527-good-for-tasks"></a>
+
+### 5.2.7 Good for Tasks
 - **Text Generation**: Producing coherent and contextually relevant text.
 - **Conversational Agents**: Powering chatbots and virtual assistants.
 - **Summarization**: Condensing longer texts into shorter summaries.
 - **Creative Writing**: Assisting in writing stories, poems, and other creative content.
 
-### Summary
+<a id="528-summary"></a>
+
+### 5.2.8 Summary
 GPT represents a significant advancement in natural language generation, utilizing a unidirectional architecture to generate coherent and contextually appropriate text. Its ability to learn from large datasets and adapt to various tasks has made it a foundational model in the field of natural language processing and generation.
 
 ---
 
 <a id="gpt-model-evolution-overview"></a>
 
-### GPT Model Evolution Overview
+## 5.3 GPT Model Evolution Overview
 
-#### 1. GPT-1
+<a id="531-gpt-1"></a>
+
+### 5.3.1 GPT-1
 - **Year Introduced**: 2018
 - **Parameters**: **117 million**
 - **Architecture**: 
@@ -1756,7 +2135,9 @@ GPT represents a significant advancement in natural language generation, utilizi
   - Introduced the concept of pre-training on a large corpus followed by fine-tuning for specific tasks.
   - Demonstrated zero-shot performance on various NLP tasks, showcasing the effectiveness of generative language modeling.
 
-#### 2. GPT-2
+<a id="532-gpt-2"></a>
+
+### 5.3.2 GPT-2
 - **Year Introduced**: 2019
 - **Parameters**: **1.5 billion**
 - **Architecture**:
@@ -1767,7 +2148,9 @@ GPT represents a significant advancement in natural language generation, utilizi
   - Showcased remarkable text generation capabilities, producing coherent and contextually relevant text.
   - Raised ethical concerns regarding potential misuse, leading to a phased release of the model.
 
-#### 3. GPT-3
+<a id="533-gpt-3"></a>
+
+### 5.3.3 GPT-3
 - **Year Introduced**: 2020
 - **Parameters**: **175 billion**
 - **Architecture**:
@@ -1778,7 +2161,9 @@ GPT represents a significant advancement in natural language generation, utilizi
   - Introduced few-shot learning, allowing the model to perform tasks with minimal examples.
   - Demonstrated versatility across various applications, including translation, question answering, and creative writing.
 
-### Comparison Table
+<a id="534-comparison-table"></a>
+
+### 5.3.4 Comparison Table
 
 | Feature                   | GPT-1               | GPT-2               | GPT-3               |
 |---------------------------|---------------------|---------------------|---------------------|
@@ -1788,7 +2173,9 @@ GPT represents a significant advancement in natural language generation, utilizi
 | Hidden Layer Dimension      | 768                 | 1600                | 12,288              |
 | Training Dataset           | BookCorpus (3-5 GB) | Diverse internet text| Even larger diverse dataset |
 
-### Summary
+<a id="535-summary"></a>
+
+### 5.3.5 Summary
 The evolution from GPT-1 to GPT-3 illustrates significant advancements in natural language processing capabilities. Each iteration has increased in size and complexity, allowing for improved performance across a wide range of tasks while raising important ethical considerations regarding their use.
 
 ---
@@ -1799,20 +2186,28 @@ Sure! Here's an overview of **DeepSeek R1**:
 
 <a id="deepseek-r1-overview"></a>
 
-### **DeepSeek R1 Overview**
+## 5.4 **DeepSeek R1 Overview**
 
-#### **Model Name**
+<a id="541-model-name"></a>
+
+### 5.4.1 **Model Name**
 **DeepSeek R1**
 
-#### **Year Introduced**
+<a id="542-year-introduced"></a>
+
+### 5.4.2 **Year Introduced**
 - DeepSeek R1 was released in **2024**.
 
-#### **Improvements Over Previous Models**
+<a id="543-improvements-over-previous-models"></a>
+
+### 5.4.3 **Improvements Over Previous Models**
 - **Deep Learning and Search Optimization**: DeepSeek R1 is designed to enhance search functionality by leveraging deep learning for better understanding of queries and results.
 - **Contextual Relevance**: Unlike traditional search algorithms that primarily rely on keyword matching, DeepSeek R1 incorporates deep neural networks to improve the relevance of search results based on contextual meaning, user behavior, and intent.
 - **Dynamic Learning**: DeepSeek R1 continuously improves its results by adapting to user interaction patterns and contextual feedback, allowing the search engine to stay aligned with evolving user needs.
 
-#### **Architecture Details**
+<a id="544-architecture-details"></a>
+
+### 5.4.4 **Architecture Details**
 1. **Hybrid Architecture (Transformer + RNN)**:
    - DeepSeek R1 combines the power of transformers and recurrent neural networks (RNNs) to efficiently process both the context of queries and sequential relationships between data points in a search.
    - It consists of multiple transformer layers (typically 12 for the base model and 24 for the large model) for capturing contextual information and RNN layers for sequential data handling.
@@ -1828,14 +2223,18 @@ Sure! Here's an overview of **DeepSeek R1**:
    - **Masked Search Model (MSM)**: Some search terms are masked, and the model is trained to predict the most relevant terms or entities from the surrounding context.
    - **Contextual Query Matching (CQM)**: Trains the model to predict how closely a query matches the context of a given document or web page.
 
-#### **Parameters Count**
+<a id="545-parameters-count"></a>
+
+### 5.4.5 **Parameters Count**
 - **DeepSeek Base**: 
   - Contains **120 million parameters**.
 - **DeepSeek Large**: 
   - Contains **360 million parameters**.
 
 
-#### **Parameter Calculation Path**
+<a id="546-parameter-calculation-path"></a>
+
+### 5.4.6 **Parameter Calculation Path**
 1. **Embedding Layer**:
    - Vocabulary size ($V$) multiplied by embedding dimension ($d_{\text{model}}$):
      $$
@@ -1869,38 +2268,48 @@ Sure! Here's an overview of **DeepSeek R1**:
    \text{Total Parameters} = N \times (\text{Total Parameters per layer}) + V \times d_{\text{model}}
    $$
 
-#### **Advantages**
+<a id="547-advantages"></a>
+
+### 5.4.7 **Advantages**
 - **Improved Search Relevance**: By leveraging deep learning, DeepSeek R1 understands the nuances of search queries, offering more relevant and personalized results.
 - **Scalable Architecture**: DeepSeek R1 is scalable, capable of handling massive datasets and adapting to new domains without requiring complete retraining.
 - **Dynamic Feedback Loop**: Its ability to continuously improve based on user interactions makes it a more intuitive search engine.
 
-#### **Good for Tasks**
+<a id="548-good-for-tasks"></a>
+
+### 5.4.8 **Good for Tasks**
 - **Search Engines**: DeepSeek R1 improves search results by understanding user intent, context, and content relevance.
 - **Recommendation Systems**: Can be used in e-commerce and media platforms for personalized recommendations based on user behavior.
 - **Document Retrieval**: Helps in efficiently retrieving documents based on complex queries and context.
 - **Natural Language Processing Tasks**: It is suitable for tasks like text summarization, question answering, and information extraction from large datasets.
 
-#### **Summary**
-DeepSeek R1 represents a significant advancement in search technology, combining deep learning with search algorithms to provide superior relevance and personalization. By integrating transformers and RNNs, it is capable of understanding complex queries, adapting to user preferences, and continuously improving its results over time.
+<a id="549-summary"></a>
 
---- 
+### 5.4.9 **Summary**
+DeepSeek R1 represents a significant advancement in search technology, combining deep learning with search algorithms to provide superior relevance and personalization. By integrating transformers and RNNs, it is capable of understanding complex queries, adapting to user preferences, and continuously improving its results over time.
 
 ---
 
 <a id="now"></a>
 
-# now
+## 5.5 now
 
-### Equation Representation
+<a id="551-equation-representation"></a>
+
+### 5.5.1 Equation Representation
 $$
 \text{RAG} = \text{Neo4j}(\text{Knowledge Graphs} + \text{Ontology})
 $$
 
-### Explanation
+<a id="552-explanation"></a>
+
+### 5.5.2 Explanation
 - **RAG (Retrieval-Augmented Generation)**: Represents the overall framework that enhances generative models by integrating structured knowledge.
 - **Neo4j**: Refers to a graph database management system that can efficiently store and query knowledge graphs and ontologies.
 - **Knowledge Graphs**: Structured representations of knowledge where entities are nodes and their relationships are edges.
 - **Ontology**: A formal representation of concepts within a domain, including the relationships between those concepts.
 
-### Summary
+<a id="553-summary"></a>
+
+### 5.5.3 Summary
 This equation captures the essence of RAG as a synthesis of knowledge graphs and ontologies, facilitated by a robust graph database like Neo4j. This combination allows RAG to retrieve structured, relevant information that enhances the generative capabilities of NLP models.

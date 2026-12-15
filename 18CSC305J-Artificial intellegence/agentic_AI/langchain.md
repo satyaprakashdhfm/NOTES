@@ -2,34 +2,73 @@
 
 ## Index
 
-1. [LangChain Complete Guide: Level 1-3](#langchain-complete-guide-level-1-3)
-   - [🎯 Level 1: Fundamentals](#level-1-fundamentals)
-   - [🚀 Level 2: Intermediate](#level-2-intermediate)
-   - [🔥 Level 3: Advanced](#level-3-advanced)
-   - [📚 Key Concepts Summary](#key-concepts-summary)
-   - [🎓 Best Practices](#best-practices)
-   - [🔗 Common Patterns](#common-patterns)
-2. [PromptTemplate](#prompttemplate)
-3. [Memory](#memory)
+- [1. LangChain Complete Guide: Level 1-3](#langchain-complete-guide-level-1-3)
+  - [1.1 🎯 Level 1: Fundamentals](#level-1-fundamentals)
+    - [1.1.1 What is LangChain?](#111-what-is-langchain)
+    - [1.1.2 Installation](#112-installation)
+    - [1.1.3 Basic Setup](#113-basic-setup)
+    - [1.1.4 Simple Chat](#114-simple-chat)
+    - [1.1.5 Prompt Templates](#115-prompt-templates)
+    - [1.1.6 Chat Prompt Templates](#116-chat-prompt-templates)
+    - [1.1.7 Simple Chains (LCEL)](#117-simple-chains-lcel)
+  - [1.2 🚀 Level 2: Intermediate](#level-2-intermediate)
+    - [1.2.1 Output Parsers](#121-output-parsers)
+    - [1.2.2 Memory](#122-memory)
+    - [1.2.3 Document Loading & Processing](#123-document-loading-processing)
+    - [1.2.4 Embeddings & Vector Stores](#124-embeddings-vector-stores)
+    - [1.2.5 Retrieval QA](#125-retrieval-qa)
+    - [1.2.6 Agents (Basic)](#126-agents-basic)
+  - [1.3 🔥 Level 3: Advanced](#level-3-advanced)
+    - [1.3.1 Custom Tools](#131-custom-tools)
+    - [1.3.2 Custom Chains](#132-custom-chains)
+    - [1.3.3 Conversational RAG](#133-conversational-rag)
+    - [1.3.4 Multi-Query Retrieval](#134-multi-query-retrieval)
+    - [1.3.5 Streaming Responses](#135-streaming-responses)
+    - [1.3.6 Custom Retriever](#136-custom-retriever)
+    - [1.3.7 Complex Agent with Multiple Tools](#137-complex-agent-with-multiple-tools)
+    - [1.3.8 Self-Querying Retriever](#138-self-querying-retriever)
+  - [1.4 📚 Key Concepts Summary](#key-concepts-summary)
+    - [1.4.1 LCEL (LangChain Expression Language)](#141-lcel-langchain-expression-language)
+    - [1.4.2 Callbacks](#142-callbacks)
+    - [1.4.3 Caching](#143-caching)
+  - [1.5 🎓 Best Practices](#best-practices)
+  - [1.6 🔗 Common Patterns](#common-patterns)
+- [2. PromptTemplate](#prompttemplate)
+  - [2.1 Runnable (LCEL) vs LangGraph](#21-runnable-lcel-vs-langgraph)
+- [3. Memory](#memory)
+  - [3.1 sessions(message History)](#31-sessionsmessage-history)
+  - [3.2 hub & agent executor](#32-hub-agent-executor)
+  - [3.3 tools (all including yt tool, serach tool, math tools, embeeding tools, index...](#33-tools-all-including-yt-tool-serach-tool-math-tools-embeed)
+  - [3.4 sql toolkit vs mcp](#34-sql-toolkit-vs-mcp)
+  - [3.5 stuff document chain text summarization vs map reduce summarization technique...](#35-stuff-document-chain-text-summarization-vs-map-reduce-sum)
+  - [3.6 huggingfaceXlangchain features](#36-huggingfacexlangchain-features)
+
+---
 
 <a id="langchain-complete-guide-level-1-3"></a>
 
-# LangChain Complete Guide: Level 1-3
+# 1. LangChain Complete Guide: Level 1-3
 
 <a id="level-1-fundamentals"></a>
 
-## 🎯 Level 1: Fundamentals
+## 1.1 🎯 Level 1: Fundamentals
 
-### 1.1 What is LangChain?
+<a id="111-what-is-langchain"></a>
+
+### 1.1.1 What is LangChain?
 Framework for building LLM-powered applications with composable components.
 
-### 1.2 Installation
+<a id="112-installation"></a>
+
+### 1.1.2 Installation
 ```bash
 pip install langchain langchain-openai langchain-community
 pip install python-dotenv  # for API keys
 ```
 
-### 1.3 Basic Setup
+<a id="113-basic-setup"></a>
+
+### 1.1.3 Basic Setup
 ```python
 import os
 from langchain_openai import ChatOpenAI
@@ -42,7 +81,9 @@ os.environ["OPENAI_API_KEY"] = "your-api-key"
 llm = ChatOpenAI(model="gpt-3.5-turbo", temperature=0.7)
 ```
 
-### 1.4 Simple Chat
+<a id="114-simple-chat"></a>
+
+### 1.1.4 Simple Chat
 ```python
 from langchain.schema import HumanMessage, SystemMessage
 
@@ -55,7 +96,9 @@ response = llm.invoke(messages)
 print(response.content)
 ```
 
-### 1.5 Prompt Templates
+<a id="115-prompt-templates"></a>
+
+### 1.1.5 Prompt Templates
 ```python
 from langchain.prompts import PromptTemplate
 
@@ -68,7 +111,9 @@ formatted = prompt.format(adjective="funny", topic="cats")
 print(formatted)
 ```
 
-### 1.6 Chat Prompt Templates
+<a id="116-chat-prompt-templates"></a>
+
+### 1.1.6 Chat Prompt Templates
 ```python
 from langchain.prompts import ChatPromptTemplate
 
@@ -85,7 +130,9 @@ messages = chat_template.format_messages(
 response = llm.invoke(messages)
 ```
 
-### 1.7 Simple Chains (LCEL)
+<a id="117-simple-chains-lcel"></a>
+
+### 1.1.7 Simple Chains (LCEL)
 ```python
 from langchain_core.output_parsers import StrOutputParser
 
@@ -100,9 +147,11 @@ print(result)
 
 <a id="level-2-intermediate"></a>
 
-## 🚀 Level 2: Intermediate
+## 1.2 🚀 Level 2: Intermediate
 
-### 2.1 Output Parsers
+<a id="121-output-parsers"></a>
+
+### 1.2.1 Output Parsers
 
 **String Parser**
 ```python
@@ -133,7 +182,9 @@ chain = prompt | llm | parser
 result = chain.invoke({})
 ```
 
-### 2.2 Memory
+<a id="122-memory"></a>
+
+### 1.2.2 Memory
 
 **Conversation Buffer Memory**
 ```python
@@ -165,7 +216,9 @@ from langchain.memory import ConversationBufferWindowMemory
 memory = ConversationBufferWindowMemory(k=2)  # Keep last 2 interactions
 ```
 
-### 2.3 Document Loading & Processing
+<a id="123-document-loading-processing"></a>
+
+### 1.2.3 Document Loading & Processing
 
 **Load Documents**
 ```python
@@ -193,7 +246,9 @@ text_splitter = RecursiveCharacterTextSplitter(
 chunks = text_splitter.split_documents(docs)
 ```
 
-### 2.4 Embeddings & Vector Stores
+<a id="124-embeddings-vector-stores"></a>
+
+### 1.2.4 Embeddings & Vector Stores
 
 **Create Embeddings**
 ```python
@@ -220,7 +275,9 @@ for doc in results:
     print(doc.page_content)
 ```
 
-### 2.5 Retrieval QA
+<a id="125-retrieval-qa"></a>
+
+### 1.2.5 Retrieval QA
 
 **Basic RAG**
 ```python
@@ -259,7 +316,9 @@ qa_chain = RetrievalQA.from_chain_type(
 )
 ```
 
-### 2.6 Agents (Basic)
+<a id="126-agents-basic"></a>
+
+### 1.2.6 Agents (Basic)
 
 **Simple Agent**
 ```python
@@ -284,9 +343,11 @@ result = agent.run("What is the population of Tokyo in 2023?")
 
 <a id="level-3-advanced"></a>
 
-## 🔥 Level 3: Advanced
+## 1.3 🔥 Level 3: Advanced
 
-### 3.1 Custom Tools
+<a id="131-custom-tools"></a>
+
+### 1.3.1 Custom Tools
 
 **Create Custom Tool**
 ```python
@@ -321,7 +382,9 @@ def search_api(query: str) -> str:
 tools = [search_api]
 ```
 
-### 3.2 Custom Chains
+<a id="132-custom-chains"></a>
+
+### 1.3.2 Custom Chains
 
 **Sequential Chain**
 ```python
@@ -375,7 +438,9 @@ for p_info in prompt_infos:
 router_chain = MultiPromptChain(...)  # Simplified
 ```
 
-### 3.3 Conversational RAG
+<a id="133-conversational-rag"></a>
+
+### 1.3.3 Conversational RAG
 
 **With Chat History**
 ```python
@@ -397,7 +462,9 @@ chat_history.append((result['question'], result['answer']))
 result = qa({"question": "Can you elaborate?", "chat_history": chat_history})
 ```
 
-### 3.4 Multi-Query Retrieval
+<a id="134-multi-query-retrieval"></a>
+
+### 1.3.4 Multi-Query Retrieval
 
 ```python
 from langchain.retrievers.multi_query import MultiQueryRetriever
@@ -411,7 +478,9 @@ retriever = MultiQueryRetriever.from_llm(
 docs = retriever.get_relevant_documents("What is machine learning?")
 ```
 
-### 3.5 Streaming Responses
+<a id="135-streaming-responses"></a>
+
+### 1.3.5 Streaming Responses
 
 ```python
 from langchain.callbacks.streaming_stdout import StreamingStdOutCallbackHandler
@@ -427,7 +496,9 @@ for chunk in chain.stream({"topic": "AI"}):
     print(chunk, end="", flush=True)
 ```
 
-### 3.6 Custom Retriever
+<a id="136-custom-retriever"></a>
+
+### 1.3.6 Custom Retriever
 
 ```python
 from langchain.schema import BaseRetriever, Document
@@ -445,7 +516,9 @@ class CustomRetriever(BaseRetriever):
 retriever = CustomRetriever(documents=chunks)
 ```
 
-### 3.7 Complex Agent with Multiple Tools
+<a id="137-complex-agent-with-multiple-tools"></a>
+
+### 1.3.7 Complex Agent with Multiple Tools
 
 ```python
 from langchain.agents import AgentExecutor, create_openai_tools_agent
@@ -473,7 +546,9 @@ agent_executor = AgentExecutor(agent=agent, tools=tools, verbose=True)
 result = agent_executor.invoke({"input": "Tell me about LangChain and search for latest news"})
 ```
 
-### 3.8 Self-Querying Retriever
+<a id="138-self-querying-retriever"></a>
+
+### 1.3.8 Self-Querying Retriever
 
 ```python
 from langchain.retrievers.self_query.base import SelfQueryRetriever
@@ -498,9 +573,11 @@ docs = retriever.get_relevant_documents("Papers from 2023 about GPT")
 
 <a id="key-concepts-summary"></a>
 
-## 📚 Key Concepts Summary
+## 1.4 📚 Key Concepts Summary
 
-### LCEL (LangChain Expression Language)
+<a id="141-lcel-langchain-expression-language"></a>
+
+### 1.4.1 LCEL (LangChain Expression Language)
 ```python
 # Chain components with |
 chain = prompt | llm | parser
@@ -514,14 +591,18 @@ chain = RunnableParallel(
 )
 ```
 
-### Callbacks
+<a id="142-callbacks"></a>
+
+### 1.4.2 Callbacks
 ```python
 from langchain.callbacks import StdOutCallbackHandler
 
 chain.invoke(input_data, config={"callbacks": [StdOutCallbackHandler()]})
 ```
 
-### Caching
+<a id="143-caching"></a>
+
+### 1.4.3 Caching
 ```python
 from langchain.cache import InMemoryCache
 import langchain
@@ -533,7 +614,7 @@ langchain.llm_cache = InMemoryCache()
 
 <a id="best-practices"></a>
 
-## 🎓 Best Practices
+## 1.5 🎓 Best Practices
 
 1. **Always handle errors** with try-except blocks
 2. **Use environment variables** for API keys
@@ -548,7 +629,7 @@ langchain.llm_cache = InMemoryCache()
 
 <a id="common-patterns"></a>
 
-## 🔗 Common Patterns
+## 1.6 🔗 Common Patterns
 
 **RAG Pipeline**
 ```
@@ -571,15 +652,10 @@ Input → Reasoning → Tool Selection → Tool Execution → Response
 This guide covers essential LangChain concepts from basics to advanced patterns. Practice each level before moving to the next!
 
 ---
----
----
----
-
----
 
 <a id="prompttemplate"></a>
 
-## **PromptTemplate**
+# 2. **PromptTemplate**
 
 * A core LangChain abstraction for structuring prompts.
 * Lets you define a **template string** with placeholders (like `{product}`), then fill them dynamically at runtime.
@@ -599,7 +675,9 @@ This guide covers essential LangChain concepts from basics to advanced patterns.
 
 ---
 
-## **Runnable (LCEL) vs LangGraph**
+<a id="21-runnable-lcel-vs-langgraph"></a>
+
+## 2.1 **Runnable (LCEL) vs LangGraph**
 
 1. **Runnable / LCEL (LangChain Expression Language)**
 
@@ -636,11 +714,23 @@ Simple metaphor:
 
 <a id="memory"></a>
 
-## Memory: 
-## sessions(message History):
-## hub & agent executor:
-## tools (all including yt tool, serach tool, math tools, embeeding tools, indexing tools ):
-## sql toolkit vs mcp : 
-## stuff document chain text summarization vs map reduce summarization technique with single prompt and multiple prompt template vs refine chain summarization:
-## huggingfaceXlangchain features:
+# 3. Memory:
+<a id="31-sessionsmessage-history"></a>
+
+## 3.1 sessions(message History):
+<a id="32-hub-agent-executor"></a>
+
+## 3.2 hub & agent executor:
+<a id="33-tools-all-including-yt-tool-serach-tool-math-tools-embeed"></a>
+
+## 3.3 tools (all including yt tool, serach tool, math tools, embeeding tools, indexing tools ):
+<a id="34-sql-toolkit-vs-mcp"></a>
+
+## 3.4 sql toolkit vs mcp :
+<a id="35-stuff-document-chain-text-summarization-vs-map-reduce-sum"></a>
+
+## 3.5 stuff document chain text summarization vs map reduce summarization technique with single prompt and multiple prompt template vs refine chain summarization:
+<a id="36-huggingfacexlangchain-features"></a>
+
+## 3.6 huggingfaceXlangchain features:
 ##

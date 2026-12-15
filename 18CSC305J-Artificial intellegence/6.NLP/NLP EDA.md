@@ -2,25 +2,110 @@
 
 ## Index
 
-1. [INDEX](#index)
-2. [model training things](#model-training-things)
-3. [1️⃣ Fine-Grained Quantization](#1-fine-grained-quantization)
-4. [Web Scraping with Python](#web-scraping-with-python)
-5. [vocabulary in nlp](#vocabulary-in-nlp)
-6. [Data Preprocessing Steps in NLP](#data-preprocessing-steps-in-nlp)
-7. [REGEX](#regex)
-8. [Filtering and Transformation](#filtering-and-transformation)
-9. [Tokenization and Structuring](#tokenization-and-structuring)
-10. [Analysis and Representation](#analysis-and-representation)
-11. [Embedding Techniques](#embedding-techniques)
-12. [compare two strings](#compare-two-strings)
-13. [1. Performance Metrics](#1-performance-metrics)
-14. [Key-Value Cache in LLMs](#key-value-cache-in-llms)
-15. [Comprehensive Table of All Errors and Solutions](#comprehensive-table-of-all-errors-and-solutions)
-16. [🛑 Memory Issues & Fixes](#memory-issues-fixes)
-17. [Fine-Tuning Approaches for Question-Answering Models](#fine-tuning-approaches-for-question-answering-mode)
-18. [1. Memory-Intensive Components](#1-memory-intensive-components)
-19. [1. Context Window Length](#1-context-window-length)
+- [1. Model Training](#1-model-training)
+  - [1.1 model training things](#model-training-things)
+    - [1.1.1 1️⃣ Multi-Token Prediction](#111-1-multi-token-prediction)
+    - [1.1.2 What is it?](#112-what-is-it)
+    - [1.1.3 Why is it useful?](#113-why-is-it-useful)
+    - [1.1.4 2️⃣ Auxiliary Loss-Free Strategy](#114-2-auxiliary-loss-free-strategy)
+    - [1.1.5 What is it?](#115-what-is-it)
+    - [1.1.6 Why is it useful?](#116-why-is-it-useful)
+    - [1.1.7 3️⃣ FP8 Mixed Precision Training](#117-3-fp8-mixed-precision-training)
+    - [1.1.8 What is it?](#118-what-is-it)
+    - [1.1.9 Why is it useful?](#119-why-is-it-useful)
+    - [1.1.10 4️⃣ Computation-to-Communication Ratio & Overlaps](#1110-4-computation-to-communication-ratio-overlaps)
+    - [1.1.11 What is it?](#1111-what-is-it)
+    - [1.1.12 Overlaps?](#1112-overlaps)
+    - [1.1.13 5️⃣ Cross-Node All-to-All Communication Kernels](#1113-5-cross-node-all-to-all-communication-kernels)
+    - [1.1.14 What is it?](#1114-what-is-it)
+    - [1.1.15 Why is it useful?](#1115-why-is-it-useful)
+    - [1.1.16 6️⃣ Autoregressive Models](#1116-6-autoregressive-models)
+    - [1.1.17 What are they?](#1117-what-are-they)
+    - [1.1.18 Pros & Cons](#1118-pros-cons)
+    - [1.1.19 7️⃣ Rotary Positional Embeddings (RoPE)](#1119-7-rotary-positional-embeddings-rope)
+    - [1.1.20 What is it?](#1120-what-is-it)
+    - [1.1.21 Why is it useful?](#1121-why-is-it-useful)
+    - [1.1.22 🔥 Final Thoughts](#1122-final-thoughts)
+  - [1.2 1️⃣ Fine-Grained Quantization](#1-fine-grained-quantization)
+    - [1.2.1 2️⃣ Wgrad Operation](#121-2-wgrad-operation)
+    - [1.2.2 3️⃣ Prefilling Stage in LLMs](#122-3-prefilling-stage-in-llms)
+    - [1.2.3 4️⃣ Ablation Studies (Single Line)](#123-4-ablation-studies-single-line)
+- [2. Data Collection and Preprocessing](#2-data-collection-and-preprocessing)
+  - [2.1 Web Scraping with Python](#web-scraping-with-python)
+  - [2.2 vocabulary in nlp](#vocabulary-in-nlp)
+  - [2.3 Data Preprocessing Steps in NLP](#data-preprocessing-steps-in-nlp)
+  - [2.4 REGEX-](#regex)
+  - [2.5 Filtering and Transformation](#filtering-and-transformation)
+  - [2.6 Tokenization and Structuring](#tokenization-and-structuring)
+  - [2.7 Analysis and Representation](#analysis-and-representation)
+- [3. Embeddings and Text Similarity](#3-embeddings-and-text-similarity)
+  - [3.1 Embedding Techniques](#embedding-techniques)
+    - [3.1.1 Frequency-Based Embedding](#311-frequency-based-embedding)
+    - [3.1.2 Prediction-Based Embedding](#312-prediction-based-embedding)
+  - [3.2 compare two strings](#compare-two-strings)
+    - [3.2.1 Exact Match](#321-exact-match)
+    - [3.2.2 Case-Insensitive Comparison](#322-case-insensitive-comparison)
+    - [3.2.3 Levenshtein Distance (Edit Distance)](#323-levenshtein-distance-edit-distance)
+    - [3.2.4 Jaccard Similarity](#324-jaccard-similarity)
+    - [3.2.5 Cosine Similarity (TF-IDF)](#325-cosine-similarity-tf-idf)
+    - [3.2.6 N-gram Similarity](#326-n-gram-similarity)
+    - [3.2.7 Fuzzy Matching (Token Set or Token Sort)](#327-fuzzy-matching-token-set-or-token-sort)
+    - [3.2.8 Jaro-Winkler Distance](#328-jaro-winkler-distance)
+    - [3.2.9 Choosing the Right Method](#329-choosing-the-right-method)
+- [4. LLM Evaluation and Inference](#4-llm-evaluation-and-inference)
+  - [4.1 Context Length Handling](#41-context-length-handling)
+    - [4.1.1 Computational Efficiency](#411-computational-efficiency)
+    - [4.1.2 Generalization Ability](#412-generalization-ability)
+    - [4.1.3 Qualitative Evaluation](#413-qualitative-evaluation)
+    - [4.1.4 Robustness](#414-robustness)
+    - [4.1.5 Example Comparison](#415-example-comparison)
+    - [4.1.6 Model Scaling (Size)](#416-model-scaling-size)
+    - [4.1.7 Data Scaling](#417-data-scaling)
+    - [4.1.8 Compute Scaling](#418-compute-scaling)
+    - [4.1.9 Parallelization Strategies](#419-parallelization-strategies)
+    - [4.1.10 Memory & Optimization](#4110-memory-optimization)
+    - [4.1.11 Inference Scaling](#4111-inference-scaling)
+    - [4.1.12 Cost & Energy Scaling](#4112-cost-energy-scaling)
+  - [4.2 Key-Value Cache in LLMs](#key-value-cache-in-llms)
+    - [4.2.1 How It Works](#421-how-it-works)
+    - [4.2.2 How KV Cache Affects Context Length](#422-how-kv-cache-affects-context-length)
+    - [4.2.3 Other Factors Affecting Context Length](#423-other-factors-affecting-context-length)
+    - [4.2.4 1️⃣ FlashAttention 1 Paper (2022)](#424-1-flashattention-1-paper-2022)
+    - [4.2.5 2️⃣ FlashAttention 2 Paper (2023)](#425-2-flashattention-2-paper-2023)
+    - [4.2.6 Time Complexity of Standard Transformer (GPT)](#426-time-complexity-of-standard-transformer-gpt)
+    - [4.2.7 Self-Attention Complexity](#427-self-attention-complexity)
+    - [4.2.8 Feedforward Network Complexity](#428-feedforward-network-complexity)
+    - [4.2.9 Total Complexity Per Layer](#429-total-complexity-per-layer)
+    - [4.2.10 Complexity During Inference (Autoregressive Generation)](#4210-complexity-during-inference-autoregressive-generation)
+    - [4.2.11 Optimized GPT Models (ChatGPT, GPT-4, etc.)](#4211-optimized-gpt-models-chatgpt-gpt-4-etc)
+    - [4.2.12 1️⃣ FlashAttention (Speeds up Attention)](#4212-1-flashattention-speeds-up-attention)
+    - [4.2.13 2️⃣ Grouped Query Attention (GQA)](#4213-2-grouped-query-attention-gqa)
+    - [4.2.14 3️⃣ Mixture of Experts (MoE) in GPT-4 Turbo](#4214-3-mixture-of-experts-moe-in-gpt-4-turbo)
+    - [4.2.15 Final Complexity Estimates](#4215-final-complexity-estimates)
+- [5. Errors and Fine-Tuning](#5-errors-and-fine-tuning)
+  - [5.1 Comprehensive Table of All Errors and Solutions](#comprehensive-table-of-all-errors-and-solutions)
+  - [5.2 🛑 Memory Issues & Fixes](#memory-issues-fixes)
+    - [5.2.1 ⚙️ Technical Errors & Fixes](#521-technical-errors-fixes)
+  - [5.3 Fine-Tuning Approaches for Question-Answering Models](#fine-tuning-approaches-for-question-answering-mode)
+    - [5.3.1 Model Optimization Techniques](#531-model-optimization-techniques)
+    - [5.3.2 LoRA (Low-Rank Adaptation) Benefits](#532-lora-low-rank-adaptation-benefits)
+    - [5.3.3 Dynamic Model Updating](#533-dynamic-model-updating)
+    - [5.3.4 Performance Comparisons](#534-performance-comparisons)
+- [6. LLM Components and Limits](#6-llm-components-and-limits)
+  - [6.1 Memory-Intensive Components](#1-memory-intensive-components)
+    - [6.1.1 Logical Reasoning Components](#611-logical-reasoning-components)
+    - [6.1.2 Pattern Recognition Components](#612-pattern-recognition-components)
+    - [6.1.3 Simple Components (Basic Computation)](#613-simple-components-basic-computation)
+    - [6.1.4 Summary Table](#614-summary-table)
+    - [6.1.5 Takeaway](#615-takeaway)
+  - [6.2 Context Window Length](#1-context-window-length)
+    - [6.2.1 Memory and Computational Resources](#621-memory-and-computational-resources)
+    - [6.2.2 Reasoning and Problem-Solving](#622-reasoning-and-problem-solving)
+    - [6.2.3 Security Risks](#623-security-risks)
+    - [6.2.4 Ethical and Deceptive Behaviors](#624-ethical-and-deceptive-behaviors)
+    - [6.2.5 Domain Specificity and Knowledge Limitations](#625-domain-specificity-and-knowledge-limitations)
+
+---
 
 <a id="index"></a>
 
@@ -42,16 +127,26 @@
 
 ---
 
+<a id="1-model-training"></a>
+
+# 1. Model Training
+
 <a id="model-training-things"></a>
 
-### model training things
+## 1.1 model training things
 
-## **1️⃣ Multi-Token Prediction**  
-### **What is it?**  
+<a id="111-1-multi-token-prediction"></a>
+
+### 1.1.1 **1️⃣ Multi-Token Prediction**
+<a id="112-what-is-it"></a>
+
+### 1.1.2 **What is it?**
 - In standard autoregressive models (e.g., GPT-4, LLaMA), the model predicts **one token at a time**.  
 - **Multi-token prediction** generates **multiple tokens per step**, reducing inference latency.  
 
-### **Why is it useful?**  
+<a id="113-why-is-it-useful"></a>
+
+### 1.1.3 **Why is it useful?**
 - Reduces sequential dependency in autoregressive models.  
 - Helps in speeding up **training and inference**.  
 - Often used with **speculative decoding** (guessing multiple tokens and validating them).  
@@ -59,24 +154,36 @@
 ✅ **Used In:** GPT-4 Turbo, Gemini, Mistral  
 
 
-## **2️⃣ Auxiliary Loss-Free Strategy**  
-### **What is it?**  
+<a id="114-2-auxiliary-loss-free-strategy"></a>
+
+### 1.1.4 **2️⃣ Auxiliary Loss-Free Strategy**
+<a id="115-what-is-it"></a>
+
+### 1.1.5 **What is it?**
 - Many models use **auxiliary losses** (e.g., contrastive loss, embedding regularization) during training.  
 - **Auxiliary Loss-Free Strategy** removes these extra losses, making training **simpler** and potentially faster.  
 
-### **Why is it useful?**  
+<a id="116-why-is-it-useful"></a>
+
+### 1.1.6 **Why is it useful?**
 - Reduces computational overhead.  
 - Improves efficiency by focusing only on primary loss (e.g., cross-entropy for next-token prediction).  
 
 ✅ **Used In:** Optimized LLMs (GPT-4 Turbo, Llama 3)  
 
 
-## **3️⃣ FP8 Mixed Precision Training**  
-### **What is it?**  
+<a id="117-3-fp8-mixed-precision-training"></a>
+
+### 1.1.7 **3️⃣ FP8 Mixed Precision Training**
+<a id="118-what-is-it"></a>
+
+### 1.1.8 **What is it?**
 - FP8 (Float 8-bit) is an **ultra-low precision format** for training large models.  
 - Traditional models use **FP16** or **BF16**, but FP8 **further reduces memory usage**.  
 
-### **Why is it useful?**  
+<a id="119-why-is-it-useful"></a>
+
+### 1.1.9 **Why is it useful?**
 - Reduces memory footprint, allowing **larger models** to fit on **smaller GPUs**.  
 - **Improves speed** by reducing the amount of data transferred between compute units.  
 - **Helps scale models beyond 1T parameters**.  
@@ -84,36 +191,54 @@
 ✅ **Used In:** NVIDIA Hopper GPUs, Gemini 1.5, GPT-4 Turbo  
 
 
-## **4️⃣ Computation-to-Communication Ratio & Overlaps**  
-### **What is it?**  
+<a id="1110-4-computation-to-communication-ratio-overlaps"></a>
+
+### 1.1.10 **4️⃣ Computation-to-Communication Ratio & Overlaps**
+<a id="1111-what-is-it"></a>
+
+### 1.1.11 **What is it?**
 - Measures how much **computation** happens compared to **communication** (e.g., data transfer between GPUs/nodes).  
 - **Higher ratio = better efficiency** (less waiting for data).  
 
-### **Overlaps?**  
+<a id="1112-overlaps"></a>
+
+### 1.1.12 **Overlaps?**
 - **Overlapping computation with communication** means running some computation **while data is being transferred**, avoiding idle time.  
 - Used in **distributed training** to keep GPUs **fully utilized**.  
 
 ✅ **Used In:** High-performance distributed training (GPT-4, Gemini, DeepSpeed, Megatron-LM)  
 
 
-## **5️⃣ Cross-Node All-to-All Communication Kernels**  
-### **What is it?**  
+<a id="1113-5-cross-node-all-to-all-communication-kernels"></a>
+
+### 1.1.13 **5️⃣ Cross-Node All-to-All Communication Kernels**
+<a id="1114-what-is-it"></a>
+
+### 1.1.14 **What is it?**
 - In **distributed training**, multiple GPUs/nodes **exchange model parameters** to stay in sync.  
 - **All-to-All communication** means every node **shares** its updates with every other node.  
 
-### **Why is it useful?**  
+<a id="1115-why-is-it-useful"></a>
+
+### 1.1.15 **Why is it useful?**
 - Balances workload across **thousands of GPUs**.  
 - Used in **Mixture of Experts (MoE)** models, where different experts need to communicate efficiently.  
 
 ✅ **Used In:** GPT-4 Turbo, Gemini 1.5, LLaMA 3  
 
 
-## **6️⃣ Autoregressive Models**  
-### **What are they?**  
+<a id="1116-6-autoregressive-models"></a>
+
+### 1.1.16 **6️⃣ Autoregressive Models**
+<a id="1117-what-are-they"></a>
+
+### 1.1.17 **What are they?**
 - **Autoregressive models generate text token-by-token**, predicting each token based on previous ones.  
 - **Examples:** GPT-4, LLaMA, Mistral.  
 
-### **Pros & Cons**  
+<a id="1118-pros-cons"></a>
+
+### 1.1.18 **Pros & Cons**
 ✅ **Pros:**  
 - **High accuracy** (each token depends on all previous tokens).  
 - **Easy to train with teacher forcing (cross-entropy loss).**  
@@ -125,12 +250,18 @@
 ✅ **Optimized with:** FlashAttention, Speculative Decoding, Multi-Token Prediction  
 
 
-## **7️⃣ Rotary Positional Embeddings (RoPE)**  
-### **What is it?**  
+<a id="1119-7-rotary-positional-embeddings-rope"></a>
+
+### 1.1.19 **7️⃣ Rotary Positional Embeddings (RoPE)**
+<a id="1120-what-is-it"></a>
+
+### 1.1.20 **What is it?**
 - A **positional encoding technique** that enables **better handling of long context lengths**.  
 - Instead of adding a fixed position embedding, RoPE **rotates token embeddings in multi-dimensional space**.  
 
-### **Why is it useful?**  
+<a id="1121-why-is-it-useful"></a>
+
+### 1.1.21 **Why is it useful?**
 - Supports **longer context lengths (128K+ tokens)** without degrading quality.  
 - Allows for **extrapolation** to longer sequences.  
 
@@ -138,7 +269,9 @@
 ✅ **Used In:** LLaMA, GPT-4, Claude 3, Gemini  
 
 
-## **🔥 Final Thoughts**  
+<a id="1122-final-thoughts"></a>
+
+### 1.1.22 **🔥 Final Thoughts**
 | **Concept** | **Purpose** | **Used In** |
 |-------------|------------|-------------|
 | **Multi-Token Prediction** | Faster inference | GPT-4 Turbo, Gemini |
@@ -152,31 +285,38 @@
 These optimizations **enable modern LLMs to scale efficiently**, **process longer contexts**, and **generate text faster**.
 
 ----
----
 
 ---
 
 <a id="1-fine-grained-quantization"></a>
 
-### **1️⃣ Fine-Grained Quantization**  
+## 1.2 **1️⃣ Fine-Grained Quantization**
 Fine-grained quantization applies different bit-widths to specific layers, weights, or activations in a model to optimize memory, computational efficiency, and accuracy, balancing performance with reduced precision.  
 
-### **2️⃣ Wgrad Operation**  
+<a id="121-2-wgrad-operation"></a>
+
+### 1.2.1 **2️⃣ Wgrad Operation**
 Wgrad (Weight Gradient Computation) is the process of calculating the gradient of the loss function with respect to model weights during backpropagation, which is computationally intensive and optimized using mixed precision and communication overlap strategies.  
 
-### **3️⃣ Prefilling Stage in LLMs**  
+<a id="122-3-prefilling-stage-in-llms"></a>
+
+### 1.2.2 **3️⃣ Prefilling Stage in LLMs**
 The prefilling stage in LLMs initializes the model with input tokens, embeddings, and cached attention states before generation, optimizing memory and computation for efficient inference or training.  
 
-### **4️⃣ Ablation Studies (Single Line)**  
+<a id="123-4-ablation-studies-single-line"></a>
+
+### 1.2.3 **4️⃣ Ablation Studies (Single Line)**
 Ablation studies systematically remove or modify parts of a model to assess their impact, identifying the most critical components for performance.
----
----
 
 ---
+
+<a id="2-data-collection-and-preprocessing"></a>
+
+# 2. Data Collection and Preprocessing
 
 <a id="web-scraping-with-python"></a>
 
-## Web Scraping with Python
+## 2.1 Web Scraping with Python
 https://huggingface.co/spaces/HuggingFaceFW/blogpost-fineweb-v1
 
 Suppose you have to pull large amount of data from websites and you want to fetch it as quickly as possible. How would you do it? Manually going to the website and collect those datas.It will be tedious work. So, "web scrapping" will help you out in this situation. Web scrapping just makes this job easier and faster.
@@ -230,16 +370,10 @@ Pre-requisites:
 You can go through this [link](https://github.com/iNeuronai/webscrappper_text.git) for more details.
 
 ---
----
-
----
-
----
----
 
 <a id="vocabulary-in-nlp"></a>
 
-## **vocabulary in nlp**
+## 2.2 **vocabulary in nlp**
 
 Corpus: A large and structured set of texts used for linguistic analysis and research.  
 Example: "The Brown Corpus is commonly used for NLP research."
@@ -285,11 +419,9 @@ https://youtu.be/ENLEjGozrio?si=94jkx5ZiBvN0HVAc
 
 ---
 
----
-
 <a id="data-preprocessing-steps-in-nlp"></a>
 
-## Data Preprocessing Steps in NLP
+## 2.3 Data Preprocessing Steps in NLP
 
 
 | **Text Cleaning Step**         | **Example**                                   | **spaCy Function Used**                         |
@@ -305,7 +437,7 @@ https://youtu.be/ENLEjGozrio?si=94jkx5ZiBvN0HVAc
 
 <a id="regex"></a>
 
-## REGEX-
+## 2.4 REGEX-
 
 | **Function**       | **Definition**                                                                                      |
 |--------------------|-----------------------------------------------------------------------------------------------------|
@@ -340,7 +472,7 @@ https://youtu.be/ENLEjGozrio?si=94jkx5ZiBvN0HVAc
 
 <a id="filtering-and-transformation"></a>
 
-## Filtering and Transformation
+## 2.5 Filtering and Transformation
 
 
 | **Task**                      | **Method**                                                                                      | **Condition/Explanation**                                                                 |
@@ -358,7 +490,7 @@ https://youtu.be/ENLEjGozrio?si=94jkx5ZiBvN0HVAc
 
 <a id="tokenization-and-structuring"></a>
 
-## Tokenization and Structuring
+## 2.6 Tokenization and Structuring
 
 https://tiktokenizer.vercel.app/
 
@@ -384,7 +516,7 @@ Here's the revised table, where I focus on the **methods** of word frequency ana
 
 <a id="analysis-and-representation"></a>
 
-## **Analysis and Representation**
+## 2.7 **Analysis and Representation**
 
 | **Technique**                      | **Description**                                                                                 | **Example**                                              | **Methods for Analysis**                                                                                                                                                                                                                                                                                                                                                                                                                                  |
 |-------------------------------------|-------------------------------------------------------------------------------------------------|----------------------------------------------------------|-------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------|
@@ -395,14 +527,18 @@ Here's the revised table, where I focus on the **methods** of word frequency ana
 
 ---
 
----
+<a id="3-embeddings-and-text-similarity"></a>
+
+# 3. Embeddings and Text Similarity
 
 <a id="embedding-techniques"></a>
 
-## Embedding Techniques
+## 3.1 Embedding Techniques
 
 
-## Frequency-Based Embedding
+<a id="311-frequency-based-embedding"></a>
+
+### 3.1.1 Frequency-Based Embedding
 
  1. **Count Vectors**
 - **Definition**: Count vectors represent text data as a matrix where each element is the count of a term in the document. Each unique word in the corpus becomes a dimension in the vector space.
@@ -450,7 +586,9 @@ Here's the revised table, where I focus on the **methods** of word frequency ana
 | enjoy| 1| 0    | 0     | 1   |
 | NLP | 2 | 1    | 1     | 0   |
 
-## Prediction-Based Embedding
+<a id="312-prediction-based-embedding"></a>
+
+### 3.1.2 Prediction-Based Embedding
 
  1. **Word2Vec**
 - **Definition**: Word2Vec is a prediction-based model that generates word embeddings by predicting words in a given context (CBOW) or predicting context words given a target word (Skip-gram).
@@ -478,17 +616,19 @@ Here's the revised table, where I focus on the **methods** of word frequency ana
 
 ---
 
----
----
 <a id="compare-two-strings"></a>
 
-## compare two strings
+## 3.2 compare two strings
 
-### 1. **Exact Match**
+<a id="321-exact-match"></a>
+
+### 3.2.1 **Exact Match**
 
    - Simply use the equality operator `==` in most programming languages (e.g., `string1 == string2`). This checks if both strings are identical, character by character.
 
-### 2. **Case-Insensitive Comparison**
+<a id="322-case-insensitive-comparison"></a>
+
+### 3.2.2 **Case-Insensitive Comparison**
 
    - Convert both strings to lowercase (or uppercase) and then compare. This method helps when case differences are irrelevant.
 
@@ -496,7 +636,9 @@ Here's the revised table, where I focus on the **methods** of word frequency ana
      string1.lower() == string2.lower()
      ```
 
-### 3. **Levenshtein Distance (Edit Distance)**
+<a id="323-levenshtein-distance-edit-distance"></a>
+
+### 3.2.3 **Levenshtein Distance (Edit Distance)**
 
    - The **Levenshtein Distance** measures the minimum number of single-character edits (insertions, deletions, or substitutions) required to change one string into the other. A smaller distance indicates more similarity.
    - This can be computed using libraries like `python-Levenshtein` or `editdistance` in Python.
@@ -506,7 +648,9 @@ Here's the revised table, where I focus on the **methods** of word frequency ana
      similarity = Levenshtein.distance(string1, string2)
      ```
 
-### 4. **Jaccard Similarity**
+<a id="324-jaccard-similarity"></a>
+
+### 3.2.4 **Jaccard Similarity**
 
    - Treat each string as a set of characters or words and calculate the Jaccard similarity, which is the ratio of the intersection of the sets to the union.
 
@@ -516,7 +660,9 @@ Here's the revised table, where I focus on the **methods** of word frequency ana
 
    - For example, for `string1 = "apple"` and `string2 = "appeal"`, the Jaccard similarity would focus on common and unique characters.
 
-### 5. **Cosine Similarity (TF-IDF)**
+<a id="325-cosine-similarity-tf-idf"></a>
+
+### 3.2.5 **Cosine Similarity (TF-IDF)**
 
    - For longer strings, convert each string into a vector (such as TF-IDF) and calculate the **cosine similarity**, which measures the cosine of the angle between two vectors. Values close to 1 indicate higher similarity.
    - This approach is commonly used in text mining for comparing larger bodies of text.
@@ -529,11 +675,15 @@ Here's the revised table, where I focus on the **methods** of word frequency ana
      similarity = cosine_similarity(vectorizer[0:1], vectorizer[1:2])
      ```
 
-### 6. **N-gram Similarity**
+<a id="326-n-gram-similarity"></a>
+
+### 3.2.6 **N-gram Similarity**
 
    - Break each string into consecutive `n`-length character sequences (n-grams), then compare them for overlap. This method captures partial matches effectively and is useful in detecting similar substrings.
 
-### 7. **Fuzzy Matching (Token Set or Token Sort)**
+<a id="327-fuzzy-matching-token-set-or-token-sort"></a>
+
+### 3.2.7 **Fuzzy Matching (Token Set or Token Sort)**
 
    - Libraries like `fuzzywuzzy` in Python provide various fuzzy matching techniques, such as `fuzz.ratio()` or `fuzz.partial_ratio()`, which are based on Levenshtein distance but offer more flexibility for approximate matches.
 
@@ -543,11 +693,15 @@ Here's the revised table, where I focus on the **methods** of word frequency ana
      similarity = fuzz.ratio(string1, string2)
      ```
 
-### 8. **Jaro-Winkler Distance**
+<a id="328-jaro-winkler-distance"></a>
+
+### 3.2.8 **Jaro-Winkler Distance**
 
    - This distance metric accounts for transpositions and is particularly useful for short strings with small typographical errors. It gives higher weights to matches that start similarly, making it effective for name matching.
 
-### Choosing the Right Method
+<a id="329-choosing-the-right-method"></a>
+
+### 3.2.9 Choosing the Right Method
 
 The method you choose depends on the context:
 - **Exact matches** or **case-insensitive checks** work well for strict comparisons.
@@ -570,6 +724,10 @@ By adjusting the sampling method (like greedy sampling, temperature sampling, or
 
 ---
 
+<a id="4-llm-evaluation-and-inference"></a>
+
+# 4. LLM Evaluation and Inference
+
 <a id="1-performance-metrics"></a>
 
  ## 1. **Performance Metrics**:
@@ -579,24 +737,36 @@ By adjusting the sampling method (like greedy sampling, temperature sampling, or
    - **Accuracy**: For classification tasks, the proportion of correct predictions.
    - **F1 Score**: The harmonic mean of precision and recall, especially useful for imbalanced datasets.
 
-## 2. **Context Length Handling**:
+<a id="41-context-length-handling"></a>
+
+## 4.1 **Context Length Handling**:
    - **Maximum Context Length**: Evaluate how much longer sequences the new model can handle compared to the previous model. 
    - **Performance on Long Contexts**: Assess the performance metrics (e.g., perplexity, BLEU, ROUGE) specifically on longer input sequences to see if the new model maintains or improves performance as context length increases.
 
-## 3. **Computational Efficiency**:
+<a id="411-computational-efficiency"></a>
+
+### 4.1.1 **Computational Efficiency**:
    - **Training Time**: Measure the time taken to train the model. A more efficient model can handle longer contexts without significantly increasing training time.
    - **Inference Time**: Measure how quickly the model generates outputs for given input lengths.
 
-## 4. **Generalization Ability**:
+<a id="412-generalization-ability"></a>
+
+### 4.1.2 **Generalization Ability**:
    - **Evaluation on Diverse Datasets**: Test the new model on a wide range of datasets, especially those that include longer sequences. Improved performance across various domains indicates better generalization.
 
-## 5. **Qualitative Evaluation**:
+<a id="413-qualitative-evaluation"></a>
+
+### 4.1.3 **Qualitative Evaluation**:
    - **Human Evaluation**: Gather human judgments on the quality of the outputs generated by the models, especially for tasks like text generation, translation, or summarization. Assess aspects such as coherence, relevance, and fluency.
 
-## 6. **Robustness**:
+<a id="414-robustness"></a>
+
+### 4.1.4 **Robustness**:
    - **Stress Testing**: Evaluate how well the model performs under various input conditions, including noisy, incomplete, or misleading inputs. Check if the model can still provide meaningful outputs with longer contexts.
 
-### Example Comparison
+<a id="415-example-comparison"></a>
+
+### 4.1.5 Example Comparison
 
 | Criteria                     | Previous Model               | New Model                    |
 |------------------------------|------------------------------|------------------------------|
@@ -627,7 +797,9 @@ These advancements aim to address the inherent challenges in LLMs, promoting mor
 Scaling in Large Language Models (LLMs) primarily involves improving model performance by increasing computational resources, model size, and training data. The key scaling aspects include:
 
 
-### **1. Model Scaling (Size)**
+<a id="416-model-scaling-size"></a>
+
+### 4.1.6 **Model Scaling (Size)**
 - **Parameter Count ($N$)**: Increasing the number of parameters enhances model capacity but leads to higher computational costs.
 - **Depth (Layers $L$)**: More transformer layers improve abstraction but increase training instability.
 - **Width (Hidden Size $d$)**: Larger hidden dimensions allow richer representations.
@@ -639,7 +811,9 @@ Scaling in Large Language Models (LLMs) primarily involves improving model perfo
 > Where $N$ is model size, $D$ is data, and $C$ is compute.  
 
 
-### **2. Data Scaling**
+<a id="417-data-scaling"></a>
+
+### 4.1.7 **Data Scaling**
 - **More Training Data**: Higher-quality, diverse datasets reduce overfitting.
 - **Better Tokenization**: Optimized tokenization (e.g., BPE, SentencePiece) reduces input length.
 - **Dataset Curation**: Balancing high-quality and diverse sources prevents bias.
@@ -648,7 +822,9 @@ Scaling in Large Language Models (LLMs) primarily involves improving model perfo
 > Instead of just increasing model size, allocating more compute to training data leads to better efficiency.
 
 
-### **3. Compute Scaling**
+<a id="418-compute-scaling"></a>
+
+### 4.1.8 **Compute Scaling**
 - **GPU/TPU Parallelism**: Using thousands of GPUs (NVIDIA A100, H100) or TPUs (Google v4/v5).
 - **FP16/BF16 Precision**: Mixed precision reduces memory usage while maintaining accuracy.
 - **Efficient Kernels**: Libraries like FlashAttention and XFormers improve performance.
@@ -657,7 +833,9 @@ Scaling in Large Language Models (LLMs) primarily involves improving model perfo
 > Trained on 10,000 GPUs for weeks, consuming petaflop-years of compute.
 
 
-### **4. Parallelization Strategies**
+<a id="419-parallelization-strategies"></a>
+
+### 4.1.9 **Parallelization Strategies**
 - **Data Parallelism**: Multiple GPUs process different batches of the same model.
 - **Model Parallelism**: Splitting the model across multiple GPUs (ZeRO, Megatron-LM).
 - **Pipeline Parallelism**: Dividing layers across GPUs for sequential execution.
@@ -666,7 +844,9 @@ Scaling in Large Language Models (LLMs) primarily involves improving model perfo
 > **Example:** LLaMA-2 (65B) uses **3D parallelism** combining all techniques.
 
 
-### **5. Memory & Optimization**
+<a id="4110-memory-optimization"></a>
+
+### 4.1.10 **Memory & Optimization**
 - **Gradient Checkpointing**: Saves memory by recomputing activations during backpropagation.
 - **LoRA (Low-Rank Adaptation)**: Efficient fine-tuning by freezing most weights.
 - **Quantization (4-bit, 8-bit)**: Reduces model size for deployment (GPTQ, AWQ).
@@ -675,7 +855,9 @@ Scaling in Large Language Models (LLMs) primarily involves improving model perfo
 > **Example:** GPTQ enables **4-bit quantization**, making 175B models runnable on consumer GPUs.
 
 
-### **6. Inference Scaling**
+<a id="4111-inference-scaling"></a>
+
+### 4.1.11 **Inference Scaling**
 - **KV Cache Optimization**: Speeds up autoregressive decoding.
 - **Speculative Decoding**: Predicts multiple tokens at once (used in Gemini models).
 - **Distillation for Faster Inference**: Smaller models provide near-equal performance with lower compute.
@@ -683,7 +865,9 @@ Scaling in Large Language Models (LLMs) primarily involves improving model perfo
 > **Example:** Meta's LLaMA-3 is expected to refine inference optimizations.
 
 
-### **7. Cost & Energy Scaling**
+<a id="4112-cost-energy-scaling"></a>
+
+### 4.1.12 **Cost & Energy Scaling**
 - **Power Efficiency**: Data centers optimize cooling and power for AI workloads.
 - **Cloud vs. On-Premise**: Many LLMs are trained on **Azure (OpenAI)**, **Google Cloud (Gemini)**, or **AWS (Anthropic)**.
 - **Green AI**: Companies are exploring energy-efficient LLM training strategies.
@@ -698,13 +882,16 @@ Scaling in Large Language Models (LLMs) primarily involves improving model perfo
 
 In Large Language Models (LLMs), **Key-Value (KV) Caching** is a technique used to store intermediate computations, particularly in the attention mechanism of Transformers. It helps improve both inference efficiency and memory usage.
 
+---
 
 <a id="key-value-cache-in-llms"></a>
 
-## **Key-Value Cache in LLMs**
+## 4.2 **Key-Value Cache in LLMs**
 During training and inference, Transformer models process input sequences using **self-attention**. In self-attention, every token attends to all previous tokens, requiring repeated computation for the same tokens in autoregressive decoding. KV caching optimizes this process.
 
-### **How It Works**
+<a id="421-how-it-works"></a>
+
+### 4.2.1 **How It Works**
 - In **causal attention (used in autoregressive models like GPT)**, each new token requires attending to all previous tokens.
 - **Without KV caching**: Every time a new token is generated, the model recomputes the attention for all past tokens, leading to redundant computations.
 - **With KV caching**: The model **stores** the computed key-value pairs for past tokens in a cache, allowing it to reuse them when processing new tokens. This prevents recomputation and speeds up inference.
@@ -712,7 +899,9 @@ During training and inference, Transformer models process input sequences using 
 Yes, the **context length (token window size)** in LLMs is directly influenced by the **KV cache size**, but it's not the only factor. Let’s break it down:
 
 
-## **How KV Cache Affects Context Length**
+<a id="422-how-kv-cache-affects-context-length"></a>
+
+### 4.2.2 **How KV Cache Affects Context Length**
 1. **KV Cache Stores Past Tokens' Key-Value Pairs**  
    - In autoregressive models, attention is applied to all previous tokens.
    - The KV cache saves these **key-value pairs** for fast lookup instead of recomputing them.
@@ -732,7 +921,9 @@ Yes, the **context length (token window size)** in LLMs is directly influenced b
      - **Memory-efficient attention**: FlashAttention speeds up computations for large contexts.
 
 
-## **Other Factors Affecting Context Length**
+<a id="423-other-factors-affecting-context-length"></a>
+
+### 4.2.3 **Other Factors Affecting Context Length**
 While KV cache is crucial, context length also depends on:
 - **Model Architecture**: Some architectures (e.g., Transformers with Rotary Positional Embeddings) handle long contexts better.
 - **Positional Encoding**: Models with **ALiBi, RoPE, or Attention Sink** can extend context length.
@@ -740,7 +931,9 @@ While KV cache is crucial, context length also depends on:
 
 The FlashAttention paper introduces a memory-efficient attention mechanism that significantly speeds up Transformer models while reducing memory usage. Below are the key papers for both FlashAttention 1 and FlashAttention 2:
 
-### **1️⃣ FlashAttention 1 Paper (2022)**
+<a id="424-1-flashattention-1-paper-2022"></a>
+
+### 4.2.4 **1️⃣ FlashAttention 1 Paper (2022)**
 **Title:** *FlashAttention: Fast and Memory-Efficient Exact Attention with IO-Awareness*  
 **Authors:** Tri Dao, Daniel Y. Fu, Stefano Ermon, Atri Rudra, Christopher Ré  
 **Paper Link:** [https://arxiv.org/abs/2205.14135](https://arxiv.org/abs/2205.14135)  
@@ -751,7 +944,9 @@ The FlashAttention paper introduces a memory-efficient attention mechanism that 
 - **2-4x speedup over standard attention** without loss of accuracy.
 - **Enabled longer context lengths** in models like GPT-4 and Gemini.
 
-### **2️⃣ FlashAttention 2 Paper (2023)**
+<a id="425-2-flashattention-2-paper-2023"></a>
+
+### 4.2.5 **2️⃣ FlashAttention 2 Paper (2023)**
 **Title:** *FlashAttention-2: Faster Attention with Better Parallelism and Work Partitioning*  
 **Authors:** Tri Dao  
 **Paper Link:** [https://arxiv.org/abs/2307.08691](https://arxiv.org/abs/2307.08691)  
@@ -769,19 +964,27 @@ The FlashAttention paper introduces a memory-efficient attention mechanism that 
 The **time complexity** of ChatGPT (and Transformer-based models in general) depends on the **self-attention mechanism** and its optimizations.  
 
 
-## **1. Time Complexity of Standard Transformer (GPT)**
+<a id="426-time-complexity-of-standard-transformer-gpt"></a>
+
+### 4.2.6 **Time Complexity of Standard Transformer (GPT)**
 For a **decoder-only Transformer** like GPT:  
 
-### **Self-Attention Complexity**  
+<a id="427-self-attention-complexity"></a>
+
+### 4.2.7 **Self-Attention Complexity**
 - **Per-token computation:** \( O(N) \)  
 - **Per-layer computation for full sequence:** \( O(N^2 d) \)  
   - \( N \) = number of tokens (context length)  
   - \( d \) = embedding dimension  
 
-### **Feedforward Network Complexity**  
+<a id="428-feedforward-network-complexity"></a>
+
+### 4.2.8 **Feedforward Network Complexity**
 - \( O(N d^2) \) (since each token passes through fully connected layers)  
 
-### **Total Complexity Per Layer**  
+<a id="429-total-complexity-per-layer"></a>
+
+### 4.2.9 **Total Complexity Per Layer**
 For a model with **L layers**, the total complexity is:  
 \[
 O(L (N^2 d + N d^2))
@@ -790,7 +993,9 @@ O(L (N^2 d + N d^2))
 - **For large \( d \), \( O(N d^2) \) can also be expensive.**  
 
 
-## **2. Complexity During Inference (Autoregressive Generation)**
+<a id="4210-complexity-during-inference-autoregressive-generation"></a>
+
+### 4.2.10 **Complexity During Inference (Autoregressive Generation)**
 During **autoregressive text generation**, only the newly generated token attends to previous tokens, leading to:  
 
 - **Without KV Cache**: \( O(N^2 d) \) per step (due to recomputing attention for all tokens).  
@@ -799,23 +1004,33 @@ During **autoregressive text generation**, only the newly generated token attend
 Thus, KV caching **reduces inference complexity from \( O(N^2) \) to \( O(N) \) per step**, making real-time generation feasible.
 
 
-## **3. Optimized GPT Models (ChatGPT, GPT-4, etc.)**
+<a id="4211-optimized-gpt-models-chatgpt-gpt-4-etc"></a>
+
+### 4.2.11 **Optimized GPT Models (ChatGPT, GPT-4, etc.)**
 To handle **longer contexts (e.g., 8K, 32K tokens)**, models like GPT-4 use optimizations:  
 
-### **1️⃣ FlashAttention (Speeds up Attention)**
+<a id="4212-1-flashattention-speeds-up-attention"></a>
+
+### 4.2.12 **1️⃣ FlashAttention (Speeds up Attention)**
 - Reduces memory usage and speeds up softmax computation.
 - Lowers **practical** complexity to nearly **\( O(N) \)** per token.  
 
-### **2️⃣ Grouped Query Attention (GQA)**
+<a id="4213-2-grouped-query-attention-gqa"></a>
+
+### 4.2.13 **2️⃣ Grouped Query Attention (GQA)**
 - Instead of each query attending to all keys, groups of queries share keys.
 - Reduces the number of computations from **\( O(N^2) \) to a more efficient form**.
 
-### **3️⃣ Mixture of Experts (MoE) in GPT-4 Turbo**
+<a id="4214-3-mixture-of-experts-moe-in-gpt-4-turbo"></a>
+
+### 4.2.14 **3️⃣ Mixture of Experts (MoE) in GPT-4 Turbo**
 - Uses only a **subset of parameters per token**.
 - Reduces effective complexity compared to dense models.
 
 
-## **Final Complexity Estimates**
+<a id="4215-final-complexity-estimates"></a>
+
+### 4.2.15 **Final Complexity Estimates**
 | Model Stage | Complexity |
 |-------------|------------|
 | **Training (full self-attention)** | \( O(L N^2 d + L N d^2) \) |
@@ -846,9 +1061,15 @@ Would you like me to explain more about:
 
 Errors from pretraining model from mistral 7b model on recipie dataset:
 
+---
+
+<a id="5-errors-and-fine-tuning"></a>
+
+# 5. Errors and Fine-Tuning
+
 <a id="comprehensive-table-of-all-errors-and-solutions"></a>
 
-# Comprehensive Table of All Errors and Solutions
+## 5.1 Comprehensive Table of All Errors and Solutions
 
 | **Error Message/Type** | **Possible Cause** | **Solution/Fix** |
 |------------------------|-------------------|-------------------|
@@ -895,7 +1116,7 @@ Errors from pretraining model from mistral 7b model on recipie dataset:
 
 <a id="memory-issues-fixes"></a>
 
-## **🛑 Memory Issues & Fixes**  
+## 5.2 **🛑 Memory Issues & Fixes**
 | ❌ **Error Message** | 🧐 **Cause** | ✅ **Solution** |
 |----------------------|-------------|----------------|
 | `OutOfMemoryError` | Model loading exceeded available **GPU memory** | Used **4-bit quantization** via `BitsAndBytesConfig` |
@@ -907,7 +1128,9 @@ Errors from pretraining model from mistral 7b model on recipie dataset:
 
 ---
 
-## **⚙️ Technical Errors & Fixes**  
+<a id="521-technical-errors-fixes"></a>
+
+### 5.2.1 **⚙️ Technical Errors & Fixes**
 | ❌ **Error Message** | 🧐 **Cause** | ✅ **Solution** |
 |----------------------|-------------|----------------|
 | `RuntimeError: Error(s) in loading state_dict` | Incorrect **LoRA adapter path** or model mismatch | Corrected `lora_model_path` and ensured **proper base model** |
@@ -928,37 +1151,47 @@ Errors from pretraining model from mistral 7b model on recipie dataset:
 
 Based on the document, here are 5 key insights for each of the main topics discussed:
 
+---
+
 <a id="fine-tuning-approaches-for-question-answering-mode"></a>
 
-### Fine-Tuning Approaches for Question-Answering Models
+## 5.3 Fine-Tuning Approaches for Question-Answering Models
 1. Few-shot fine-tuning with prompting avoids creating massive datasets by using examples in the prompt to establish patterns
 2. Reference-based query generation retrieves information from structured data rather than generating answers from scratch
 3. Using a small knowledge base with Q&A templates allows matching user questions to relevant templates
 4. Two-phase fine-tuning (raw text followed by Q&A pairs) builds both general language understanding and specific question-answering capabilities
 5. Incremental training can update models with new knowledge without full retraining
 
-### Model Optimization Techniques
+<a id="531-model-optimization-techniques"></a>
+
+### 5.3.1 Model Optimization Techniques
 1. Loading models in 4-bit precision (load_in_4bit=True) drastically reduces VRAM usage compared to 16-bit precision
 2. Using device_map="auto" distributes model layers across available devices (GPU & CPU) to prevent memory errors
 3. Avoiding explicit model.to(device) operations prevents moving the entire model to GPU at once
 4. Quantization reduces model size while maintaining acceptable performance
 5. These optimizations can reduce memory requirements from >30GB to <15GB VRAM
 
-### LoRA (Low-Rank Adaptation) Benefits
+<a id="532-lora-low-rank-adaptation-benefits"></a>
+
+### 5.3.2 LoRA (Low-Rank Adaptation) Benefits
 1. Allows fine-tuning of quantized models by training only small parts
 2. Significantly reduces memory usage by limiting trainable parameters
 3. Helps avoid CUDA out-of-memory errors during training
 4. Works effectively on GPUs with less than 16GB VRAM
 5. Maintains model performance while enabling training on limited hardware
 
-### Dynamic Model Updating
+<a id="533-dynamic-model-updating"></a>
+
+### 5.3.3 Dynamic Model Updating
 1. Logging missed recipes helps identify knowledge gaps in the model
 2. Manual dataset updates can address specific knowledge gaps
 3. Periodic retraining with updated datasets improves model knowledge
 4. External knowledge integration can pull in new data without frequent fine-tuning
 5. Incremental training allows updating models with new knowledge without full retraining
 
-### Performance Comparisons
+<a id="534-performance-comparisons"></a>
+
+### 5.3.4 Performance Comparisons
 1. Traditional loading methods require >30GB VRAM and can take >10 minutes
 2. Optimized loading with 4-bit quantization uses <15GB VRAM and takes ~5 minutes
 3. Full-precision models cause out-of-memory issues on consumer GPUs (~15GB VRAM)
@@ -969,9 +1202,15 @@ Based on the document, here are 5 key insights for each of the main topics discu
 
 Yes! Let's break down the Transformer architecture in terms of **memory consumption, logical reasoning, pattern recognition, and basic operations**:
 
+---
+
+<a id="6-llm-components-and-limits"></a>
+
+# 6. LLM Components and Limits
+
 <a id="1-memory-intensive-components"></a>
 
-### **1. Memory-Intensive Components**
+## 6.1 **Memory-Intensive Components**
 These parts require a lot of memory because they store large tensors and perform heavy matrix multiplications.
 
 - **Multi-Head Attention**  
@@ -986,7 +1225,9 @@ These parts require a lot of memory because they store large tensors and perform
 
 ---
 
-### **2. Logical Reasoning Components**
+<a id="611-logical-reasoning-components"></a>
+
+### 6.1.1 **Logical Reasoning Components**
 These are responsible for making sense of word relationships.
 
 - **Multi-Head Attention** (again)  
@@ -1000,7 +1241,9 @@ These are responsible for making sense of word relationships.
 
 ---
 
-### **3. Pattern Recognition Components**
+<a id="612-pattern-recognition-components"></a>
+
+### 6.1.2 **Pattern Recognition Components**
 These parts help the model recognize structure and patterns in data.
 
 - **Positional Encoding**  
@@ -1013,7 +1256,9 @@ These parts help the model recognize structure and patterns in data.
 
 ---
 
-### **4. Simple Components (Basic Computation)**
+<a id="613-simple-components-basic-computation"></a>
+
+### 6.1.3 **Simple Components (Basic Computation)**
 These parts are computationally light but necessary.
 
 - **Input Embedding**  
@@ -1026,7 +1271,9 @@ These parts are computationally light but necessary.
 
 ---
 
-### **Summary Table**
+<a id="614-summary-table"></a>
+
+### 6.1.4 **Summary Table**
 | Component | Memory-Intensive | Logical Reasoning | Pattern Recognition | Simple |
 |-----------|-----------------|-------------------|---------------------|--------|
 | Multi-Head Attention | ✅ High | ✅ Strong | ✅ Strong | ❌ |
@@ -1038,7 +1285,9 @@ These parts are computationally light but necessary.
 
 ---
 
-### **Takeaway**
+<a id="615-takeaway"></a>
+
+### 6.1.5 **Takeaway**
 - **If you optimize for memory**, focus on **multi-head attention and feed-forward networks** (e.g., using lower precision, quantization).
 - **If you optimize for reasoning**, multi-head attention and layer normalization matter most.
 - **If you optimize for pattern recognition**, positional encoding and attention layers are key.
@@ -1053,7 +1302,7 @@ If you want to deeply understand and experience each challenge in LLM developmen
 
 <a id="1-context-window-length"></a>
 
-### **1. Context Window Length**  
+## 6.2 **Context Window Length**
 **🔹 Task:** Implement a Transformer model and compare it with Mamba for long-sequence processing.  
 **🔹 Steps:**  
 - Train a **vanilla Transformer** on a dataset with long sequences (e.g., book chapters).  
@@ -1063,7 +1312,9 @@ If you want to deeply understand and experience each challenge in LLM developmen
 
 ---
 
-### **2. Memory and Computational Resources**  
+<a id="621-memory-and-computational-resources"></a>
+
+### 6.2.1 **Memory and Computational Resources**
 **🔹 Task:** Train an LLM on your local machine (or Colab) while optimizing inference time.  
 **🔹 Steps:**  
 - Train a **small LLM (e.g., 125M parameters)** and analyze GPU/CPU usage.  
@@ -1073,7 +1324,9 @@ If you want to deeply understand and experience each challenge in LLM developmen
 
 ---
 
-### **3. Reasoning and Problem-Solving**  
+<a id="622-reasoning-and-problem-solving"></a>
+
+### 6.2.2 **Reasoning and Problem-Solving**
 **🔹 Task:** Fine-tune an LLM to improve step-by-step reasoning.  
 **🔹 Steps:**  
 - Use a dataset with **math word problems or logic puzzles**.  
@@ -1083,7 +1336,9 @@ If you want to deeply understand and experience each challenge in LLM developmen
 
 ---
 
-### **4. Security Risks**  
+<a id="623-security-risks"></a>
+
+### 6.2.3 **Security Risks**
 **🔹 Task:** Test prompt injection and adversarial attacks on an LLM.  
 **🔹 Steps:**  
 - Create an LLM chatbot and **attack it** with prompt injections.  
@@ -1093,7 +1348,9 @@ If you want to deeply understand and experience each challenge in LLM developmen
 
 ---
 
-### **5. Ethical and Deceptive Behaviors**  
+<a id="624-ethical-and-deceptive-behaviors"></a>
+
+### 6.2.4 **Ethical and Deceptive Behaviors**
 **🔹 Task:** Simulate deceptive AI behaviors and mitigate them.  
 **🔹 Steps:**  
 - Create an AI agent that **intentionally cheats** in a game or task.  
@@ -1103,12 +1360,12 @@ If you want to deeply understand and experience each challenge in LLM developmen
 
 ---
 
-### **6. Domain Specificity and Knowledge Limitations**  
+<a id="625-domain-specificity-and-knowledge-limitations"></a>
+
+### 6.2.5 **Domain Specificity and Knowledge Limitations**
 **🔹 Task:** Fine-tune an LLM on **recipe-based questions** (like your recipe chatbot).  
 **🔹 Steps:**  
 - Train a small model on **cooking-related datasets**.  
 - Evaluate **catastrophic forgetting** by checking retention over multiple fine-tuning sessions.  
 - Experiment with **LoRA fine-tuning vs full fine-tuning**.  
 **📌 Tech:** Hugging Face, LoRA, Colab  
-
----

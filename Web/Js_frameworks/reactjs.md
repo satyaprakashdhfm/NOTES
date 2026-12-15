@@ -2,62 +2,102 @@
 
 ## Index
 
-1. [React Development Notes - Complete Guide](#react-development-notes-complete-guide)
-   - [📝 Key Insights & Quick Facts](#key-insights-quick-facts)
-2. [1. Core React Concepts](#1-core-react-concepts)
-   - [1.1 Components & JSX](#1-1-components-jsx)
-   - [1.2 Props vs State](#1-2-props-vs-state)
-3. [2. React Hooks](#2-react-hooks)
-   - [2.1 Hook Definition & Rules](#2-1-hook-definition-rules)
-   - [2.2 Core React Hooks](#2-2-core-react-hooks)
-   - [2.4 Custom Hooks (Most Common Patterns)](#2-4-custom-hooks-most-common-patterns)
-4. [3. Event Handling](#3-event-handling)
-   - [3.1 Event Types](#3-1-event-types)
-   - [3.2 The 'this' Binding Problem in Class Components](#3-2-the-this-binding-problem-in-class-components)
-5. [4. Component Types & Patterns](#4-component-types-patterns)
-   - [4.1 Class Components vs Functional Components](#4-1-class-components-vs-functional-components)
-   - [4.2 Controlled vs Uncontrolled Components](#4-2-controlled-vs-uncontrolled-components)
-   - [4.3 Component Composition Patterns](#4-3-component-composition-patterns)
-   - [4.4 Fragments](#4-4-fragments)
-6. [5. Rendering Patterns](#5-rendering-patterns)
-   - [5.1 Conditional Rendering](#5-1-conditional-rendering)
-   - [5.2 List Rendering](#5-2-list-rendering)
-7. [6. AJAX & API Integration](#6-ajax-api-integration)
-   - [6.1 Modern AJAX with Fetch](#6-1-modern-ajax-with-fetch)
-   - [6.2 AJAX Advantages & Disadvantages](#6-2-ajax-advantages-disadvantages)
-8. [7. Advanced React Concepts](#7-advanced-react-concepts)
-   - [7.1 React Portals](#7-1-react-portals)
-   - [7.2 React Context](#7-2-react-context)
-9. [8. React Router](#8-react-router)
-   - [8.1 Installation](#8-1-installation)
-   - [8.2 Basic Setup](#8-2-basic-setup)
-   - [8.3 Router Types](#8-3-router-types)
-   - [8.4 Core Components](#8-4-core-components)
-   - [8.5 Navigation](#8-5-navigation)
-   - [8.6 Route Types](#8-6-route-types)
-   - [8.7 Get Route Data](#8-7-get-route-data)
-   - [8.8 Nested Routes](#8-8-nested-routes)
-   - [8.9 Complete Example](#8-9-complete-example)
-10. [9. State Management](#9-state-management)
-   - [9.1 Advanced State Management (Redux)](#9-1-advanced-state-management-redux)
-11. [10. Next.js Framework](#10-next-js-framework)
-   - [10.1 API vs SSR Comparison](#10-1-api-vs-ssr-comparison)
-   - [10.2 Next.js Core Concepts](#10-2-next-js-core-concepts)
-12. [11. Styling Solutions](#11-styling-solutions)
-   - [11.1 Tailwind CSS vs Regular CSS](#11-1-tailwind-css-vs-regular-css)
-   - [11.2 Component Libraries](#11-2-component-libraries)
-13. [12. Additional Learning Topics](#12-additional-learning-topics)
-   - [12.1 Essential React Concepts to Master](#12-1-essential-react-concepts-to-master)
-   - [12.2 Form Handling with Components](#12-2-form-handling-with-components)
-   - [12.3 Custom Hooks](#12-3-custom-hooks)
+- [1. React Development Notes - Complete Guide](#react-development-notes-complete-guide)
+  - [1.1 📝 Key Insights & Quick Facts](#key-insights-quick-facts)
+- [2. Core React Concepts](#1-core-react-concepts)
+  - [2.1 Components & JSX](#1-1-components-jsx)
+    - [2.1.1 Component Definition](#211-component-definition)
+    - [2.1.2 JSX Definition](#212-jsx-definition)
+    - [2.1.3 React Framework vs Library Debate](#213-react-framework-vs-library-debate)
+  - [2.2 Props vs State](#1-2-props-vs-state)
+    - [2.2.1 Props](#221-props)
+    - [2.2.2 State](#222-state)
+    - [2.2.3 Practical Example](#223-practical-example)
+- [3. React Hooks - https://youtube.com/playlist?list=PLZlA0Gpn_vH8EtggFGERCwMY5u5h...](#2-react-hooks)
+  - [3.1 Hook Definition & Rules](#2-1-hook-definition-rules)
+    - [3.1.1 Rules of Hooks (Must Follow!)](#311-rules-of-hooks-must-follow)
+  - [3.2 Core React Hooks](#2-2-core-react-hooks)
+  - [3.3 Custom Hooks (Most Common Patterns)](#2-4-custom-hooks-most-common-patterns)
+    - [3.3.1 useLocalStorage](#331-uselocalstorage)
+    - [3.3.2 useFetch](#332-usefetch)
+    - [3.3.3 useToggle](#333-usetoggle)
+    - [3.3.4 useInterval](#334-useinterval)
+    - [3.3.5 useWindowSize](#335-usewindowsize)
+    - [3.3.6 usePrevious](#336-useprevious)
+    - [3.3.7 useOnClickOutside](#337-useonclickoutside)
+    - [3.3.8 useKeyPress](#338-usekeypress)
+    - [3.3.9 useAsync](#339-useasync)
+    - [3.3.10 useHover](#3310-usehover)
+- [4. Event Handling](#3-event-handling)
+  - [4.1 Event Types](#3-1-event-types)
+  - [4.2 The 'this' Binding Problem in Class Components](#3-2-the-this-binding-problem-in-class-components)
+- [5. Component Types & Patterns](#4-component-types-patterns)
+  - [5.1 Class Components vs Functional Components](#4-1-class-components-vs-functional-components)
+    - [5.1.1 Class Components](#511-class-components)
+  - [5.2 Controlled vs Uncontrolled Components](#4-2-controlled-vs-uncontrolled-components)
+    - [5.2.1 Controlled Components](#521-controlled-components)
+    - [5.2.2 Uncontrolled Components](#522-uncontrolled-components)
+    - [5.2.3 Comparison Table](#523-comparison-table)
+    - [5.2.4 When to Use](#524-when-to-use)
+    - [5.2.5 Mixed Example](#525-mixed-example)
+  - [5.3 Component Composition Patterns](#4-3-component-composition-patterns)
+    - [5.3.1 Components as Props](#531-components-as-props)
+    - [5.3.2 Nested Components](#532-nested-components)
+  - [5.4 Fragments](#4-4-fragments)
+- [6. Rendering Patterns](#5-rendering-patterns)
+  - [6.1 Conditional Rendering](#5-1-conditional-rendering)
+  - [6.2 List Rendering](#5-2-list-rendering)
+    - [6.2.1 Keys in Lists](#621-keys-in-lists)
+- [7. AJAX & API Integration](#6-ajax-api-integration)
+  - [7.1 Modern AJAX with Fetch](#6-1-modern-ajax-with-fetch)
+  - [7.2 AJAX Advantages & Disadvantages](#6-2-ajax-advantages-disadvantages)
+    - [7.2.1 Advantages](#721-advantages)
+    - [7.2.2 Disadvantages](#722-disadvantages)
+- [8. Advanced React Concepts](#7-advanced-react-concepts)
+  - [8.1 React Portals](#7-1-react-portals)
+    - [8.1.1 What Problem Do Portals Solve?](#811-what-problem-do-portals-solve)
+    - [8.1.2 Syntax](#812-syntax)
+    - [8.1.3 Common Use Cases](#813-common-use-cases)
+    - [8.1.4 Key Benefits](#814-key-benefits)
+    - [8.1.5 HTML Structure](#815-html-structure)
+  - [8.2 React Context](#7-2-react-context)
+    - [8.2.1 Context Definition](#821-context-definition)
+- [9. React Router](#8-react-router)
+  - [9.1 Installation](#8-1-installation)
+  - [9.2 Basic Setup](#8-2-basic-setup)
+  - [9.3 Router Types](#8-3-router-types)
+  - [9.4 Core Components](#8-4-core-components)
+  - [9.5 Navigation](#8-5-navigation)
+  - [9.6 Route Types](#8-6-route-types)
+  - [9.7 Get Route Data](#8-7-get-route-data)
+  - [9.8 Nested Routes](#8-8-nested-routes)
+  - [9.9 Complete Example](#8-9-complete-example)
+- [10. State Management](#9-state-management)
+  - [10.1 Advanced State Management (Redux)](#9-1-advanced-state-management-redux)
+    - [10.1.1 Redux Concepts](#1011-redux-concepts)
+- [11. Next.js Framework](#10-next-js-framework)
+  - [11.1 API vs SSR Comparison](#10-1-api-vs-ssr-comparison)
+  - [11.2 Next.js Core Concepts](#10-2-next-js-core-concepts)
+    - [11.2.1 Essential Next.js Features](#1121-essential-nextjs-features)
+    - [11.2.2 5 Most Notable Next.js Features React Doesn't Have](#1122-5-most-notable-nextjs-features-react-doesnt-have)
+- [12. Styling Solutions](#11-styling-solutions)
+  - [12.1 Tailwind CSS vs Regular CSS](#11-1-tailwind-css-vs-regular-css)
+  - [12.2 Component Libraries](#11-2-component-libraries)
+    - [12.2.1 Daisy UI](#1221-daisy-ui)
+- [13. Additional Learning Topics](#12-additional-learning-topics)
+  - [13.1 Essential React Concepts to Master](#12-1-essential-react-concepts-to-master)
+  - [13.2 Form Handling with Components](#12-2-form-handling-with-components)
+  - [13.3 Custom Hooks](#12-3-custom-hooks)
+
+---
 
 <a id="react-development-notes-complete-guide"></a>
 
-# React Development Notes - Complete Guide
+# 1. React Development Notes - Complete Guide
 
 <a id="key-insights-quick-facts"></a>
 
-## 📝 Key Insights & Quick Facts
+## 1.1 📝 Key Insights & Quick Facts
 
 - **React Framework vs Library**: React is primarily a library (small API surface for rendering HTML from JS), but with enough packages it feels like a framework
 - **Arrow Functions vs Regular Methods**: Arrow functions automatically bind `this` in React class components, preventing common "undefined.setState" errors
@@ -84,26 +124,30 @@
     // Synchronous code (1,2,5) runs first
     // Then event loop processes async callbacks (3,4) when ready
     ```
-    
----
 
 ---
 
 <a id="1-core-react-concepts"></a>
 
-# 1. Core React Concepts
+# 2. Core React Concepts
 
 <a id="1-1-components-jsx"></a>
 
-## 1.1 Components & JSX
+## 2.1 Components & JSX
 
-### Component Definition
+<a id="211-component-definition"></a>
+
+### 2.1.1 Component Definition
 A component is a reusable piece of UI that can be used as element in the jsx code where it starts with capital letter and normal html with small letter.
 
-### JSX Definition
+<a id="212-jsx-definition"></a>
+
+### 2.1.2 JSX Definition
 JSX is a syntax that combines JavaScript with HTML-like tags to create UI elements in React.
 
-### React Framework vs Library Debate
+<a id="213-react-framework-vs-library-debate"></a>
+
+### 2.1.3 React Framework vs Library Debate
 Mainly: libraries help you accomplish a couple tasks; frameworks define your whole project, from how it does what it does to probably even your file structure and naming conventions.
 
 React really only helps you render HTML from JS, and keep it in-sync with application state. That's it. Its API surface area is really small. That's why it's often considered a library, and not a framework.
@@ -112,17 +156,23 @@ But if you pile enough React packages on top of it, it can start to feel pretty 
 
 <a id="1-2-props-vs-state"></a>
 
-## 1.2 Props vs State
+## 2.2 Props vs State
 
-### Props
+<a id="221-props"></a>
+
+### 2.2.1 Props
 Props are attributes passed from declaration of component.(in simple terms components are custom html elements and props are its attributes) - Props are read-only and can't be modified inside this component
 
-### State
+<a id="222-state"></a>
+
+### 2.2.2 State
 State is an object that stores dynamic data that determines how a component renders and behaves.( state is just a way for your component to "remember" things that might change, like user input, button clicks, or data from an API. When state changes, your component re-renders to show the new information.)
 
 > so in attribute when we pass a value that changes a variable and it renders whole component again in which it is declared is **state** and in attribute,a value passed to a child component form parent as simple value to a variable which is immutable is a **prop**
 
-### Practical Example
+<a id="223-practical-example"></a>
+
+### 2.2.3 Practical Example
 
 ```javascript
 // App.jsx
@@ -181,19 +231,19 @@ export default App;
 
 ---
 
----
-
 <a id="2-react-hooks"></a>
 
-# 2. React Hooks - https://youtube.com/playlist?list=PLZlA0Gpn_vH8EtggFGERCwMY5u5hOjf-h&si=Yp-vo3c24LAcPNH_
+# 3. React Hooks - https://youtube.com/playlist?list=PLZlA0Gpn_vH8EtggFGERCwMY5u5hOjf-h&si=Yp-vo3c24LAcPNH_
 
 <a id="2-1-hook-definition-rules"></a>
 
-## 2.1 Hook Definition & Rules
+## 3.1 Hook Definition & Rules
 
 A hook is a function that lets you use React features like state and lifecycle in functional components.
 
-### Rules of Hooks (Must Follow!)
+<a id="311-rules-of-hooks-must-follow"></a>
+
+### 3.1.1 Rules of Hooks (Must Follow!)
 
 1. **Only call hooks at the top level** - Never inside loops, conditions, or nested functions
 2. **Only call hooks from React functions** - React components or custom hooks only
@@ -226,7 +276,7 @@ function GoodComponent() {
 
 <a id="2-2-core-react-hooks"></a>
 
-## 2.2 Core React Hooks
+## 3.2 Core React Hooks
 
 - **useState Hook**: Lets functional components manage and update state.
   - **Syntax:** `const [stateValue, setStateFunction] = useState(initialValue);`
@@ -370,9 +420,11 @@ function GoodComponent() {
 
 <a id="2-4-custom-hooks-most-common-patterns"></a>
 
-## 2.4 Custom Hooks (Most Common Patterns)
+## 3.3 Custom Hooks (Most Common Patterns)
 
-### useLocalStorage
+<a id="331-uselocalstorage"></a>
+
+### 3.3.1 useLocalStorage
 Store state in localStorage.
 
 ```javascript
@@ -384,7 +436,9 @@ const useLocalStorage = (key, initialValue) => {
 };
 ```
 
-### useFetch
+<a id="332-usefetch"></a>
+
+### 3.3.2 useFetch
 Fetch data from API.
 
 ```javascript
@@ -395,7 +449,9 @@ const useFetch = (url) => {
 };
 ```
 
-### useToggle
+<a id="333-usetoggle"></a>
+
+### 3.3.3 useToggle
 Toggle boolean state.
 
 ```javascript
@@ -406,7 +462,9 @@ const useToggle = (initialValue = false) => {
 };
 ```
 
-### useInterval
+<a id="334-useinterval"></a>
+
+### 3.3.4 useInterval
 Set up intervals that clean up automatically.
 
 ```javascript
@@ -416,7 +474,9 @@ const useInterval = (callback, delay) => {
 };
 ```
 
-### useWindowSize
+<a id="335-usewindowsize"></a>
+
+### 3.3.5 useWindowSize
 Get current window dimensions.
 
 ```javascript
@@ -428,7 +488,9 @@ const useWindowSize = () => {
 };
 ```
 
-### usePrevious
+<a id="336-useprevious"></a>
+
+### 3.3.6 usePrevious
 Get previous value of a state or prop.
 
 ```javascript
@@ -439,7 +501,9 @@ const usePrevious = (value) => {
 };
 ```
 
-### useOnClickOutside
+<a id="337-useonclickoutside"></a>
+
+### 3.3.7 useOnClickOutside
 Detect clicks outside of component.
 
 ```javascript
@@ -453,7 +517,9 @@ const useOnClickOutside = (ref, handler) => {
 };
 ```
 
-### useKeyPress
+<a id="338-usekeypress"></a>
+
+### 3.3.8 useKeyPress
 Detect when specific key is pressed.
 
 ```javascript
@@ -465,7 +531,9 @@ const useKeyPress = (targetKey) => {
 };
 ```
 
-### useAsync
+<a id="339-useasync"></a>
+
+### 3.3.9 useAsync
 Handle async operations with loading states.
 
 ```javascript
@@ -476,7 +544,9 @@ const useAsync = (asyncFunction, immediate = true) => {
 };
 ```
 
-### useHover
+<a id="3310-usehover"></a>
+
+### 3.3.10 useHover
 Detect hover state of element.
 
 ```javascript
@@ -493,11 +563,11 @@ const useHover = () => {
 
 <a id="3-event-handling"></a>
 
-# 3. Event Handling
+# 4. Event Handling
 
 <a id="3-1-event-types"></a>
 
-## 3.1 Event Types
+## 4.1 Event Types
 - Functions that run when user interacts with elements.
 - Each event has a handler function that executes when the event happens.
 
@@ -522,7 +592,7 @@ const useHover = () => {
 
 <a id="3-2-the-this-binding-problem-in-class-components"></a>
 
-## 3.2 The 'this' Binding Problem in Class Components
+## 4.2 The 'this' Binding Problem in Class Components
 
   ```javascript
   class Button extends React.Component {
@@ -558,17 +628,17 @@ const useHover = () => {
 
 ---
 
----
-
 <a id="4-component-types-patterns"></a>
 
-# 4. Component Types & Patterns
+# 5. Component Types & Patterns
 
 <a id="4-1-class-components-vs-functional-components"></a>
 
-## 4.1 Class Components vs Functional Components
+## 5.1 Class Components vs Functional Components
 
-### Class Components
+<a id="511-class-components"></a>
+
+### 5.1.1 Class Components
 Class Components are the older way to create React components using ES6 classes. They were the primary way before React Hooks were introduced.
 
 ```javascript
@@ -598,11 +668,13 @@ class Counter extends Component {
 
 <a id="4-2-controlled-vs-uncontrolled-components"></a>
 
-## 4.2 Controlled vs Uncontrolled Components
+## 5.2 Controlled vs Uncontrolled Components
 
 **Controlled vs Uncontrolled Components** refer to how form inputs manage their data in React.
 
-### Controlled Components
+<a id="521-controlled-components"></a>
+
+### 5.2.1 Controlled Components
 **React controls the input value** - the value is stored in React state and updated via event handlers.
 
 ```javascript
@@ -625,7 +697,9 @@ function ControlledInput() {
 - Can validate/format input in real-time
 - Easy to reset, pre-populate, or transform data
 
-### Uncontrolled Components
+<a id="522-uncontrolled-components"></a>
+
+### 5.2.2 Uncontrolled Components
 **DOM controls the input value** - React doesn't manage the value, just reads it when needed.
 
 ```javascript
@@ -652,7 +726,9 @@ function UncontrolledInput() {
 - Less React code, more like traditional HTML
 - Good for simple forms or integrating with non-React libraries
 
-### Comparison Table:
+<a id="523-comparison-table"></a>
+
+### 5.2.3 Comparison Table:
 
 | Aspect | Controlled | Uncontrolled |
 |--------|------------|--------------|
@@ -662,13 +738,17 @@ function UncontrolledInput() {
 | **Performance** | Re-renders on change | No re-renders |
 | **Code complexity** | More setup | Less setup |
 
-### When to Use:
+<a id="524-when-to-use"></a>
+
+### 5.2.4 When to Use:
 
 **Controlled**: Most form inputs, real-time validation, dynamic forms, search filters
 
 **Uncontrolled**: Simple forms, file inputs (always uncontrolled), integrating with third-party libraries
 
-### Mixed Example:
+<a id="525-mixed-example"></a>
+
+### 5.2.5 Mixed Example:
 ```javascript
 function Form() {
   const [email, setEmail] = useState(''); // Controlled
@@ -695,9 +775,11 @@ function Form() {
 
 <a id="4-3-component-composition-patterns"></a>
 
-## 4.3 Component Composition Patterns
+## 5.3 Component Composition Patterns
 
-### Components as Props
+<a id="531-components-as-props"></a>
+
+### 5.3.1 Components as Props
 You can pass entire components (not just data) as props to other components.
 
 **Useful for**: 
@@ -705,7 +787,9 @@ You can pass entire components (not just data) as props to other components.
 - Building wrapper components that can display any content
 - Making components that don't know what they'll contain
 
-### Nested Components
+<a id="532-nested-components"></a>
+
+### 5.3.2 Nested Components
 Components inside other components (like HTML tags inside each other).
 
 **Why useful?**
@@ -782,7 +866,7 @@ export default function App() {
 
 <a id="4-4-fragments"></a>
 
-## 4.4 Fragments
+## 5.4 Fragments
 
 **Fragment** – Learn how to return multiple elements without wrappers. 
 
@@ -801,11 +885,11 @@ function Header() {
 
 <a id="5-rendering-patterns"></a>
 
-# 5. Rendering Patterns
+# 6. Rendering Patterns
 
 <a id="5-1-conditional-rendering"></a>
 
-## 5.1 Conditional Rendering
+## 6.1 Conditional Rendering
 
 **Conditional Rendering**: Conditional rendering means showing different content based on conditions like state or props. using ternary operator or | or && flow control
 
@@ -833,7 +917,7 @@ export default function ConditionalExample() {
 
 <a id="5-2-list-rendering"></a>
 
-## 5.2 List Rendering
+## 6.2 List Rendering
 
 Display arrays of data by converting each item into JSX using .map()
 
@@ -856,18 +940,20 @@ export default function ListExample() {
 }
 ```
 
-### Keys in Lists
+<a id="621-keys-in-lists"></a>
+
+### 6.2.1 Keys in Lists
 **Key**: A key is a unique identifier used in lists to help React manage and update items efficiently.
 
 ---
 
 <a id="6-ajax-api-integration"></a>
 
-# 6. AJAX & API Integration
+# 7. AJAX & API Integration
 
 <a id="6-1-modern-ajax-with-fetch"></a>
 
-## 6.1 Modern AJAX with Fetch
+## 7.1 Modern AJAX with Fetch
 
 ```javascript
 const response = await fetch('/api/endpoint');
@@ -878,13 +964,17 @@ This uses async/await syntax to make it more readable while still keeping the co
 
 <a id="6-2-ajax-advantages-disadvantages"></a>
 
-## 6.2 AJAX Advantages & Disadvantages
+## 7.2 AJAX Advantages & Disadvantages
 
-### Advantages:
+<a id="721-advantages"></a>
+
+### 7.2.1 Advantages:
 1. **Better UX** - No page reloads, faster and smoother interactions
 2. **Reduced server load** - Only sends/receives necessary data, not entire HTML pages
 
-### Disadvantages:
+<a id="722-disadvantages"></a>
+
+### 7.2.2 Disadvantages:
 1. **SEO challenges** - Search engines have trouble indexing dynamically loaded content
 2. **Browser history issues** - Back/forward buttons don't work as expected without extra handling
 
@@ -892,26 +982,32 @@ This uses async/await syntax to make it more readable while still keeping the co
 
 <a id="7-advanced-react-concepts"></a>
 
-# 7. Advanced React Concepts
+# 8. Advanced React Concepts
 
 <a id="7-1-react-portals"></a>
 
-## 7.1 React Portals
+## 8.1 React Portals
 
 **React Portals** let you render components outside their normal parent hierarchy in the DOM tree, while keeping them logically connected in the React component tree.
 
-### What Problem Do Portals Solve?
+<a id="811-what-problem-do-portals-solve"></a>
+
+### 8.1.1 What Problem Do Portals Solve?
 
 Normally, React components render inside their parent's DOM element. But sometimes you need to "escape" this - like for modals, tooltips, or dropdowns that need to appear on top of everything else.
 
-### Syntax
+<a id="812-syntax"></a>
+
+### 8.1.2 Syntax
 ```javascript
 import { createPortal } from 'react-dom'
 
 createPortal(children, domNode)
 ```
 
-### Common Use Cases:
+<a id="813-common-use-cases"></a>
+
+### 8.1.3 Common Use Cases:
 
 #### 1. Modals/Dialogs
 ```javascript
@@ -948,14 +1044,18 @@ function Toast({ message }) {
 }
 ```
 
-### Key Benefits:
+<a id="814-key-benefits"></a>
+
+### 8.1.4 Key Benefits:
 
 - **CSS stacking**: Escape z-index issues by rendering at document root
 - **Event bubbling**: Events still bubble up through React component tree (not DOM tree)
 - **Logical structure**: Component stays connected to its React parent for props/state
 - **Styling isolation**: Avoid CSS inheritance problems
 
-### HTML Structure:
+<a id="815-html-structure"></a>
+
+### 8.1.5 HTML Structure:
 ```html
 <div id="root">
   <!-- Your main app -->
@@ -969,7 +1069,7 @@ Portals are perfect when you need something to appear "outside" visually but sta
 
 <a id="7-2-react-context"></a>
 
-## 7.2 React Context
+## 8.2 React Context
 
 **Context** – Share data like theme or user across many components.
 **useContext** – Use the shared context data in functional components.
@@ -1003,7 +1103,9 @@ function Child() {
 }
 ```
 
-### Context Definition
+<a id="821-context-definition"></a>
+
+### 8.2.1 Context Definition
 **Context** = Share data between components without passing props through every level.
 
 **Problem it solves:** Prop drilling (passing props down multiple levels)
@@ -1019,18 +1121,18 @@ That's it! Context lets you "teleport" data to any component in the tree.
 
 <a id="8-react-router"></a>
 
-# 8. React Router
+# 9. React Router
 
 <a id="8-1-installation"></a>
 
-## 8.1 Installation
+## 9.1 Installation
 ```bash
 npm install react-router-dom
 ```
 
 <a id="8-2-basic-setup"></a>
 
-## 8.2 Basic Setup
+## 9.2 Basic Setup
 ```javascript
 import { BrowserRouter, Routes, Route } from 'react-router-dom';
 
@@ -1049,13 +1151,13 @@ function App() {
 
 <a id="8-3-router-types"></a>
 
-## 8.3 Router Types
+## 9.3 Router Types
 - **`BrowserRouter`** - Clean URLs (example.com/about)
 - **`HashRouter`** - Hash URLs (example.com/#/about)
 
 <a id="8-4-core-components"></a>
 
-## 8.4 Core Components
+## 9.4 Core Components
 - **`<Routes>`** - Container for all routes
 - **`<Route>`** - Defines path and component
 - **`<Link>`** - Navigation links
@@ -1063,7 +1165,7 @@ function App() {
 
 <a id="8-5-navigation"></a>
 
-## 8.5 Navigation
+## 9.5 Navigation
 ```javascript
 import { Link, NavLink } from 'react-router-dom';
 
@@ -1078,7 +1180,7 @@ import { Link, NavLink } from 'react-router-dom';
 
 <a id="8-6-route-types"></a>
 
-## 8.6 Route Types
+## 9.6 Route Types
 ```javascript
 <Routes>
   <Route path="/" element={<Home />} />                    {/* Exact match */}
@@ -1090,7 +1192,7 @@ import { Link, NavLink } from 'react-router-dom';
 
 <a id="8-7-get-route-data"></a>
 
-## 8.7 Get Route Data
+## 9.7 Get Route Data
 ```javascript
 import { useParams, useNavigate } from 'react-router-dom';
 
@@ -1109,7 +1211,7 @@ function User() {
 
 <a id="8-8-nested-routes"></a>
 
-## 8.8 Nested Routes
+## 9.8 Nested Routes
 ```javascript
 <Routes>
   <Route path="/dashboard" element={<Dashboard />}>
@@ -1132,7 +1234,7 @@ function Dashboard() {
 
 <a id="8-9-complete-example"></a>
 
-## 8.9 Complete Example
+## 9.9 Complete Example
 ```javascript
 import { BrowserRouter, Routes, Route, Link } from 'react-router-dom';
 
@@ -1162,17 +1264,19 @@ That's it! Router = navigation between pages without page refresh.
 
 <a id="9-state-management"></a>
 
-# 9. State Management
+# 10. State Management
 
 <a id="9-1-advanced-state-management-redux"></a>
 
-## 9.1 Advanced State Management (Redux)
+## 10.1 Advanced State Management (Redux)
 
 🟣 **Advanced (Redux and Middleware)**
 
 Once you're comfortable with React and Context, move to more powerful state management.
 
-### Redux Concepts:
+<a id="1011-redux-concepts"></a>
+
+### 10.1.1 Redux Concepts:
 1. **Redux** – Centralized state management across the whole app.
 2. **Store** – Learn where Redux state is held.
 3. **Action** – Describe events that should change the state.
@@ -1184,11 +1288,11 @@ Once you're comfortable with React and Context, move to more powerful state mana
 
 <a id="10-next-js-framework"></a>
 
-# 10. Next.js Framework
+# 11. Next.js Framework
 
 <a id="10-1-api-vs-ssr-comparison"></a>
 
-## 10.1 API vs SSR Comparison
+## 11.1 API vs SSR Comparison
 
 ✅ **API (Client-Side) vs SSR (Server-Side Rendering)**
 
@@ -1202,9 +1306,11 @@ Once you're comfortable with React and Context, move to more powerful state mana
 
 <a id="10-2-next-js-core-concepts"></a>
 
-## 10.2 Next.js Core Concepts
+## 11.2 Next.js Core Concepts
 
-### Essential Next.js Features:
+<a id="1121-essential-nextjs-features"></a>
+
+### 11.2.1 Essential Next.js Features:
 1. **Pages and Routing** - File-based routing system
 2. **Components** - React functional and class components
 3. **Server-Side Rendering (SSR)** - Pre-rendering pages on the server
@@ -1216,7 +1322,9 @@ Once you're comfortable with React and Context, move to more powerful state mana
 9. **Data Fetching** - getStaticProps, getServerSideProps, SWR/React Query
 10. **Middleware** - Request/response interception and modification
 
-### 5 Most Notable Next.js Features React Doesn't Have:
+<a id="1122-5-most-notable-nextjs-features-react-doesnt-have"></a>
+
+### 11.2.2 5 Most Notable Next.js Features React Doesn't Have:
 
 1. **File-based Routing** - Automatic routing based on file structure, no need for React Router setup
 
@@ -1232,11 +1340,11 @@ Once you're comfortable with React and Context, move to more powerful state mana
 
 <a id="11-styling-solutions"></a>
 
-# 11. Styling Solutions
+# 12. Styling Solutions
 
 <a id="11-1-tailwind-css-vs-regular-css"></a>
 
-## 11.1 Tailwind CSS vs Regular CSS
+## 12.1 Tailwind CSS vs Regular CSS
 
 | Feature | Tailwind CSS | Regular CSS |
 |---------|--------------|-------------|
@@ -1248,20 +1356,22 @@ Once you're comfortable with React and Context, move to more powerful state mana
 
 <a id="11-2-component-libraries"></a>
 
-## 11.2 Component Libraries
+## 12.2 Component Libraries
 
-### Daisy UI
+<a id="1221-daisy-ui"></a>
+
+### 12.2.1 Daisy UI
 - **daisy ui** - Component library built on top of Tailwind CSS
 
 ---
 
 <a id="12-additional-learning-topics"></a>
 
-# 12. Additional Learning Topics
+# 13. Additional Learning Topics
 
 <a id="12-1-essential-react-concepts-to-master"></a>
 
-## 12.1 Essential React Concepts to Master
+## 13.1 Essential React Concepts to Master
 
 1. **Fragment** – Learn how to return multiple elements without wrappers
 2. **Controlled Component** – Understand how form inputs work with React state
@@ -1271,12 +1381,12 @@ Once you're comfortable with React and Context, move to more powerful state mana
 
 <a id="12-2-form-handling-with-components"></a>
 
-## 12.2 Form Handling with Components
+## 13.2 Form Handling with Components
 - Form handling with componenets
 
 <a id="12-3-custom-hooks"></a>
 
-## 12.3 Custom Hooks
+## 13.3 Custom Hooks
 - custom_created_hooks:
 
 ---

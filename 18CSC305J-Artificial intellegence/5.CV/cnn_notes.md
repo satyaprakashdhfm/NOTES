@@ -2,52 +2,65 @@
 
 ## Index
 
-1. [Notable CNN and Vision Architectures (LeNet-5 to 2024)](#notable-cnn-and-vision-architectures-lenet-5-to-20)
-2. [1. Image Detection or Object Detection in Images](#1-image-detection-or-object-detection-in-images)
-3. [Visualization of CNN](#visualization-of-cnn)
-4. [Why CNNs Are Best for Computer Vision (Not Vanilla Neural Networks or RNNs)](#why-cnns-are-best-for-computer-vision-not-vanilla)
-5. [Convolutional Neural Network (CNN) Basics](#convolutional-neural-network-cnn-basics)
-6. [Why Use Convolutions? (Simplified)](#why-use-convolutions-simplified)
-7. [shrinking problem in dimensions we use padding to keep number same](#shrinking-problem-in-dimensions-we-use-padding-to)
-8. [Keeping Spatial Dimensions the Same in CNNs](#keeping-spatial-dimensions-the-same-in-cnns)
-9. [example](#example)
-10. [Understanding CNN Layer Components and Calculations](#understanding-cnn-layer-components-and-calculation)
-11. [LeNet-5 Overview](#lenet-5-overview)
-12. [Summary and Overview of AlexNet](#summary-and-overview-of-alexnet)
-13. [VGG Architecture Overview](#vgg-architecture-overview)
-14. [ResNet Architecture](#resnet-architecture)
-15. [Inception Architecture-where 1x1 kernel 2x2 kernel 3x3 kernel runs at same time to draw fe…](#inception-architecture-where-1x1-kernel-2x2-kernel)
-16. [GoogLeNet](#googlenet)
-17. [changed to object detection and tracking kind of models](#changed-to-object-detection-and-tracking-kind-of-m)
-18. [Localization and Sliding Window in Object Detection](#localization-and-sliding-window-in-object-detectio)
-19. [Intersection Over Union (IoU)](#intersection-over-union-iou)
-20. [RCNN (Regions with Convolutional Neural Networks)--R-CNN tries to pick a few windows and r…](#rcnn-regions-with-convolutional-neural-networks-r)
-21. [Fast R-CNN](#fast-r-cnn)
-22. [3D Convolutional Networks (3D ConvNets) Architecture](#3d-convolutional-networks-3d-convnets-architecture)
-23. [SSD (Single Shot MultiBox Detector) Architecture](#ssd-single-shot-multibox-detector-architecture)
-24. [Faster R-CNN](#faster-r-cnn)
-25. [Summary Table for YOLO Versions](#summary-table-for-yolo-versions)
-26. [YOLO (You Only Look Once) Architectures](#yolo-you-only-look-once-architectures)
-27. [MobileNet](#mobilenet)
-28. [Summary of MBConv in EfficientNet](#summary-of-mbconv-in-efficientnet)
-29. [Impact of MBConv in 2 Key Points](#impact-of-mbconv-in-2-key-points)
-30. [EfficientNet Architecture Overview](#efficientnet-architecture-overview)
-31. [Detectron 2 Architecture](#detectron-2-architecture)
-32. [DETR (DEtection TRansformer)](#detr-detection-transformer)
-33. [Swin Transformer Architecture](#swin-transformer-architecture)
-34. [changed to Generative models of images and videos](#changed-to-generative-models-of-images-and-videos)
-35. [Foundation of Generative Models](#foundation-of-generative-models)
-36. [VAEs and CNNs](#vaes-and-cnns)
-37. [Variational Autoencoder (VAE) Architecture](#variational-autoencoder-vae-architecture)
-38. [Generative Adversarial Networks (GANs) Architecture](#generative-adversarial-networks-gans-architecture)
-39. [Pix2Pix Architecture](#pix2pix-architecture)
-40. [Video GAN Architecture](#video-gan-architecture)
-41. [MoCo GAN Architecture](#moco-gan-architecture)
-42. [TGAN Architecture](#tgan-architecture)
-43. [Early Development of Diffusion Models](#early-development-of-diffusion-models)
-44. [Denoising Diffusion Probabilistic Models (DDPM) Architecture](#denoising-diffusion-probabilistic-models-ddpm-arch)
-45. [DALL·E Architecture](#dall-e-architecture)
-46. [1. Video Generation](#1-video-generation)
+- [1. Overview](#1-overview)
+  - [1.1 Notable CNN and Vision Architectures (LeNet-5 to 2024)](#notable-cnn-and-vision-architectures-lenet-5-to-20)
+  - [1.2 Image Detection or Object Detection in Images](#1-image-detection-or-object-detection-in-images)
+  - [1.3 Visualization of CNN](#visualization-of-cnn)
+  - [1.4 Why CNNs Are Best for Computer Vision (Not Vanilla Neural Networks or RNNs)](#why-cnns-are-best-for-computer-vision-not-vanilla)
+- [2. CNN Basics](#2-cnn-basics)
+  - [2.1 Convolutional Neural Network (CNN) Basics](#convolutional-neural-network-cnn-basics)
+  - [2.2 Why Use Convolutions? (Simplified)](#why-use-convolutions-simplified)
+  - [2.3 shrinking problem in dimensions we use padding to keep number same](#shrinking-problem-in-dimensions-we-use-padding-to)
+  - [2.4 Keeping Spatial Dimensions the Same in CNNs](#keeping-spatial-dimensions-the-same-in-cnns)
+  - [2.5 example](#example)
+  - [2.6 Understanding CNN Layer Components and Calculations](#understanding-cnn-layer-components-and-calculation)
+- [3. Classic CNN Architectures](#3-classic-cnn-architectures)
+  - [3.1 LeNet-5 Overview](#lenet-5-overview)
+  - [3.2 Summary and Overview of AlexNet](#summary-and-overview-of-alexnet)
+  - [3.3 VGG Architecture Overview](#vgg-architecture-overview)
+  - [3.4 ResNet Architecture](#resnet-architecture)
+  - [3.5 Inception Architecture-where 1x1 kernel 2x2 kernel 3x3 kernel runs at same ti...](#inception-architecture-where-1x1-kernel-2x2-kernel)
+  - [3.6 GoogLeNet](#googlenet)
+- [4. Object Detection and Tracking](#4-object-detection-and-tracking)
+  - [4.1 <span style="color:red"> changed to object detection and tracking kind of mod...](#changed-to-object-detection-and-tracking-kind-of-m)
+  - [4.2 Localization and Sliding Window in Object Detection](#localization-and-sliding-window-in-object-detectio)
+  - [4.3 Intersection Over Union (IoU)](#intersection-over-union-iou)
+  - [4.4 RCNN (Regions with Convolutional Neural Networks)](#rcnn-regions-with-convolutional-neural-networks-r)
+  - [4.5 Fast R-CNN](#fast-r-cnn)
+  - [4.6 3D Convolutional Networks (3D ConvNets) Architecture](#3d-convolutional-networks-3d-convnets-architecture)
+  - [4.7 SSD (Single Shot MultiBox Detector) Architecture](#ssd-single-shot-multibox-detector-architecture)
+  - [4.8 Faster R-CNN](#faster-r-cnn)
+  - [4.9 Summary Table for YOLO Versions](#summary-table-for-yolo-versions)
+  - [4.10 YOLO (You Only Look Once) Architectures](#yolo-you-only-look-once-architectures)
+- [5. Efficient Architectures](#5-efficient-architectures)
+  - [5.1 MobileNet](#mobilenet)
+  - [5.2 Summary of MBConv in EfficientNet](#summary-of-mbconv-in-efficientnet)
+  - [5.3 Impact of MBConv in 2 Key Points](#impact-of-mbconv-in-2-key-points)
+  - [5.4 EfficientNet Architecture Overview](#efficientnet-architecture-overview)
+- [6. Detectron and Vision Transformers](#6-detectron-and-vision-transformers)
+  - [6.1 Detectron 2 Architecture](#detectron-2-architecture)
+  - [6.2 DETR (DEtection TRansformer)](#detr-detection-transformer)
+  - [6.3 Swin Transformer Architecture](#swin-transformer-architecture)
+- [7. Generative Models](#7-generative-models)
+  - [7.1 <span style="color:red"> changed to Generative models of images and videos <s...](#changed-to-generative-models-of-images-and-videos)
+  - [7.2 Foundation of Generative Models](#foundation-of-generative-models)
+  - [7.3 VAEs and CNNs](#vaes-and-cnns)
+  - [7.4 Variational Autoencoder (VAE) Architecture](#variational-autoencoder-vae-architecture)
+  - [7.5 Generative Adversarial Networks (GANs) Architecture](#generative-adversarial-networks-gans-architecture)
+  - [7.6 Pix2Pix Architecture](#pix2pix-architecture)
+  - [7.7 Video GAN Architecture](#video-gan-architecture)
+  - [7.8 MoCo GAN Architecture](#moco-gan-architecture)
+  - [7.9 TGAN Architecture](#tgan-architecture)
+  - [7.10 Early Development of Diffusion Models](#early-development-of-diffusion-models)
+  - [7.11 Denoising Diffusion Probabilistic Models (DDPM) Architecture](#denoising-diffusion-probabilistic-models-ddpm-arch)
+  - [7.12 DALL·E Architecture](#dall-e-architecture)
+- [8. Video Generation](#1-video-generation)
+  - [8.1 Personalized Video Generation](#81-personalized-video-generation)
+  - [8.2 Video Editing](#82-video-editing)
+  - [8.3 Audio Generation](#83-audio-generation)
+  - [8.4 Note](#84-note)
+
+---
 
 - deep learning libraries  
 - Models Overview
@@ -92,28 +105,42 @@ Deep Learning Libraries:
 
 You're right! Here’s an updated list that includes **R-CNN** and **Fast R-CNN**, along with their descriptions and links to the original papers:
 
+---
+
+<a id="1-overview"></a>
+
+# 1. Overview
+
 <a id="notable-cnn-and-vision-architectures-lenet-5-to-20"></a>
 
-### Notable CNN and Vision Architectures (LeNet-5 to 2024)
+## 1.1 Notable CNN and Vision Architectures (LeNet-5 to 2024)
 
-#### 1998
+<a id="111-1998"></a>
+
+### 1.1.1 1998
 1. **LeNet-5**: 
    - **Description**: One of the first convolutional neural networks, designed for handwritten digit recognition.
    - **Paper**: [Gradient-Based Learning Applied to Document Recognition](http://yann.lecun.com/pub/pdf/lecun98.pdf)
 
-#### 2012
+<a id="112-2012"></a>
+
+### 1.1.2 2012
 2. **AlexNet**: 
    - **Description**: A landmark model that won the ImageNet competition, using ReLU activation and dropout.
    - **Paper**: [ImageNet Classification with Deep Convolutional Neural Networks](https://www.cs.toronto.edu/~fritz/absps/imagenet.pdf)
 
-#### 2014
+<a id="113-2014"></a>
+
+### 1.1.3 2014
 3. **VGGNet**: 
    - **Description**: Known for its simplicity and depth, using small (3x3) convolution filters.
    - **Paper**: [Very Deep Convolutional Networks for Large-Scale Image Recognition](https://arxiv.org/abs/1409.1556)
 
 4. inception
 
-### ** Now object detection , object segmentation , object classification starts**
+<a id="114-now-object-detection-object-segmentation-object-classifi"></a>
+
+### 1.1.4 ** Now object detection , object segmentation , object classification starts**
 
 
 4. **GoogLeNet (Inception v1)**: 
@@ -124,7 +151,9 @@ You're right! Here’s an updated list that includes **R-CNN** and **Fast R-CNN*
    - **Description**: Pioneered the use of CNNs for object detection by combining region proposals with CNN features.
    - **Paper**: [Rich feature hierarchies for accurate object detection and semantic segmentation](https://arxiv.org/abs/1311.2524)
 
-#### 2015
+<a id="115-2015"></a>
+
+### 1.1.5 2015
 6. **Fast R-CNN**: 
    - **Description**: Improved R-CNN by sharing computations, speeding up training and detection.
    - **Paper**: [Fast R-CNN](https://arxiv.org/abs/1504.08083)
@@ -137,7 +166,9 @@ You're right! Here’s an updated list that includes **R-CNN** and **Fast R-CNN*
    - **Description**: Features dense connections between layers to improve gradient flow and encourage feature reuse.
    - **Paper**: [Densely Connected Convolutional Networks](https://arxiv.org/abs/1606.07758)
 
-#### 2016
+<a id="116-2016"></a>
+
+### 1.1.6 2016
 9. **Inception v3**: 
    - **Description**: An improved version of GoogLeNet, incorporating various optimizations and architectural changes.
    - **Paper**: [Rethinking the Inception Architecture for Computer Vision](https://arxiv.org/abs/1512.00567)
@@ -146,7 +177,9 @@ You're right! Here’s an updated list that includes **R-CNN** and **Fast R-CNN*
     - **Description**: A lightweight model for mobile and edge devices, using depthwise separable convolutions.
     - **Paper**: [MobileNets: Efficient Convolutional Neural Networks for Mobile Vision Applications](https://arxiv.org/abs/1704.04861)
 
-#### 2017
+<a id="117-2017"></a>
+
+### 1.1.7 2017
 11. **ResNeXt**: 
     - **Description**: An extension of ResNet, introducing a split-transform-merge strategy.
     - **Paper**: [Aggregated Residual Transformations for Deep Neural Networks](https://arxiv.org/abs/1611.05431)
@@ -155,7 +188,9 @@ You're right! Here’s an updated list that includes **R-CNN** and **Fast R-CNN*
     - **Description**: Introduced the squeeze-and-excitation block to recalibrate channel-wise feature responses.
     - **Paper**: [Squeeze-and-Excitation Networks](https://arxiv.org/abs/1709.01507)
 
-#### 2018
+<a id="118-2018"></a>
+
+### 1.1.8 2018
 13. **EfficientNet**: 
     - **Description**: A family of models that use a compound scaling method to optimize accuracy and efficiency.
     - **Paper**: [EfficientNet: Rethinking Model Scaling for Convolutional Neural Networks](https://arxiv.org/abs/1905.11946)
@@ -164,7 +199,9 @@ You're right! Here’s an updated list that includes **R-CNN** and **Fast R-CNN*
     - **Description**: An extension of Faster R-CNN for instance segmentation.
     - **Paper**: [Mask R-CNN](https://arxiv.org/abs/1703.06870)
 
-#### 2019
+<a id="119-2019"></a>
+
+### 1.1.9 2019
 15. **RegNet**: 
     - **Description**: A design space for network architectures that emphasizes simplicity and scalability.
     - **Paper**: [Designing Network Design Spaces](https://arxiv.org/abs/2003.13678)
@@ -173,12 +210,16 @@ You're right! Here’s an updated list that includes **R-CNN** and **Fast R-CNN*
     - **Description**: An efficient object detection model built on EfficientNet.
     - **Paper**: [EfficientDet: Scalable Object Detection](https://arxiv.org/abs/1911.09070)
 
-#### 2020
+<a id="1110-2020"></a>
+
+### 1.1.10 2020
 17. **YOLOv4**: 
     - **Description**: An advanced real-time object detection model known for its speed and accuracy.
     - **Paper**: [YOLOv4: Optimal Speed and Accuracy of Object Detection](https://arxiv.org/abs/2004.10934)
 
-#### 2021
+<a id="1111-2021"></a>
+
+### 1.1.11 2021
 18. **DeiT**: 
     - **Description**: A data-efficient vision transformer model utilizing distillation.
     - **Paper**: [Training data-efficient image transformers & distillation through attention](https://arxiv.org/abs/2012.12877)
@@ -191,7 +232,9 @@ You're right! Here’s an updated list that includes **R-CNN** and **Fast R-CNN*
     - **Description**: Hierarchical vision transformer using shifted windows for computation efficiency.
     - **Paper**: [Swin Transformer: Hierarchical Vision Transformer using Shifted Windows](https://arxiv.org/abs/2103.14030)
 
-#### 2022
+<a id="1112-2022"></a>
+
+### 1.1.12 2022
 21. **Swin Transformer V2**: 
     - **Description**: An updated version with improved scaling and performance.
     - **Paper**: [Swin Transformer V2: Scaling Up Capacity and Resolution](https://arxiv.org/abs/2111.09883)
@@ -208,7 +251,9 @@ You're right! Here’s an updated list that includes **R-CNN** and **Fast R-CNN*
     - **Description**: Introduces focal attention to improve efficiency and focus on relevant parts of an image.
     - **Paper**: [FocalNet: Focused Attention for Efficient Vision Transformers](https://arxiv.org/abs/2105.03256)
 
-#### 2023
+<a id="1113-2023"></a>
+
+### 1.1.13 2023
 25. **Segment Anything Model (SAM)**: 
     - **Description**: A model designed for interactive segmentation that generalizes across various objects.
     - **Paper**: [Segment Anything](https://arxiv.org/abs/2304.04677)
@@ -221,7 +266,9 @@ You're right! Here’s an updated list that includes **R-CNN** and **Fast R-CNN*
     - **Description**: An advancement of OpenAI's GPT-4 incorporating vision capabilities.
     - **Paper**: [GPT-4 Technical Report](https://arxiv.org/abs/2303.08774)
 
-#### 2024
+<a id="1114-2024"></a>
+
+### 1.1.14 2024
 28. **DINOv2**: 
     - **Description**: An improvement on self-supervised learning methods for vision transformers.
     - **Paper**: [DINOv2: Learning Robust Visual Features Without Labels](https://arxiv.org/abs/2304.08377)
@@ -250,9 +297,11 @@ This comprehensive list should cover significant CNN and vision architectures fr
 
 Here's a categorized list of significant papers in the fields of image detection, object detection, image generation, and video generation, organized by year:
 
+---
+
 <a id="1-image-detection-or-object-detection-in-images"></a>
 
-### 1. Image Detection or Object Detection in Images
+## 1.2 Image Detection or Object Detection in Images
 - **2013**
   - **R-CNN (Regions with CNN features)**: Pioneered the use of CNNs for object detection by combining region proposals with CNN features. 
     - **Paper**: [Rich feature hierarchies for accurate object detection and semantic segmentation](https://arxiv.org/abs/1311.2524)
@@ -273,7 +322,9 @@ Here's a categorized list of significant papers in the fields of image detection
   - **YOLOv3**: A real-time object detection model that improved speed and accuracy.
     - **Paper**: [YOLOv3: An Incremental Improvement](https://arxiv.org/abs/1804.02767)
 
-### 2. Object Detection in Videos
+<a id="121-object-detection-in-videos"></a>
+
+### 1.2.1 Object Detection in Videos
 - **2016**
   - **Deep SORT**: Introduced an efficient tracking algorithm using deep learning for detecting and tracking objects in videos.
     - **Paper**: [Simple Online and Realtime Tracking with a Deep Association Metric](https://arxiv.org/abs/1703.07402)
@@ -286,7 +337,9 @@ Here's a categorized list of significant papers in the fields of image detection
   - **3D Convolutional Networks**: Explored the use of 3D convolutions for video understanding.
     - **Paper**: [C3D: Generic Features for Video Analysis](https://arxiv.org/abs/1412.0767)
 
-### 3. Image Generation
+<a id="122-image-generation"></a>
+
+### 1.2.2 Image Generation
 - **2014**
   - **Generative Adversarial Networks (GANs)**: Introduced a framework for training generative models via adversarial training.
     - **Paper**: [Generative Adversarial Nets](https://arxiv.org/abs/1406.2661)
@@ -303,7 +356,9 @@ Here's a categorized list of significant papers in the fields of image detection
   - **BigGAN**: A large-scale GAN that improved the quality and diversity of generated images.
     - **Paper**: [Large Scale GAN Training for High Fidelity Natural Image Synthesis](https://arxiv.org/abs/1809.11096)
 
-### 4. Video Generation
+<a id="123-video-generation"></a>
+
+### 1.2.3 Video Generation
 - **2016**
   - **Video GAN**: A GAN model specifically designed for video generation.
     - **Paper**: [Video Generation Using LSTMs and GANs](https://arxiv.org/abs/1606.00597)
@@ -326,41 +381,55 @@ This categorization covers notable advancements in each area and highlights how 
 
 <a id="visualization-of-cnn"></a>
 
-### Visualization of CNN:
+## 1.3 Visualization of CNN:
 Here's an overview of methods and techniques used to **understand what CNNs see** and how to **visualize** various aspects of **Convolutional Neural Networks (CNNs)**, particularly in **image processing tasks**:
 
 
-### **1. Visualizing Filters of CNNs**:
+<a id="131-visualizing-filters-of-cnns"></a>
+
+### 1.3.1 **Visualizing Filters of CNNs**:
    - **Purpose**: Filters in CNNs learn different features at various levels (e.g., edges, textures, shapes).
    - **How**: Visualize filters (also called kernels) in the first convolutional layer to observe what kinds of patterns or textures are detected.
    - **Example**: Visualizing how the network learns basic features like edges, curves, and corners.
 
-### **2. Filter Activations of CNNs**:
+<a id="132-filter-activations-of-cnns"></a>
+
+### 1.3.2 **Filter Activations of CNNs**:
    - **Purpose**: Investigating the output of each convolutional filter after applying the filter to an image.
    - **How**: By visualizing activations of the filters (feature maps), you can see which parts of the image each filter responds to.
    - **Example**: If the model is classifying animals, some filters may activate strongly on the shape of ears or eyes.
 
-### **3. Maximizing Filters**:
+<a id="133-maximizing-filters"></a>
+
+### 1.3.3 **Maximizing Filters**:
    - **Purpose**: To visualize what type of input image maximally activates a given filter (i.e., which features are most recognized).
    - **How**: Optimize an input image to maximize the activation of a specific filter or layer.
    - **Example**: Generate an image that maximally activates a "dog ear" filter, which helps in understanding what the filter detects.
 
-### **4. Maximizing Class Activations**:
+<a id="134-maximizing-class-activations"></a>
+
+### 1.3.4 **Maximizing Class Activations**:
    - **Purpose**: Visualizing what kind of image activates a particular class maximally.
    - **How**: Similar to maximizing filters, but you maximize the activation corresponding to the output class (e.g., "cat" or "dog").
    - **Example**: Create an image that maximally activates the "dog" class output, which can reveal what features or regions the model considers when identifying a dog.
 
-### **5. **Grad-CAM (Gradient-weighted Class Activation Mapping)**:
+<a id="135-grad-cam-gradient-weighted-class-activation-mapping"></a>
+
+### 1.3.5 ****Grad-CAM (Gradient-weighted Class Activation Mapping)**:
    - **Purpose**: Provides a visual explanation for CNN model predictions by highlighting the most important regions of the image that influenced the model's decision.
    - **How**: Uses the gradients of the output class with respect to the feature maps to identify important regions of the image.
    - **Example**: Grad-CAM can highlight the regions of an image that most contributed to the prediction of a particular class, like the face in an image when predicting "human."
 
-### **6. **Keras - Visualize Filter and Feature Maps**:
+<a id="136-keras-visualize-filter-and-feature-maps"></a>
+
+### 1.3.6 ****Keras - Visualize Filter and Feature Maps**:
    - **Purpose**: Visualizing filters and feature maps in Keras to understand how the model detects various patterns.
    - **How**: Extract filter weights and visualize them, or obtain the activations for a given layer and display feature maps.
    - **Example**: Visualizing the first few layers to understand how the model detects basic structures like edges and textures.
 
-### **7. **Keras - Grad-CAM**:
+<a id="137-keras-grad-cam"></a>
+
+### 1.3.7 ****Keras - Grad-CAM**:
    - **Purpose**: Implement Grad-CAM in Keras to visually highlight the key regions in the input image that contributed to a class prediction.
    - **How**: Apply Grad-CAM using Keras's built-in methods or custom code for calculating and visualizing the class-specific activation maps.
    - **Example**: Grad-CAM can be used to identify the regions of the image that led to a model predicting a cat (e.g., the cat’s face, ears, or tail).
@@ -380,7 +449,7 @@ https://youtu.be/jDe5BAsT2-Y?si=5Ii-l6HqtSvWV_cH
 
 <a id="why-cnns-are-best-for-computer-vision-not-vanilla"></a>
 
-### **Why CNNs Are Best for Computer Vision (Not Vanilla Neural Networks or RNNs)**  
+## 1.4 **Why CNNs Are Best for Computer Vision (Not Vanilla Neural Networks or RNNs)**
 
 1️⃣ **Spatial Hierarchy & Local Features** 🏗️  
    - **CNNs** recognize patterns **locally** using **filters** (kernels), meaning they can detect **edges, textures, and objects** efficiently.  
@@ -419,13 +488,17 @@ Here’s a table comparing convolutional layers and fully connected layers:
 
 ---
 
+<a id="2-cnn-basics"></a>
+
+# 2. CNN Basics
+
 <a id="convolutional-neural-network-cnn-basics"></a>
 
-# Convolutional Neural Network (CNN) Basics
+## 2.1 Convolutional Neural Network (CNN) Basics
 
 <a id="1-convolution-filters"></a>
 
-## 1. Convolution (Filters)
+### 2.1.1 Convolution (Filters)
 - **Definition**: Convolution in CNNs is a mathematical operation where a small matrix, called a filter, slides over an input image or feature map to produce a new feature map. This filter captures patterns like edges or textures by multiplying the filter values with corresponding input values and summing them.
 
 - **Formula**: If the input size is $ \text{Input Size} $, filter size is $ \text{Filter Size} $, padding $ \text{Padding} $, and stride $ \text{Stride} $, the output size $ \text{Output Size} $ after convolution is:
@@ -433,33 +506,35 @@ Here’s a table comparing convolutional layers and fully connected layers:
   \text{Output Size} = \frac{\text{Input Size} - \text{Filter Size} + 2 \times \text{Padding}}{\text{Stride}} + 1
   $$
 
+---
+
 <a id="why-use-convolutions-simplified"></a>
 
-# Why Use Convolutions? (Simplified)
+## 2.2 Why Use Convolutions? (Simplified)
 
 Convolutions have two main advantages:
 
 <a id="1-parameter-sharing"></a>
 
-## 1. Parameter Sharing
+### 2.2.1 Parameter Sharing
 - **What It Means**: The same small filter (or pattern detector) is used across the entire image.
 - **Why It Matters**: If a filter can find something useful, like a vertical line, in one part of the image, it can find the same line in other parts too. This means we don’t need to create a separate filter for every location, which saves memory and makes the model simpler.
 
 <a id="2-sparsity-of-connections"></a>
 
-## 2. Sparsity of Connections
+### 2.2.2 Sparsity of Connections
 - **What It Means**: Each output value in a convolutional layer only depends on a small section of the input.
 - **Why It Matters**: Because of this, the model learns to recognize objects regardless of where they are in the image. For example, it can recognize a cat whether it's in the top left corner or the center. This ability to recognize things in different locations makes the model more effective.
 
 
 <a id="2-filter-kernel"></a>
 
-## 2. Filter (Kernel)
+### 2.2.3 Filter (Kernel)
 - **Definition**: A filter (or kernel) is a small matrix, often 3x3 or 5x5, that is used in the convolution operation to detect specific patterns in the input. Each filter captures a unique feature, like an edge or texture, in the input image.
 
 <a id="3-pooling"></a>
 
-## 3. Pooling
+### 2.2.4 Pooling
 - **Definition**: Pooling reduces the spatial size of the feature map, helping to decrease the number of computations and control overfitting. Common types are:
   - **Max Pooling**: Takes the maximum value from a region.
   - **Average Pooling**: Takes the average value from a region.
@@ -480,12 +555,12 @@ Here’s a table comparing the use cases of **Max Pooling, Min Pooling, and Aver
 
 <a id="4-stride"></a>
 
-## 4. Stride
+### 2.2.5 Stride
 - **Definition**: Stride is the number of pixels the filter moves each time it slides over the input. A stride of 1 moves one pixel at a time; a stride of 2 moves two pixels at a time.
 
 <a id="5-padding"></a>
 
-## 5. Padding
+### 2.2.6 Padding
 - **Definition**: Padding adds extra pixels (usually zeros) around the input’s border to control the output size. This can help keep the output dimensions the same as the input.
 
 - **Formula**: To maintain the input size after convolution, padding $ \text{Padding} $ for a filter size $ \text{Filter Size} $ is:
@@ -497,19 +572,21 @@ Here’s a table comparing the use cases of **Max Pooling, Min Pooling, and Aver
 
 <a id="shrinking-problem-in-dimensions-we-use-padding-to"></a>
 
-# shrinking problem in dimensions we use padding to keep number same:
+## 2.3 shrinking problem in dimensions we use padding to keep number same:
+
+---
 
 <a id="keeping-spatial-dimensions-the-same-in-cnns"></a>
 
-# Keeping Spatial Dimensions the Same in CNNs
+## 2.4 Keeping Spatial Dimensions the Same in CNNs
 
 To keep the spatial dimensions of the input and output 2D feature maps the same (i.e., to prevent them from shrinking after each convolutional layer), you can use **padding**. Padding adds extra pixels around the border of the input matrix, allowing you to control the output feature map dimensions after convolution operations.
 
 <a id="steps-to-keep-input-and-output-dimensions-the-same"></a>
 
-## Steps to Keep Input and Output Dimensions the Same
+### 2.4.1 Steps to Keep Input and Output Dimensions the Same
 
-### 1. Use **Same Padding**
+#### 1. Use **Same Padding**
 For a convolution operation to keep the spatial dimensions the same, apply **"same" padding** (or "full" padding). This padding adds enough pixels around the input to ensure that the output dimensions match the input dimensions.
 
 If:
@@ -522,7 +599,7 @@ For example:
 
 By adding this padding, the convolution will produce an output with the same dimensions as the input.
 
-### 2. General Formula with Padding
+#### 2. General Formula with Padding
 
 The output size for a convolutional layer with padding $ \text{Padding} $, filter size $ \text{Filter Size} $, input size $ \text{Input Size} $, and stride $ \text{Stride} $ is given by:
 $$
@@ -538,7 +615,7 @@ By solving this equation with $ \text{Stride} = 1 $, you can determine the requi
 
 <a id="example-using-same-padding-in-cnn-layers"></a>
 
-## Example: Using Same Padding in CNN Layers
+### 2.4.2 Example: Using Same Padding in CNN Layers
 
 If you want to preserve the 2D spatial size (like 28x28) across convolutional layers with different filter sizes:
 - Use padding $ \text{Padding} = 1 $ for $3 \times 3$ filters.
@@ -548,22 +625,19 @@ Most deep learning frameworks (like TensorFlow, Keras, and PyTorch) have a "same
 
 ---
 
----
----
----
 <a id="example"></a>
 
-# example:
+## 2.5 example:
 
 ---
 
 <a id="understanding-cnn-layer-components-and-calculation"></a>
 
-# Understanding CNN Layer Components and Calculations
+## 2.6 Understanding CNN Layer Components and Calculations
 
 <a id="cnn-layer-example"></a>
 
-## CNN Layer Example
+### 2.6.1 CNN Layer Example
 Let's analyze a convolutional layer with the following characteristics:
 * Input size: $(32 \times 32 \times 3)$ (height, width, and channels)
 * Filter size: $f^{[l]} = 5 \times 5$ (height and width)
@@ -573,7 +647,7 @@ Let's analyze a convolutional layer with the following characteristics:
 
 <a id="step-1-input-size"></a>
 
-## Step 1: Input Size
+### 2.6.2 Step 1: Input Size
 The input to the layer has dimensions $32 \times 32 \times 3$, meaning:
 * $n_H^{[l-1]} = 32$ (input height)
 * $n_W^{[l-1]} = 32$ (input width)
@@ -581,7 +655,7 @@ The input to the layer has dimensions $32 \times 32 \times 3$, meaning:
 
 <a id="step-2-output-size-formula"></a>
 
-## Step 2: Output Size Formula
+### 2.6.3 Step 2: Output Size Formula
 The formula to calculate the output height $n_H^{[l]}$ and width $n_W^{[l]}$ is:
 
 $n_H^{[l]} = \left\lfloor\frac{n_H^{[l-1]} + 2p^{[l]} - f^{[l]}}{s^{[l]}} + 1\right\rfloor$
@@ -602,7 +676,7 @@ $n_W^{[l]} = \frac{32 + 2(2) - 5}{1} + 1 = 32$
 
 <a id="step-3-filter-parameters"></a>
 
-## Step 3: Filter Parameters
+### 2.6.4 Step 3: Filter Parameters
 Each filter dimensions:
 
 $f^{[l]} \times f^{[l]} \times n_c^{[l-1]} = 5 \times 5 \times 3$
@@ -611,33 +685,33 @@ Parameters per filter = $5 \times 5 \times 3 = 75$ weights
 
 <a id="step-4-total-weights"></a>
 
-## Step 4: Total Weights
+### 2.6.5 Step 4: Total Weights
 With $n_c^{[l]} = 6$ filters:
 
 Total weights = $75 \times 6 = 450$
 
 <a id="step-5-bias-parameters"></a>
 
-## Step 5: Bias Parameters
+### 2.6.6 Step 5: Bias Parameters
 One bias term per filter:
 
 Total biases = $n_c^{[l]} = 6$
 
 <a id="step-6-total-parameters"></a>
 
-## Step 6: Total Parameters
+### 2.6.7 Step 6: Total Parameters
 Total parameters = Weights + Biases = $450 + 6 = 456$
 
 <a id="step-7-activations"></a>
 
-## Step 7: Activations
+### 2.6.8 Step 7: Activations
 The output tensor shape (feature maps):
 
 $\text{Activations} = n_H^{[l]} \times n_W^{[l]} \times n_c^{[l]} = 32 \times 32 \times 6$
 
 <a id="summary"></a>
 
-## Summary
+### 2.6.9 Summary
 
 Parameter | Value
 ----------|-------
@@ -653,7 +727,7 @@ Total parameters | $456$
 
 <a id="understanding-the-output-size"></a>
 
-## Understanding the Output Size
+### 2.6.10 Understanding the Output Size
 
 The padding $p^{[l]} = 2$ adds two rows/columns of zeros around the input image, making it $36 \times 36$. The $5 \times 5$ filter slides across this padded input with stride $s^{[l]} = 1$, resulting in an output size of $32 \times 32$.
 
@@ -803,11 +877,13 @@ plt.show()
 
 ---
 
----
+<a id="3-classic-cnn-architectures"></a>
+
+# 3. Classic CNN Architectures
 
 <a id="lenet-5-overview"></a>
 
-### LeNet-5 Overview:
+## 3.1 LeNet-5 Overview:
 
 - **Total Parameters**: ~60,000
 - **Layers**:
@@ -822,55 +898,77 @@ plt.show()
 - **Computation**: 
   - Relatively lightweight compared to modern architectures. Used primarily for digit classification on MNIST.
 
-## Architecture Breakdown
+<a id="311-architecture-breakdown"></a>
 
-### Input Layer
+### 3.1.1 Architecture Breakdown
+
+<a id="312-input-layer"></a>
+
+### 3.1.2 Input Layer
 * Size: $32 \times 32 \times 1$ (grayscale image)
 
-### Layer-by-Layer Details
+<a id="313-layer-by-layer-details"></a>
 
-#### 1. First Convolution (C1)
+### 3.1.3 Layer-by-Layer Details
+
+<a id="314-first-convolution-c1"></a>
+
+### 3.1.4 First Convolution (C1)
 * Filters: 6 filters of size $5 \times 5$
 * Stride: 1
 * Padding: 0
 * Output size: $28 \times 28 \times 6$
 * Parameters: $6 \times (5 \times 5 \times 1 + 1) = 156$
 
-#### 2. First Subsampling (S2)
+<a id="315-first-subsampling-s2"></a>
+
+### 3.1.5 First Subsampling (S2)
 * Type: Average pooling $2 \times 2$
 * Stride: 2
 * Output size: $14 \times 14 \times 6$
 * Parameters: 0
 
-#### 3. Second Convolution (C3)
+<a id="316-second-convolution-c3"></a>
+
+### 3.1.6 Second Convolution (C3)
 * Filters: 16 filters of size $5 \times 5$
 * Stride: 1
 * Output size: $10 \times 10 \times 16$
 * Parameters: $16 \times (5 \times 5 \times 6 + 1) = 2,416$
 
-#### 4. Second Subsampling (S4)
+<a id="317-second-subsampling-s4"></a>
+
+### 3.1.7 Second Subsampling (S4)
 * Type: Average pooling $2 \times 2$
 * Stride: 2
 * Output size: $5 \times 5 \times 16$
 * Parameters: 0
 
-#### 5. Third Convolution (C5)
+<a id="318-third-convolution-c5"></a>
+
+### 3.1.8 Third Convolution (C5)
 * Filters: 120 filters of size $5 \times 5$
 * Stride: 1
 * Output size: $1 \times 1 \times 120$
 * Parameters: $120 \times (5 \times 5 \times 16 + 1) = 48,120$
 
-#### 6. Fully Connected (F6)
+<a id="319-fully-connected-f6"></a>
+
+### 3.1.9 Fully Connected (F6)
 * Input: 120 neurons
 * Output: 84 neurons
 * Parameters: $84 \times 120 + 84 = 10,164$
 
-#### 7. Output Layer
+<a id="3110-output-layer"></a>
+
+### 3.1.10 Output Layer
 * Input: 84 neurons
 * Output: 10 neurons (digits 0-9)
 * Parameters: $10 \times 84 + 10 = 850$
 
-## Total Parameters
+<a id="3111-total-parameters"></a>
+
+### 3.1.11 Total Parameters
 | Layer | Parameters |
 |-------|------------|
 | C1    | 156        |
@@ -880,7 +978,9 @@ plt.show()
 | Output| 850        |
 | Total | 61,706     |
 
-## Convolution Operation
+<a id="3112-convolution-operation"></a>
+
+### 3.1.12 Convolution Operation
 For each convolution layer, output pixel $y(i,j)$ is calculated as:
 $$y(i,j) = \sum_{m=0}^{4} \sum_{n=0}^{4} w_{m,n} \cdot x(i+m, j+n) + b$$
 where:
@@ -892,7 +992,7 @@ where:
 
 <a id="summary-and-overview-of-alexnet"></a>
 
-### Summary and Overview of AlexNet
+## 3.2 Summary and Overview of AlexNet
 
 **Overview**:  
 AlexNet, introduced by Alex Krizhevsky, Ilya Sutskever, and Geoffrey Hinton in 2012, revolutionized the field of deep learning for image classification. It won the ImageNet Large Scale Visual Recognition Challenge (ILSVRC) in 2012 with a significant margin, achieving a top-5 test error rate of $16.4\%$. The architecture introduced several innovations, including the use of Rectified Linear Units (ReLU) as activation functions, dropout for regularization, and data augmentation techniques to increase dataset diversity.
@@ -912,7 +1012,9 @@ AlexNet laid the groundwork for more advanced architectures such as VGGNet, Goog
 
 ---
 
-### Layer Breakdown
+<a id="321-layer-breakdown"></a>
+
+### 3.2.1 Layer Breakdown
 
 1. **Layer 1**: Convolutional Layer
    - **Input**: $227 \times 227 \times 3$
@@ -997,13 +1099,17 @@ AlexNet laid the groundwork for more advanced architectures such as VGGNet, Goog
 
 ---
 
-### Total Parameters Calculation
+<a id="322-total-parameters-calculation"></a>
+
+### 3.2.2 Total Parameters Calculation
 
 - **Total Parameters** = $34,944 + 614,656 + 885,120 + 1,327,488 + 884,736 + 1,327,488 + 884,736 + 37,752,832 + 16,781,312 + 4,097,000 = 62,388,299$
 
 ---
 
-### Summary of Key Metrics
+<a id="323-summary-of-key-metrics"></a>
+
+### 3.2.3 Summary of Key Metrics
 
 | Parameter                  | Value           |
 |----------------------------|-----------------|
@@ -1013,13 +1119,10 @@ AlexNet laid the groundwork for more advanced architectures such as VGGNet, Goog
 | Training Time              | 6 days on two GTX 580 GPUs |
 
 ---
----
-
----
 
 <a id="vgg-architecture-overview"></a>
 
-# VGG Architecture Overview
+## 3.3 VGG Architecture Overview
 
 - **Total Parameters**: ~138 million
 - **Layers**:
@@ -1033,7 +1136,7 @@ AlexNet laid the groundwork for more advanced architectures such as VGGNet, Goog
 
 <a id="1-what-s-new-in-vgg"></a>
 
-## 1. What's New in VGG?
+### 3.3.1 What's New in VGG?
 VGG introduced the concept of deep networks with very small filters:
 - **Small receptive fields** ($3 \times 3$) that allow for deeper architectures without significantly increasing the number of parameters.
 - **Increased depth** improves feature extraction.
@@ -1041,14 +1144,14 @@ VGG introduced the concept of deep networks with very small filters:
 
 <a id="2-sequel-of-which-model"></a>
 
-## 2. Sequel of Which Model?
+### 3.3.2 Sequel of Which Model?
 VGG follows the evolution from earlier models like AlexNet, enhancing the depth and consistency of convolutional layer designs.
 
 ---
 
 <a id="3-vgg-architecture-and-layer-details"></a>
 
-## 3. VGG Architecture and Layer Details
+### 3.3.3 VGG Architecture and Layer Details
 
 | Layer Type         | Output Size               | Parameters         |
 |--------------------|--------------------------|---------------------|
@@ -1077,14 +1180,14 @@ VGG follows the evolution from earlier models like AlexNet, enhancing the depth 
 
 <a id="4-overall-parameter-calculation"></a>
 
-## 4. Overall Parameter Calculation
+### 3.3.4 Overall Parameter Calculation
 Adding up all the parameters from the layers gives a total of approximately **138 million** parameters.
 
 ---
 
 <a id="5-mathematical-breakdown-example-of-a-convolution"></a>
 
-## 5. Mathematical Breakdown (Example of a Convolution)
+### 3.3.5 Mathematical Breakdown (Example of a Convolution)
 
 Consider the convolution operation in the first convolutional layer (Conv1):
 
@@ -1105,29 +1208,29 @@ Where:
 
 <a id="resnet-architecture"></a>
 
-# ResNet Architecture
+## 3.4 ResNet Architecture
 1.What is the significance of skip connections in ResNet? How do they help in training deep networks?
 
 <a id="overview"></a>
 
-## Overview
+### 3.4.1 Overview
 * Year: 2015
 * Authors: Kaiming He, Xiangyu Zhang, Shaoqing Ren, Jian Sun
 * Key Innovation: Introduction of residual connections to enable training of very deep networks (up to 152 layers).
 
 <a id="architecture-details"></a>
 
-## Architecture Details
+### 3.4.2 Architecture Details
 
-### Input Layer
+#### Input Layer
 * Size: $224 \times 224 \times 3$
 * Type: RGB Image
 
-### Layer Calculations
+#### Layer Calculations
 Each convolution layer follows this simple formula:
 $$\text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1$$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer           | Input Size               | Operation                  | Output Size               | Parameters   |
 |-----------------|--------------------------|----------------------------|---------------------------|--------------|
@@ -1140,7 +1243,7 @@ $$\text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text
 | Pool2           | $7 \times 7 \times 512$  | Global Average Pooling     | $1 \times 1 \times 512$   | 0            |
 | FC              | $1 \times 1 \times 512$  | Fully Connected Layer (1000 classes) | $1 \times 1 \times 1000$ | 513,000      |
 
-### Parameter Summary
+#### Parameter Summary
 
 | Parameter                  | Value                        |
 |----------------------------|------------------------------|
@@ -1153,12 +1256,12 @@ $$\text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text
 
 <a id="inception-architecture-where-1x1-kernel-2x2-kernel"></a>
 
-# Inception Architecture-where 1x1 kernel 2x2 kernel 3x3 kernel runs at same time to draw features thats why inception 
+## 3.5 Inception Architecture-where 1x1 kernel 2x2 kernel 3x3 kernel runs at same time to draw features thats why inception
 
 
 <a id="overview-2"></a>
 
-## Overview
+### 3.5.1 Overview
 - **Year**: 2014
 - **Authors**: Christian Szegedy et al.
 - **Key Innovations**:
@@ -1171,17 +1274,17 @@ $$\text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text
 
 <a id="architecture-details-2"></a>
 
-## Architecture Details
+### 3.5.2 Architecture Details
 
-### Input Layer
+#### Input Layer
 - **Size**: $227 \times 227 \times 3$
 - **Type**: RGB Image
 
-### Layer Calculations
+#### Layer Calculations
 Each convolution layer follows this formula:
 $$\text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1$$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer      | Input Size                | Operation                   | Output Size                | Parameters  |
 |------------|---------------------------|-----------------------------|----------------------------|-------------|
@@ -1195,7 +1298,7 @@ $$\text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text
 | Pool3      | $26 \times 26 \times N$   | Average Pooling             | $1 \times 1 \times N$      | 0           |
 | Output     | $1 \times 1 \times N$     | Softmax                     | $1 \times 1 \times K$      | 0           |
 
-### Summary Table of Parameters
+#### Summary Table of Parameters
 
 | Parameter                  | Value                      |
 |----------------------------|----------------------------|
@@ -1204,7 +1307,7 @@ $$\text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text
 | Total Parameters            | $5,000,000+ \text{ (depends on specific version)}$ |
 | Training Time              | Varies based on dataset   |
 
-### Sequel of Which Model?
+#### Sequel of Which Model?
 Inception has evolved into several successors, including:
 - **Inception-v2**: Improved performance and reduced computational cost with factorized convolutions.
 - **Inception-v3**: Further enhancements with label smoothing and auxiliary logits.
@@ -1217,13 +1320,15 @@ Inception has evolved into several successors, including:
 
 Here's the updated Jupyter notebook markdown breakdown for the GoogLeNet architecture, with separate tables for the summary and the layer-by-layer breakdown:
 
+---
+
 <a id="googlenet"></a>
 
-# GoogLeNet
+## 3.6 GoogLeNet
 
 <a id="overview-3"></a>
 
-## Overview
+### 3.6.1 Overview
 * **Year:** 2014
 * **Authors:** Christian Szegedy, Sergey Ioffe, Vincent Vanhoucke, Alex Alemi
 * **Key Innovations:**
@@ -1234,7 +1339,7 @@ Here's the updated Jupyter notebook markdown breakdown for the GoogLeNet archite
   * Achieved state-of-the-art performance on the ImageNet dataset at the time of release.
 * **Sequel to:** No direct sequel, but influenced later models like Inception v2 and Inception v3.
 
-### Summary Table
+#### Summary Table
 
 | Layer Type              | Count | Hardware Used              | FLOPs        | Computation Time | Hours Taken |
 |-------------------------|-------|----------------------------|--------------|------------------|-------------|
@@ -1245,19 +1350,19 @@ Here's the updated Jupyter notebook markdown breakdown for the GoogLeNet archite
 
 <a id="architecture-details-3"></a>
 
-## Architecture Details
+### 3.6.2 Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size:** $224 \times 224 \times 3$
 * **Type:** RGB Image
 
-### Layer Calculations
+#### Layer Calculations
 Each convolution layer follows this formula:
 $$
 \text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1
 $$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer     | Input Size               | Operation                         | Output Size               | Parameters |
 |-----------|--------------------------|-----------------------------------|---------------------------|------------|
@@ -1277,26 +1382,30 @@ $$
 | Conv5     | $7 \times 7 \times 128$  | Conv 1×1, stride 1                | $7 \times 7 \times 128$   | 16,384     |
 | Pool5     | $7 \times 7 \times 128$  | Average Pooling                  | $1 \times 1 \times 128$    | 0          |
 
-### Parameter Calculation Example
+#### Parameter Calculation Example
 For Conv1 layer:
 * Weights: $7 \times 7 \times 3 \times 64 = 9,408$
 * Biases: $64$
 * Total: $9,408 + 64 = 9,472$ parameters
 
-### Total Parameters
+#### Total Parameters
 * Total parameters for GoogLeNet: Approximately 5 million.
 
 ---
 
+<a id="4-object-detection-and-tracking"></a>
+
+# 4. Object Detection and Tracking
+
 <a id="changed-to-object-detection-and-tracking-kind-of-m"></a>
 
-### **<span style="color:red"> changed to object detection and tracking kind of models <span>**
+## 4.1 **<span style="color:red"> changed to object detection and tracking kind of models <span>**
 
 ---
 
 <a id="localization-and-sliding-window-in-object-detectio"></a>
 
-# Localization and Sliding Window in Object Detection
+## 4.2 Localization and Sliding Window in Object Detection
 
 **Localization** refers to the process of identifying the location of an object within an image. In the context of object detection, it involves determining the precise bounding box coordinates (x, y, width, height) that enclose the object of interest.
 
@@ -1325,7 +1434,7 @@ Localization is a fundamental aspect of object detection that focuses on accurat
 
 <a id="intersection-over-union-iou"></a>
 
-# Intersection Over Union (IoU)
+## 4.3 Intersection Over Union (IoU)
 
 **Intersection Over Union (IoU)** is a metric used to evaluate the performance of object detection algorithms. It quantifies the overlap between two bounding boxes: the ground truth (labeled output) and the predicted output.
 
@@ -1368,13 +1477,15 @@ IoU is a crucial metric in evaluating object detection models, as it provides a 
 
 Here’s the Jupyter notebook markdown breakdown for the RCNN architecture, including a separate table for computational power:
 
+---
+
 <a id="rcnn-regions-with-convolutional-neural-networks-r"></a>
 
-# RCNN (Regions with Convolutional Neural Networks)--R-CNN tries to pick a few windows and run a Conv net (your confident classifier) on top of them.
+## 4.4 RCNN (Regions with Convolutional Neural Networks)--R-CNN tries to pick a few windows and run a Conv net (your confident classifier) on top of them.
 
 <a id="overview-4"></a>
 
-## Overview
+### 4.4.1 Overview
 * **Year:** 2014
 * **Authors:** Ross B. Girshick, Jeff Donahue, Trevor Darrell, Jitendra Malik
 * **Key Innovations:**
@@ -1385,7 +1496,7 @@ Here’s the Jupyter notebook markdown breakdown for the RCNN architecture, incl
   * Achieved state-of-the-art performance on the PASCAL VOC dataset at the time of release.
 * **Sequel to:** No direct sequel, but influenced later models like Fast R-CNN and Mask R-CNN.
 
-### Summary Table
+#### Summary Table
 
 | Layer Type              | Count | Parameters |
 |-------------------------|-------|------------|
@@ -1393,7 +1504,7 @@ Here’s the Jupyter notebook markdown breakdown for the RCNN architecture, incl
 | Region Proposal Network  | 1     | 2,200,000  |
 | Total Layers            | 6     | 4,510,000  |
 
-### Computational Power Table
+#### Computational Power Table
 
 | Hardware Used              | FLOPs          | Computation Time | Hours Taken |
 |----------------------------|----------------|------------------|-------------|
@@ -1401,19 +1512,19 @@ Here’s the Jupyter notebook markdown breakdown for the RCNN architecture, incl
 
 <a id="architecture-details-4"></a>
 
-## Architecture Details
+### 4.4.2 Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size:** $224 \times 224 \times 3$
 * **Type:** RGB Image
 
-### Layer Calculations
+#### Layer Calculations
 Each convolution layer follows this formula:
 $$
 \text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1
 $$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer           | Input Size               | Operation                         | Output Size               | Parameters |
 |------------------|--------------------------|-----------------------------------|---------------------------|------------|
@@ -1426,26 +1537,28 @@ $$
 | Conv5           | $28 \times 28 \times 128$| Conv 1×1, stride 1                | $28 \times 28 \times 64$  | 8,192      |
 | RPN              | $28 \times 28 \times 64$ | Region Proposal Network           | $28 \times 28 \times 256$ | 2,200,000  |
 
-### Parameter Calculation Example
+#### Parameter Calculation Example
 For Conv1 layer:
 * Weights: $7 \times 7 \times 3 \times 64 = 9,408$
 * Biases: $64$
 * Total: $9,408 + 64 = 9,472$ parameters
 
-### Total Parameters
+#### Total Parameters
 * Total parameters for RCNN: Approximately 4.5 million.
 
 ---
 
 Here's the Jupyter notebook markdown breakdown for the Fast R-CNN architecture, including separate tables for the summary and computational power:
 
+---
+
 <a id="fast-r-cnn"></a>
 
-# Fast R-CNN
+## 4.5 Fast R-CNN
 
 <a id="overview-5"></a>
 
-## Overview
+### 4.5.1 Overview
 * **Year:** 2015
 * **Authors:** Ross B. Girshick
 * **Key Innovations:**
@@ -1456,7 +1569,7 @@ Here's the Jupyter notebook markdown breakdown for the Fast R-CNN architecture, 
   * Achieved state-of-the-art performance on the PASCAL VOC dataset and improved the speed of object detection.
 * **Sequel to:** Fast R-CNN is a refinement of the original R-CNN model and influenced further models like Mask R-CNN.
 
-### Summary Table
+#### Summary Table
 
 | Layer Type              | Count | Parameters |
 |-------------------------|-------|------------|
@@ -1464,7 +1577,7 @@ Here's the Jupyter notebook markdown breakdown for the Fast R-CNN architecture, 
 | ROI Pooling Layer       | 1     | 0          |
 | Total Layers            | 6     | 2,200,000  |
 
-### Computational Power Table
+#### Computational Power Table
 
 | Hardware Used              | FLOPs          | Computation Time | Hours Taken |
 |----------------------------|----------------|------------------|-------------|
@@ -1472,19 +1585,19 @@ Here's the Jupyter notebook markdown breakdown for the Fast R-CNN architecture, 
 
 <a id="architecture-details-5"></a>
 
-## Architecture Details
+### 4.5.2 Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size:** $224 \times 224 \times 3$
 * **Type:** RGB Image
 
-### Layer Calculations
+#### Layer Calculations
 Each convolution layer follows this formula:
 $$
 \text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1
 $$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer           | Input Size               | Operation                         | Output Size               | Parameters |
 |------------------|--------------------------|-----------------------------------|---------------------------|------------|
@@ -1497,13 +1610,13 @@ $$
 | Conv5           | $28 \times 28 \times 128$| Conv 1×1, stride 1                | $28 \times 28 \times 64$  | 8,192      |
 | ROI Pooling      | $28 \times 28 \times 64$ | ROI Pooling                       | Varies (based on ROIs)    | 0          |
 
-### Parameter Calculation Example
+#### Parameter Calculation Example
 For Conv1 layer:
 * Weights: $7 \times 7 \times 3 \times 64 = 9,408$
 * Biases: $64$
 * Total: $9,408 + 64 = 9,472$ parameters
 
-### Total Parameters
+#### Total Parameters
 * Total parameters for Fast R-CNN: Approximately 2.2 million.
 
 This format organizes the information clearly, maintaining the structure you've requested. If you need any further adjustments or additional details, just let me know!
@@ -1512,13 +1625,15 @@ This format organizes the information clearly, maintaining the structure you've 
 
 Here’s a structured overview of 3D Convolutional Networks (3D ConvNets), including their architecture, key innovations, summary, and computational power tables.
 
+---
+
 <a id="3d-convolutional-networks-3d-convnets-architecture"></a>
 
-# 3D Convolutional Networks (3D ConvNets) Architecture
+## 4.6 3D Convolutional Networks (3D ConvNets) Architecture
 
 <a id="overview-6"></a>
 
-## Overview
+### 4.6.1 Overview
 * **Year:** 2015
 * **Authors:** David Tran, Llion Jones, Matteo Weissenborn, and others
 * **Key Innovations:**
@@ -1526,7 +1641,7 @@ Here’s a structured overview of 3D Convolutional Networks (3D ConvNets), inclu
   * Utilized pooling layers in 3D, enhancing the network's ability to learn features from videos and volumetric data.
   * Achieved state-of-the-art performance on action recognition tasks in video datasets.
 
-### Summary Table
+#### Summary Table
 
 | Layer Type              | Count | Parameters       |
 |-------------------------|-------|------------------|
@@ -1534,7 +1649,7 @@ Here’s a structured overview of 3D Convolutional Networks (3D ConvNets), inclu
 | Fully Connected Layers    | 2     | 6,590,000        |
 | Total Layers            | 7     | 8,795,000        |
 
-### Computational Power Table
+#### Computational Power Table
 
 | Hardware Used              | FLOPs          | Computation Time | Hours Taken |
 |----------------------------|----------------|------------------|-------------|
@@ -1542,19 +1657,19 @@ Here’s a structured overview of 3D Convolutional Networks (3D ConvNets), inclu
 
 <a id="architecture-details-6"></a>
 
-## Architecture Details
+### 4.6.2 Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size:** $N \times T \times H \times W \times C$ (where $N$ is the batch size, $T$ is the number of frames, $H$ is height, $W$ is width, and $C$ is channels)
 * **Type:** Video (3D data)
 
-### Layer Calculations
+#### Layer Calculations
 Each 3D convolution layer follows the formula:
 $$
 \text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1
 $$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer          | Input Size                | Operation                 | Output Size                | Parameters  |
 |----------------|---------------------------|---------------------------|----------------------------|-------------|
@@ -1566,7 +1681,7 @@ $$
 | Pool3D        | $N \times T \times 128 \times 14 \times 14$ | 3D Max Pooling (2x2x2) | $N \times T \times 128 \times 7 \times 7$   | 0           |
 | FC            | $N \times T \times 128 \times 7 \times 7$   | Fully Connected         | $N \times num\_classes$    | 6,590,000   |
 
-### Total Parameters
+#### Total Parameters
 * Total parameters for 3D ConvNets: Approximately 8,795,000.
 
 Let me know if you need any modifications or further details!
@@ -1575,13 +1690,15 @@ Let me know if you need any modifications or further details!
 
 Here’s the detailed architecture breakdown for the Single Shot MultiBox Detector (SSD):
 
+---
+
 <a id="ssd-single-shot-multibox-detector-architecture"></a>
 
-# SSD (Single Shot MultiBox Detector) Architecture
+## 4.7 SSD (Single Shot MultiBox Detector) Architecture
 
 <a id="overview-7"></a>
 
-## Overview
+### 4.7.1 Overview
 * **Year:** 2016
 * **Authors:** Wei Liu, Andreys David, Jiafeng Guo, et al.
 * **Key Innovations:**
@@ -1590,7 +1707,7 @@ Here’s the detailed architecture breakdown for the Single Shot MultiBox Detect
   * Employs a single deep neural network for real-time object detection.
 
 
-### Summary Table
+#### Summary Table
 
 | Layer Type              | Count | Parameters    |
 |-------------------------|-------|---------------|
@@ -1598,7 +1715,7 @@ Here’s the detailed architecture breakdown for the Single Shot MultiBox Detect
 | Fully Connected Layers   | 3     | 1,260,000     |
 | **Total Layers**        | **9** | **6,564,000** |
 
-### Computational Power Table
+#### Computational Power Table
 
 | Hardware Used              | FLOPs          | Computation Time | Hours Taken |
 |----------------------------|----------------|------------------|-------------|
@@ -1607,19 +1724,19 @@ Here’s the detailed architecture breakdown for the Single Shot MultiBox Detect
 
 <a id="architecture-details-7"></a>
 
-## Architecture Details
+### 4.7.2 Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size:** $300 \times 300 \times 3$
 * **Type:** RGB Image
 
-### Layer Calculations
+#### Layer Calculations
 Each convolution layer follows the formula:
 $$
 \text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1
 $$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer               | Input Size               | Operation                         | Output Size               | Parameters |
 |---------------------|--------------------------|-----------------------------------|---------------------------|------------|
@@ -1638,12 +1755,12 @@ $$
 | Conv13              | $75 \times 75 \times 64$   | Conv 3×3, stride 1              | $75 \times 75 \times 32$   | 18,432     |
 | Fully Connected     | $75 \times 75 \times 32$   | FC Layer                          | 8732 (bounding boxes)      | 1,000,000  |
 
-### Total Parameters
+#### Total Parameters
 * Total parameters for SSD: Approximately 87 million.
 
 <a id="summary-of-improvements"></a>
 
-## Summary of Improvements
+### 4.7.3 Summary of Improvements
 - **SSD with MobileNet (2017):**
   - Introduced a lightweight version for mobile applications.
   - Achieved a good balance between speed and accuracy.
@@ -1661,13 +1778,15 @@ Feel free to ask for more details or any specific aspects you would like to expa
 
 Here’s the Jupyter notebook markdown breakdown for the Faster R-CNN architecture, including separate tables for the summary and computational power:
 
+---
+
 <a id="faster-r-cnn"></a>
 
-# Faster R-CNN
+## 4.8 Faster R-CNN
 
 <a id="overview-8"></a>
 
-## Overview
+### 4.8.1 Overview
 * **Year:** 2015
 * **Authors:** Shaoqing Ren, Kaiming He, Ross B. Girshick, Jian Sun
 * **Key Innovations:**
@@ -1678,7 +1797,7 @@ Here’s the Jupyter notebook markdown breakdown for the Faster R-CNN architectu
   * Achieved state-of-the-art results on the PASCAL VOC and COCO datasets while improving the overall processing speed.
 * **Sequel to:** Builds upon the Fast R-CNN model and has inspired subsequent architectures like Mask R-CNN.
 
-### Summary Table
+#### Summary Table
 
 | Layer Type              | Count | Parameters |
 |-------------------------|-------|------------|
@@ -1687,7 +1806,7 @@ Here’s the Jupyter notebook markdown breakdown for the Faster R-CNN architectu
 | ROI Pooling Layer       | 1     | 0          |
 | Total Layers            | 7     | 4,700,000  |
 
-### Computational Power Table
+#### Computational Power Table
 
 | Hardware Used              | FLOPs          | Computation Time | Hours Taken |
 |----------------------------|----------------|------------------|-------------|
@@ -1695,19 +1814,19 @@ Here’s the Jupyter notebook markdown breakdown for the Faster R-CNN architectu
 
 <a id="architecture-details-8"></a>
 
-## Architecture Details
+### 4.8.2 Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size:** $224 \times 224 \times 3$
 * **Type:** RGB Image
 
-### Layer Calculations
+#### Layer Calculations
 Each convolution layer follows this formula:
 $$
 \text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1
 $$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer               | Input Size               | Operation                         | Output Size               | Parameters |
 |---------------------|--------------------------|-----------------------------------|---------------------------|------------|
@@ -1721,13 +1840,13 @@ $$
 | RPN                  | $28 \times 28 \times 64$ | Region Proposal Network           | $28 \times 28 \times 256$ | 2,200,000  |
 | ROI Pooling          | Varies (based on ROIs)  | ROI Pooling                       | Varies (based on ROIs)    | 0          |
 
-### Parameter Calculation Example
+#### Parameter Calculation Example
 For Conv1 layer:
 * Weights: $7 \times 7 \times 3 \times 64 = 9,408$
 * Biases: $64$
 * Total: $9,408 + 64 = 9,472$ parameters
 
-### Total Parameters
+#### Total Parameters
 * Total parameters for Faster R-CNN: Approximately 4.7 million.
 
 This format provides a comprehensive breakdown of the Faster R-CNN architecture while keeping the structure clear and organized. If you need further modifications or additional details, feel free to ask!
@@ -1736,7 +1855,7 @@ This format provides a comprehensive breakdown of the Faster R-CNN architecture 
 
 <a id="summary-table-for-yolo-versions"></a>
 
-### Summary Table for YOLO Versions
+## 4.9 Summary Table for YOLO Versions
 
 | Version      | Year | Key Innovations                                             | Parameters       |
 |--------------|------|-----------------------------------------------------------|-------------------|
@@ -1748,7 +1867,9 @@ This format provides a comprehensive breakdown of the Faster R-CNN architecture 
 | YOLOv6      | 2022 | Enhanced speed and accuracy for real-time applications     | 12M - 40M (varies) |
 | YOLOv7      | 2022 | Improved performance on benchmarks, new training methods   | 8M - 60M (varies) |
 
-### Computational Power Table for YOLO Versions
+<a id="491-computational-power-table-for-yolo-versions"></a>
+
+### 4.9.1 Computational Power Table for YOLO Versions
 
 | Version      | Hardware Used            | FLOPs          | Computation Time | Hours Taken |
 |--------------|--------------------------|----------------|------------------|-------------|
@@ -1760,14 +1881,17 @@ This format provides a comprehensive breakdown of the Faster R-CNN architecture 
 | YOLOv6      | 2 NVIDIA A100 GPUs       | ~12 billion    | 1 day            | ~24 hours   |
 | YOLOv7      | 2 NVIDIA A100 GPUs       | ~15 billion    | 1 day            | ~24 hours   |
 
+---
 
 <a id="yolo-you-only-look-once-architectures"></a>
 
-# YOLO (You Only Look Once) Architectures
+## 4.10 YOLO (You Only Look Once) Architectures
 
-## YOLOv1
+<a id="4101-yolov1"></a>
 
-### Overview
+### 4.10.1 YOLOv1
+
+#### Overview
 * **Year:** 2016
 * **Authors:** Joseph Redmon, Santosh Divvala, Ross Girshick, Ali Farhadi
 * **Key Innovations:**
@@ -1775,19 +1899,19 @@ This format provides a comprehensive breakdown of the Faster R-CNN architecture 
   * Single neural network architecture for both localization and classification.
   * Divided the image into an $S \times S$ grid and predicted bounding boxes and class probabilities directly.
 
-### Architecture Details
+#### Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size:** $448 \times 448 \times 3$
 * **Type:** RGB Image
 
-### Layer Calculations
+#### Layer Calculations
 Each convolution layer follows the formula:
 $$
 \text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1
 $$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer               | Input Size               | Operation                         | Output Size               | Parameters |
 |---------------------|--------------------------|-----------------------------------|---------------------------|------------|
@@ -1800,12 +1924,14 @@ $$
 | Fully Connected 1   | $7 \times 7 \times 512$  | FC Layer                          | 4096                      | 1,049,088  |
 | Fully Connected 2   | 4096                     | FC Layer                          | 1470 (bounding boxes)     | 6,053,100  |
 
-### Total Parameters
+#### Total Parameters
 * Total parameters for YOLOv1: Approximately 7 million.
 
-## YOLOv2
+<a id="4102-yolov2"></a>
 
-### Overview
+### 4.10.2 YOLOv2
+
+#### Overview
 * **Year:** 2017
 * **Authors:** Joseph Redmon, Ali Farhadi
 * **Key Innovations:**
@@ -1813,13 +1939,13 @@ $$
   * Added anchor boxes for better localization.
   * Integrated batch normalization for faster convergence.
 
-### Architecture Details
+#### Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size:** $416 \times 416 \times 3$
 * **Type:** RGB Image
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer               | Input Size               | Operation                         | Output Size               | Parameters |
 |---------------------|--------------------------|-----------------------------------|---------------------------|------------|
@@ -1831,12 +1957,14 @@ $$
 | Conv6               | $416 \times 416 \times 256$| Conv 3×3, stride 1              | $416 \times 416 \times 512$| 1,180,160  |
 | Fully Connected     | $13 \times 13 \times 1024$| FC Layer                          | 1470 (bounding boxes)     | 3,655,700  |
 
-### Total Parameters
+#### Total Parameters
 * Total parameters for YOLOv2: Approximately 19 million.
 
-## YOLOv3
+<a id="4103-yolov3"></a>
 
-### Overview
+### 4.10.3 YOLOv3
+
+#### Overview
 * **Year:** 2018
 * **Authors:** Joseph Redmon, Ali Farhadi
 * **Key Innovations:**
@@ -1844,13 +1972,13 @@ $$
   * Improved the detection head with multiple scales.
   * Employed logistic regression for objectness score prediction.
 
-### Architecture Details
+#### Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size:** $608 \times 608 \times 3$
 * **Type:** RGB Image
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer               | Input Size               | Operation                         | Output Size               | Parameters |
 |---------------------|--------------------------|-----------------------------------|---------------------------|------------|
@@ -1862,10 +1990,12 @@ $$
 | Conv6               | $598 \times 598 \times 512$| Conv 3×3, stride 1              | $596 \times 596 \times 1024$| 4,719,360  |
 | Fully Connected     | $19 \times 19 \times 1024$| FC Layer                          | 1470 (bounding boxes)     | 3,655,700  |
 
-### Total Parameters
+#### Total Parameters
 * Total parameters for YOLOv3: Approximately 63 million.
 
-## Summary of Improvements
+<a id="4104-summary-of-improvements"></a>
+
+### 4.10.4 Summary of Improvements
 - **YOLOv4 (2020):**
   - Integrated CSPNet architecture for enhanced accuracy.
   - Introduced data augmentation techniques like Mosaic.
@@ -1884,14 +2014,20 @@ Feel free to ask for any specific details or further modifications!
 
 ---
 
+<a id="5-efficient-architectures"></a>
+
+# 5. Efficient Architectures
+
 <a id="mobilenet"></a>
 
-### MobileNet 
+## 5.1 MobileNet
 
 MobileNet is a lightweight CNN architecture designed for efficient computation on mobile and embedded devices. It achieves this efficiency using **Depthwise Separable Convolutions**, which reduce both parameters and FLOPs.
 
 
-### **Key Components of MobileNet**  
+<a id="511-key-components-of-mobilenet"></a>
+
+### 5.1.1 **Key Components of MobileNet**
 
 1. **Depthwise Separable Convolution (DSC)**  
    - Replaces standard convolution with two operations:  
@@ -1921,7 +2057,9 @@ MobileNet is a lightweight CNN architecture designed for efficient computation o
    - Instead of fully connected layers, MobileNet uses **Global Average Pooling (GAP)**, reducing parameters further.  
 
 
-### **Why MobileNet?**  
+<a id="512-why-mobilenet"></a>
+
+### 5.1.2 **Why MobileNet?**
 ✅ **Faster** than standard CNNs.  
 ✅ **Fewer Parameters** (small storage and memory footprint).  
 ✅ **Efficient for Edge Devices** (runs well on mobile, IoT).  
@@ -1932,7 +2070,7 @@ MobileNet is widely used in **real-time applications** like object detection, fa
 
 <a id="summary-of-mbconv-in-efficientnet"></a>
 
-### **Summary of MBConv in EfficientNet**  
+## 5.2 **Summary of MBConv in EfficientNet**
 
 1. **MBConv (Mobile Inverted Bottleneck Convolution)** is the core building block of EfficientNet, inspired by **MobileNetV2**.  
 2. It follows an **inverted bottleneck** structure:
@@ -1949,7 +2087,7 @@ MobileNet is widely used in **real-time applications** like object detection, fa
 
 <a id="impact-of-mbconv-in-2-key-points"></a>
 
-### **Impact of MBConv in 2 Key Points:**  
+## 5.3 **Impact of MBConv in 2 Key Points:**
 
 1. **Efficient Feature Extraction with Fewer Parameters**  
    - MBConv **expands channels first**, allowing rich feature learning in a **higher-dimensional space**.  
@@ -1965,7 +2103,7 @@ MobileNet is widely used in **real-time applications** like object detection, fa
 
 <a id="efficientnet-architecture-overview"></a>
 
-# EfficientNet Architecture Overview
+## 5.4 EfficientNet Architecture Overview
 ![image.png](images/cnn-notes/cell44_image.png)
 **The compound scaling method is based on the idea of balancing dimensions of width, depth, and resolution by scaling with a constant ratio. The equations below show how it is achieved mathematically,**
 ![image-2.png](images/cnn-notes/cell44_image-2.png)
@@ -1978,7 +2116,7 @@ MobileNet is widely used in **real-time applications** like object detection, fa
 
 <a id="1-what-s-new-in-efficientnet"></a>
 
-## 1. What's New in EfficientNet?
+### 5.4.1 What's New in EfficientNet?
 EfficientNet introduced a systematic model scaling approach:
 - **Compound Scaling Method**: Simultaneously scaling network depth, width, and resolution
 - **Baseline Model (B0)**: Developed using neural architecture search (NAS)
@@ -1986,12 +2124,12 @@ EfficientNet introduced a systematic model scaling approach:
 
 <a id="2-architecture-evolution"></a>
 
-## 2. Architecture Evolution
+### 5.4.2 Architecture Evolution
 EfficientNet builds upon MobileNetV2 and MBConv (Mobile Inverted Bottleneck Convolution) design, focusing on efficiency and performance.
 
 <a id="3-efficientnet-architecture-and-layer-details"></a>
 
-## 3. EfficientNet Architecture and Layer Details
+### 5.4.3 EfficientNet Architecture and Layer Details
 | Layer Type         | Characteristics           | Key Parameters      |
 |--------------------|--------------------------|---------------------|
 | Input              | $224 \times 224 \times 3$ | -                   |
@@ -2003,7 +2141,7 @@ EfficientNet builds upon MobileNetV2 and MBConv (Mobile Inverted Bottleneck Conv
 
 <a id="4-compound-scaling-equation"></a>
 
-## 4. Compound Scaling Equation
+### 5.4.4 Compound Scaling Equation
 The scaling method is defined by:
 $$
 \text{depth}: d = \alpha^{\phi}, \quad \text{width}: w = \beta^{\phi}, \quad \text{resolution}: r = \gamma^{\phi}
@@ -2015,7 +2153,7 @@ Where:
 
 <a id="5-model-variants"></a>
 
-## 5. Model Variants
+### 5.4.5 Model Variants
 | Model    | Parameters | FLOPS | Top-1 Accuracy |
 |----------|------------|-------|----------------|
 | B0       | 5.3M       | 0.39B | 76.3%          |
@@ -2029,7 +2167,7 @@ Where:
 
 <a id="6-convolution-operation-example"></a>
 
-## 6. Convolution Operation (Example)
+### 5.4.6 Convolution Operation (Example)
 For a MBConv block with input $x$:
 $$
 \text{MBConv}(x) = \sigma(BN(Conv(x))) \cdot SE(x)
@@ -2041,7 +2179,7 @@ Where:
 
 <a id="7-mathematical-complexity-comparison"></a>
 
-## 7. Mathematical Complexity Comparison
+### 5.4.7 Mathematical Complexity Comparison
 Compared to VGG:
 - **VGG**: ~138M parameters
 - **EfficientNet B0**: ~5.3M parameters
@@ -2051,13 +2189,19 @@ Compared to VGG:
 
 Here’s the detailed architecture breakdown for Detectron 2:
 
+---
+
+<a id="6-detectron-and-vision-transformers"></a>
+
+# 6. Detectron and Vision Transformers
+
 <a id="detectron-2-architecture"></a>
 
-# Detectron 2 Architecture
+## 6.1 Detectron 2 Architecture
 
 <a id="overview-9"></a>
 
-## Overview
+### 6.1.1 Overview
 * **Year:** 2019
 * **Authors:** Facebook AI Research (FAIR)
 * **Key Innovations:**
@@ -2069,19 +2213,19 @@ Here’s the detailed architecture breakdown for Detectron 2:
 
 <a id="architecture-details-9"></a>
 
-## Architecture Details
+### 6.1.2 Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size:** Variable (Commonly $800 \times 1333$)
 * **Type:** RGB Image
 
-### Layer Calculations
+#### Layer Calculations
 Each convolution layer follows the formula:
 $$
 \text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1
 $$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer               | Input Size               | Operation                         | Output Size               | Parameters |
 |---------------------|--------------------------|-----------------------------------|---------------------------|------------|
@@ -2091,20 +2235,20 @@ $$
 | Mask Branch         | Variable                  | Conv 3×3, stride 1                | Variable                  | Variable   |
 | Box Branch          | Variable                  | Fully Connected Layer             | Variable                  | Variable   |
 
-### Total Parameters
+#### Total Parameters
 * Total parameters for Detectron 2: Approximately 50 million (depends on the backbone).
 
 <a id="computational-power"></a>
 
-## Computational Power
+### 6.1.3 Computational Power
 
-### Computation Time
+#### Computation Time
 | Hardware Used          | Days | FLOPs          |
 |------------------------|------|----------------|
 | NVIDIA V100 GPU       | 2    | 300 GFLOPs     |
 | NVIDIA A100 GPU       | 1    | 450 GFLOPs     |
 
-### Key Improvements and Features
+#### Key Improvements and Features
 - **Modularity:** Components are easily interchangeable, allowing for rapid experimentation.
 - **Multi-task Learning:** Supports detection, instance segmentation, and keypoint detection in a unified framework.
 - **Performance:** Achieves state-of-the-art results on COCO dataset benchmarks.
@@ -2113,14 +2257,13 @@ Detectron 2's flexibility and robust architecture make it suitable for a variety
 
 ---
 
- 
 <a id="detr-detection-transformer"></a>
 
-# DETR (DEtection TRansformer)
+## 6.2 DETR (DEtection TRansformer)
 
 <a id="overview-10"></a>
 
-## Overview
+### 6.2.1 Overview
 * **Year:** 2020
 * **Authors:** Nicolas Carion, Francisco Massa, Gabriel Synnaeve, Nicolas Usunier, Antoine Demeester, Sergey S. Kolesnikov
 * **Key Innovations:**
@@ -2131,7 +2274,7 @@ Detectron 2's flexibility and robust architecture make it suitable for a variety
   * Achieves state-of-the-art performance on the COCO dataset while simplifying the object detection pipeline.
 * **Sequel to:** Introduces a new paradigm for object detection, diverging from traditional CNN-based approaches.
 
-### Summary Table
+#### Summary Table
 
 | Layer Type              | Count | Parameters |
 |-------------------------|-------|------------|
@@ -2140,7 +2283,7 @@ Detectron 2's flexibility and robust architecture make it suitable for a variety
 | Transformer Decoder      | 6     | 25,000,000 |
 | Total Layers            | 17    | 67,300,000 |
 
-### Computational Power Table
+#### Computational Power Table
 
 | Hardware Used              | FLOPs          | Computation Time | Hours Taken |
 |----------------------------|----------------|------------------|-------------|
@@ -2148,19 +2291,19 @@ Detectron 2's flexibility and robust architecture make it suitable for a variety
 
 <a id="architecture-details-10"></a>
 
-## Architecture Details
+### 6.2.2 Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size:** $800 \times 800 \times 3$
 * **Type:** RGB Image
 
-### Layer Calculations
+#### Layer Calculations
 Each convolution layer follows this formula:
 $$
 \text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1
 $$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer               | Input Size               | Operation                         | Output Size               | Parameters |
 |---------------------|--------------------------|-----------------------------------|---------------------------|------------|
@@ -2172,26 +2315,28 @@ $$
 | Transformer Encoder  | Varies                  | Transformer Encoding               | Varies                    | 35,000,000 |
 | Transformer Decoder  | Varies                  | Transformer Decoding               | Varies                    | 25,000,000 |
 
-### Parameter Calculation Example
+#### Parameter Calculation Example
 For Conv1 layer:
 * Weights: $3 \times 3 \times 3 \times 64 = 1,792$
 * Biases: $64$
 * Total: $1,792 + 64 = 1,856$ parameters
 
-### Total Parameters
+#### Total Parameters
 * Total parameters for DETR: Approximately 67.3 million.
 
 ---
 
 Here’s the Swin Transformer architecture breakdown with the updated summary and computational power tables formatted as you specified:
 
+---
+
 <a id="swin-transformer-architecture"></a>
 
-# Swin Transformer Architecture
+## 6.3 Swin Transformer Architecture
 
 <a id="overview-11"></a>
 
-## Overview
+### 6.3.1 Overview
 * **Year:** 2021
 * **Authors:** Ze Liu, Yutong Lin, Yue Cao, et al.
 * **Key Innovations:**
@@ -2199,7 +2344,7 @@ Here’s the Swin Transformer architecture breakdown with the updated summary an
   * Achieves state-of-the-art performance on various vision tasks, including image classification, object detection, and semantic segmentation.
   * Combines the advantages of convolutional neural networks (CNNs) and transformers for improved efficiency and flexibility.
 
-### Summary Table
+#### Summary Table
 
 | Layer Type           | Count | Parameters |
 |----------------------|-------|------------|
@@ -2211,7 +2356,7 @@ Here’s the Swin Transformer architecture breakdown with the updated summary an
 | MLP Head             | 1     | 769,792    |
 | **Total**            | **N/A**| **~88 million** |
 
-### Computational Power Table
+#### Computational Power Table
 
 | Hardware Used              | FLOPs          | Computation Time | Hours Taken |
 |----------------------------|----------------|------------------|-------------|
@@ -2219,19 +2364,19 @@ Here’s the Swin Transformer architecture breakdown with the updated summary an
 
 <a id="architecture-details-11"></a>
 
-## Architecture Details
+### 6.3.2 Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size:** $224 \times 224 \times 3$
 * **Type:** RGB Image
 
-### Layer Calculations
+#### Layer Calculations
 Each convolution layer follows the formula:
 $$
 \text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1
 $$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer                     | Input Size               | Operation                                 | Output Size               | Parameters |
 |---------------------------|--------------------------|-------------------------------------------|---------------------------|------------|
@@ -2243,26 +2388,26 @@ $$
 | Class Token               | $7 \times 7 \times 768$  | Class Token Projection                    | $1 \times 768$            | 768        |
 | Final Layer               | $7 \times 7 \times 768$  | MLP Head (Classification)                | 1000 (classes)            | 769,792    |
 
-### Total Parameters
+#### Total Parameters
 * Total parameters for Swin Transformer: Approximately 88 million.
 
 <a id="updates-in-subsequent-versions"></a>
 
-## Updates in Subsequent Versions
+### 6.3.3 Updates in Subsequent Versions
 
-### Swin Transformer V2 (2022)
+#### Swin Transformer V2 (2022)
 * **Key Improvements:**
   - Enhanced training efficiency and robustness to various data distributions.
   - Improved performance on downstream tasks with fewer parameters.
   - Introduced a new patch merging strategy to reduce computational cost.
 
-### Swin Transformer V2.0 (2023)
+#### Swin Transformer V2.0 (2023)
 * **Key Improvements:**
   - Extended capabilities for dense prediction tasks like segmentation and detection.
   - Introduced a new approach for incorporating multi-scale features.
   - Increased flexibility in adapting to different input sizes and aspect ratios.
 
-### General Updates
+#### General Updates
 - **Enhanced Performance:** Continuous updates in model training methodologies have led to better accuracy on benchmarks like ImageNet and COCO.
 - **Real-time Applications:** Adaptations for real-time applications in mobile and edge devices, maintaining efficiency while improving speed.
 - **Broader Adoption:** Gained popularity in various vision tasks, solidifying its place among state-of-the-art architectures.
@@ -2271,9 +2416,13 @@ Let me know if you need further modifications or additional details!
 
 ---
 
+<a id="7-generative-models"></a>
+
+# 7. Generative Models
+
 <a id="changed-to-generative-models-of-images-and-videos"></a>
 
-### **<span style="color:red"> changed to Generative models of images and videos <span>**
+## 7.1 **<span style="color:red"> changed to Generative models of images and videos <span>**
 
 ---
 
@@ -2281,9 +2430,11 @@ https://youtu.be/rtx03_iC46U?si=3BpD7b0saxR4c1Yb|
 
 Yes, many contemporary generative models, particularly in the realm of image synthesis, can trace their conceptual roots back to probabilistic frameworks, including **probabilistic graphical models (PGMs)**. Here’s a breakdown of how this foundation influences various generative models:
 
+---
+
 <a id="foundation-of-generative-models"></a>
 
-### Foundation of Generative Models
+## 7.2 Foundation of Generative Models
 
 1. **Probabilistic Graphical Models (PGMs)**:
    - PGMs, which include Bayesian networks and Markov random fields, provide a structured way to represent the joint distribution of random variables. 
@@ -2302,7 +2453,9 @@ Yes, many contemporary generative models, particularly in the realm of image syn
 
 Here’s the refined version focusing on the key connections between **Probabilistic Graphical Models (PGMs)** and **Generative AI**, including paper links:
 
-### Key Connections Between PGMs and Generative AI
+<a id="721-key-connections-between-pgms-and-generative-ai"></a>
+
+### 7.2.1 Key Connections Between PGMs and Generative AI
 
 1. **Variational Autoencoders (VAEs)**:
    - **Connection**: VAEs combine neural networks with PGMs. They use an encoder to approximate the posterior distribution of latent variables and a decoder to generate data.
@@ -2326,23 +2479,27 @@ These connections highlight how the principles of PGMs have influenced the devel
 
 <a id="vaes-and-cnns"></a>
 
-## VAEs and CNNs:
+## 7.3 VAEs and CNNs:
  VAEs utilized CNN architectures to process and generate images, building on the advancements in deep learning during the early 2010s.
 Competition with GANs: The introduction of GANs influenced the development of VAEs, as researchers explored ways to improve generative models.
-### Diffusion Models :
+<a id="731-diffusion-models"></a>
+
+### 7.3.1 Diffusion Models :
  as a New Paradigm: The introduction of diffusion models represented a shift in generative modeling, drawing from both VAEs and GANs but employing a different methodology focused on noise and denoising processes.
 
 ---
 
 Here’s the architecture breakdown for Variational Autoencoders (VAEs), including a summary and computational power tables.
 
+---
+
 <a id="variational-autoencoder-vae-architecture"></a>
 
-# Variational Autoencoder (VAE) Architecture
+## 7.4 Variational Autoencoder (VAE) Architecture
 
 <a id="overview-12"></a>
 
-## Overview
+### 7.4.1 Overview
 * **Year**: 2013
 * **Authors**: D. P. Kingma, M. Welling
 * **Key Innovations**:
@@ -2354,7 +2511,7 @@ Here’s the architecture breakdown for Variational Autoencoders (VAEs), includi
 
 * **Sequel to**: Traditional Autoencoders
 
-### Summary Table
+#### Summary Table
 
 | Layer Type              | Count | Parameters  |
 |-------------------------|-------|-------------|
@@ -2362,7 +2519,7 @@ Here’s the architecture breakdown for Variational Autoencoders (VAEs), includi
 | Decoder (Convolutional) | 4     | 1,200,000   |
 | Total Layers            | 8     | 2,400,000   |
 
-### Computational Power Table
+#### Computational Power Table
 
 | Hardware Used              | FLOPs         | Computation Time | Hours Taken |
 |----------------------------|---------------|------------------|-------------|
@@ -2370,17 +2527,17 @@ Here’s the architecture breakdown for Variational Autoencoders (VAEs), includi
 
 <a id="architecture-details-12"></a>
 
-## Architecture Details
+### 7.4.2 Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size**: $64 \times 64 \times 3$
 * **Type**: RGB Image
 
-### Layer Calculations
+#### Layer Calculations
 Each convolution layer follows this simple formula:
 $$\text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1$$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer | Input Size         | Operation                | Output Size          | Parameters   |
 |-------|--------------------|-------------------------|----------------------|--------------|
@@ -2401,19 +2558,18 @@ $$\text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text
 | ConvTranspose4 | $32 \times 32 \times 32$ | ConvTranspose 3×3, stride 2 | $64 \times 64 \times 3$   | 896          |
 | **Total** | -                  | -                       | -                    | **2,400,000** |
 
-### Summary of VAE Architecture
+#### Summary of VAE Architecture
 VAEs leverage convolutional layers to encode input images into a latent space while maintaining probabilistic characteristics. The decoder then reconstructs images from this latent representation, making use of the learned distributions for effective image generation.
 
 ---
 
- 
 <a id="generative-adversarial-networks-gans-architecture"></a>
 
-# Generative Adversarial Networks (GANs) Architecture
+## 7.5 Generative Adversarial Networks (GANs) Architecture
 
 <a id="overview-13"></a>
 
-## Overview
+### 7.5.1 Overview
 * **Year:** 2014
 * **Authors:** Ian Goodfellow et al.
 * **Key Innovations:**
@@ -2421,7 +2577,7 @@ VAEs leverage convolutional layers to encode input images into a latent space wh
   * The generator creates fake data, while the discriminator attempts to distinguish between real and fake data.
   * Pioneered the use of GANs for various applications, including image generation, video generation, and more.
 
-### Summary Table of Innovations
+#### Summary Table of Innovations
 
 | Model       | Year | Key Innovations                                        | Parameters       |
 |-------------|------|------------------------------------------------------|-------------------|
@@ -2429,7 +2585,7 @@ VAEs leverage convolutional layers to encode input images into a latent space wh
 | CycleGAN    | 2017 | Cycle consistency loss for unpaired image-to-image translation | Varies       |
 | BigGAN      | 2018 | Large batch training, class-conditional generation    | 350 million       |
 
-### Computational Power Table
+#### Computational Power Table
 
 | Model       | Hardware Used             | FLOPs          | Computation Time | Hours Taken |
 |-------------|---------------------------|----------------|------------------|-------------|
@@ -2439,9 +2595,9 @@ VAEs leverage convolutional layers to encode input images into a latent space wh
 
 <a id="architecture-details-13"></a>
 
-## Architecture Details
+### 7.5.2 Architecture Details
 
-### GAN Architecture Overview
+#### GAN Architecture Overview
 
 1. **Generator Network**
    - **Input:** Random noise vector $z$ (e.g., sampled from a uniform or normal distribution).
@@ -2453,7 +2609,7 @@ VAEs leverage convolutional layers to encode input images into a latent space wh
    - **Output:** Probability of input being real (1) or fake (0).
    - **Structure:** Usually consists of convolutional layers that downsample the input data.
 
-### Layer Calculations
+#### Layer Calculations
 Both the generator and discriminator can have their layers structured similarly to CNNs, with layers that include:
 
 * Convolutional layers (Conv)
@@ -2461,7 +2617,7 @@ Both the generator and discriminator can have their layers structured similarly 
 * Activation functions (e.g., ReLU, Leaky ReLU)
 * Fully connected layers (FC)
 
-### Layer by Layer Breakdown (Example for Generator)
+#### Layer by Layer Breakdown (Example for Generator)
 
 | Layer       | Input Size        | Operation                    | Output Size        | Parameters  |
 |-------------|-------------------|------------------------------|---------------------|-------------|
@@ -2471,7 +2627,7 @@ Both the generator and discriminator can have their layers structured similarly 
 | ConvTranspose| $N \times 2 \times 16 \times 16$| Transposed Conv (4x4, stride 2)| $N \times 2 \times 32 \times 32$| 512         |
 | Conv        | $N \times 2 \times 32 \times 32$| Conv (3x3)| $N \times 3 \times 32 \times 32$| 576         |
 
-### Total Parameters for GAN
+#### Total Parameters for GAN
 * Total parameters for a simple GAN architecture can vary, typically ranging from a few thousand to several million depending on the architecture depth and complexity.
 
  
@@ -2480,13 +2636,15 @@ Both the generator and discriminator can have their layers structured similarly 
 
 Here’s a structured overview of the Pix2Pix architecture, including its details, key innovations, summary table, and computational power table.
 
+---
+
 <a id="pix2pix-architecture"></a>
 
-# Pix2Pix Architecture
+## 7.6 Pix2Pix Architecture
 
 <a id="overview-14"></a>
 
-## Overview
+### 7.6.1 Overview
 * **Year:** 2016
 * **Authors:** Phillip Isola, Jun-Yan Zhu, Tinghui Zhou, Alexei A. Efros
 * **Key Innovations:**
@@ -2494,7 +2652,7 @@ Here’s a structured overview of the Pix2Pix architecture, including its detail
   * Utilizes a generator that translates input images to output images, while a discriminator assesses the realism of the generated images in relation to the input images.
   * The use of a loss function that combines adversarial loss and L1 loss to enhance the quality of generated images.
 
-### Summary Table
+#### Summary Table
 
 | Layer Type              | Count | Parameters       |
 |-------------------------|-------|------------------|
@@ -2502,7 +2660,7 @@ Here’s a structured overview of the Pix2Pix architecture, including its detail
 | Transposed Convolutional Layers | 5 | 3,500,000      |
 | Total Layers            | 10    | 10,850,000       |
 
-### Computational Power Table
+#### Computational Power Table
 
 | Hardware Used              | FLOPs          | Computation Time | Hours Taken |
 |----------------------------|----------------|------------------|-------------|
@@ -2510,19 +2668,19 @@ Here’s a structured overview of the Pix2Pix architecture, including its detail
 
 <a id="architecture-details-14"></a>
 
-## Architecture Details
+### 7.6.2 Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size:** $256 \times 256 \times 3$
 * **Type:** Paired images (input and target)
 
-### Layer Calculations
+#### Layer Calculations
 The Pix2Pix model uses convolutional layers and transposed convolutional layers to encode and decode images, respectively. The basic operation for each convolution layer is given by:
 $$
 \text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1
 $$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer                | Input Size                  | Operation                     | Output Size                  | Parameters  |
 |----------------------|-----------------------------|-------------------------------|------------------------------|-------------|
@@ -2536,30 +2694,30 @@ $$
 | ConvTranspose_3       | $32 \times 32 \times 128$   | Transposed Conv (4x4, stride 2)| $64 \times 64 \times 64$    | 131,200     |
 | ConvTranspose_4       | $64 \times 64 \times 64$    | Transposed Conv (4x4, stride 2)| $128 \times 128 \times 3$   | 3,136       |
 
-### Total Parameters
+#### Total Parameters
 * Total parameters for Pix2Pix: Approximately 10,850,000.
 
 ---
 
 <a id="video-gan-architecture"></a>
 
-# Video GAN Architecture
+## 7.7 Video GAN Architecture
 
 <a id="overview-15"></a>
 
-## Overview
+### 7.7.1 Overview
 * **Year:** 2016
 * **Authors:** T. Zhang et al.
 * **Key Innovations:**
   * Extension of GANs to video generation by conditioning on past frames to generate future frames.
   * Utilizes a spatio-temporal generative model to capture both spatial and temporal dependencies in video data.
   
-### Architecture Details
+#### Architecture Details
 
-#### Input Layer
+##### Input Layer
 * **Size:** $T \times H \times W \times C$ (where $T$ is the number of frames, $H$ and $W$ are height and width, and $C$ is the number of channels)
 
-#### Layer by Layer Breakdown
+##### Layer by Layer Breakdown
 
 | Layer                | Input Size                  | Operation                     | Output Size                  | Parameters  |
 |----------------------|-----------------------------|-------------------------------|------------------------------|-------------|
@@ -2570,31 +2728,31 @@ $$
 | ConvTranspose3D_1    | $T \times \frac{H}{16} \times \frac{W}{16} \times 512$ | Transposed Conv3D (4x4x4, stride 2) | $T \times \frac{H}{8} \times \frac{W}{8} \times 256$ | 2,097,152   |
 | ConvTranspose3D_2    | $T \times \frac{H}{8} \times \frac{W}{8} \times 256$ | Transposed Conv3D (4x4x4, stride 2) | $T \times \frac{H}{4} \times \frac{W}{4} \times 128$ | 524,288     |
 
-### Total Parameters for Video GAN
+#### Total Parameters for Video GAN
 * Approximately 5,000,000.
 
 ---
 
 <a id="moco-gan-architecture"></a>
 
-# MoCo GAN Architecture
+## 7.8 MoCo GAN Architecture
 
 <a id="overview-16"></a>
 
-## Overview
+### 7.8.1 Overview
 * **Year:** 2020
 * **Authors:** X. Chen et al.
 * **Key Innovations:**
   * Introduces a memory bank mechanism to improve the diversity and quality of generated images by leveraging previous latent codes.
   * Enhances stability and performance in training GANs with limited data.
 
-### Architecture Details
+#### Architecture Details
 
-#### Input Layer
+##### Input Layer
 * **Size:** $256 \times 256 \times 3$
 * **Type:** Random noise vector and memory bank samples
 
-#### Layer by Layer Breakdown
+##### Layer by Layer Breakdown
 
 | Layer                | Input Size                  | Operation                     | Output Size                  | Parameters  |
 |----------------------|-----------------------------|-------------------------------|------------------------------|-------------|
@@ -2605,31 +2763,31 @@ $$
 | ConvTranspose_1      | $16 \times 16 \times 512$  | Transposed Conv (4x4, stride 2)| $32 \times 32 \times 256$   | 2,097,152   |
 | ConvTranspose_2      | $32 \times 32 \times 256$  | Transposed Conv (4x4, stride 2)| $64 \times 64 \times 128$    | 524,288     |
 
-### Total Parameters for MoCo GAN
+#### Total Parameters for MoCo GAN
 * Approximately 10,000,000.
 
 ---
 
 <a id="tgan-architecture"></a>
 
-# TGAN Architecture
+## 7.9 TGAN Architecture
 
 <a id="overview-17"></a>
 
-## Overview
+### 7.9.1 Overview
 * **Year:** 2017
 * **Authors:** X. Wang et al.
 * **Key Innovations:**
   * Focuses on generating video sequences from random noise, with a focus on temporal coherence across generated frames.
   * Utilizes recurrent structures to capture temporal dependencies in videos.
 
-### Architecture Details
+#### Architecture Details
 
-#### Input Layer
+##### Input Layer
 * **Size:** $T \times 64 \times 64 \times 3$
 * **Type:** Random noise vector for T frames
 
-#### Layer by Layer Breakdown
+##### Layer by Layer Breakdown
 
 | Layer                | Input Size                  | Operation                     | Output Size                  | Parameters  |
 |----------------------|-----------------------------|-------------------------------|------------------------------|-------------|
@@ -2639,12 +2797,12 @@ $$
 | ConvTranspose3D_1    | $T \times 8 \times 8 \times 256$ | Transposed Conv3D (4x4x4, stride 2) | $T \times 16 \times 16 \times 128$ | 1,048,576   |
 | ConvTranspose3D_2    | $T \times 16 \times 16 \times 128$ | Transposed Conv3D (4x4x4, stride 2) | $T \times 32 \times 32 \times 64$  | 262,144     |
 
-### Total Parameters for TGAN
+#### Total Parameters for TGAN
 * Approximately 5,000,000.
 
 ---
 
-### Summary Table
+#### Summary Table
 
 | Model      | Year | Key Innovations                                        | Parameters       |
 |------------|------|------------------------------------------------------|-------------------|
@@ -2652,7 +2810,7 @@ $$
 | MoCo GAN   | 2020 | Memory bank mechanism for diversity                   | ~10,000,000       |
 | TGAN       | 2017 | Recurrent structures for temporal coherence           | ~5,000,000        |
 
-### Computational Power Table
+#### Computational Power Table
 
 | Model      | Hardware Used             | FLOPs          | Computation Time | Hours Taken |
 |------------|---------------------------|----------------|------------------|-------------|
@@ -2664,9 +2822,11 @@ $$
 
 The evolution of diffusion models in generative modeling represents a significant shift in how images and other complex data are generated. Here’s a brief overview of the evolution of diffusion models, their connections to previous architectures, and why they have become so popular:
 
+---
+
 <a id="early-development-of-diffusion-models"></a>
 
-### Early Development of Diffusion Models
+## 7.10 Early Development of Diffusion Models
 
 1. **Origins**:
    - Diffusion models can trace their origins to ideas in physics and thermodynamics, specifically the concept of diffusion processes, which describe how particles spread over time. This concept was later adapted into a probabilistic framework for generating data.
@@ -2676,7 +2836,9 @@ The evolution of diffusion models in generative modeling represents a significan
    - Variational Autoencoders (introduced in 2013) became popular for their ability to model complex distributions and generate new samples. However, they had limitations in capturing high-quality details in generated images.
    - Researchers began exploring diffusion processes as a way to improve upon VAEs and GANs, seeking to leverage the gradual denoising process that mimics how images can be generated from noise.
 
-### Rise of Diffusion Models
+<a id="7101-rise-of-diffusion-models"></a>
+
+### 7.10.1 Rise of Diffusion Models
 
 3. **Key Innovations**:
    - **Denoising Diffusion Probabilistic Models (DDPM)**: Introduced by Ho et al. in 2020, these models demonstrated how to generate images by progressively denoising a random Gaussian noise sample. The model learns to reverse the diffusion process through training.
@@ -2687,7 +2849,9 @@ The evolution of diffusion models in generative modeling represents a significan
      1. **Forward Process**: Gradually add Gaussian noise to the data over several steps, effectively creating a Markov chain.
      2. **Reverse Process**: Train a neural network to learn the reverse of the noise addition, gradually transforming noise back into data.
 
-### Popularity and Applications
+<a id="7102-popularity-and-applications"></a>
+
+### 7.10.2 Popularity and Applications
 
 5. **State-of-the-Art Performance**:
    - The performance of diffusion models on benchmark datasets (like ImageNet) has led to their adoption in various applications, including image synthesis, inpainting, and super-resolution.
@@ -2697,7 +2861,9 @@ The evolution of diffusion models in generative modeling represents a significan
    - **Stable Diffusion and DALL-E 2**: Models like Stable Diffusion and DALL-E 2 have built upon diffusion processes to create sophisticated generative models capable of producing high-resolution images from textual descriptions.
    - The success of these models has sparked a growing interest in diffusion-based approaches, leading to new architectures and improvements in training techniques.
 
-### Conclusion
+<a id="7103-conclusion"></a>
+
+### 7.10.3 Conclusion
 
 Diffusion models have evolved significantly since their inception, providing a robust alternative to earlier generative models like VAEs and GANs. Their unique approach to image generation, combined with recent advancements and applications, has made them a central focus of research in the field of machine learning and computer vision.
 
@@ -2707,13 +2873,15 @@ If you need more details or specific examples related to diffusion models, feel 
 
 Here’s the architecture breakdown for Denoising Diffusion Probabilistic Models (DDPM), including a summary and computational power tables.
 
+---
+
 <a id="denoising-diffusion-probabilistic-models-ddpm-arch"></a>
 
-# Denoising Diffusion Probabilistic Models (DDPM) Architecture
+## 7.11 Denoising Diffusion Probabilistic Models (DDPM) Architecture
 
 <a id="overview-18"></a>
 
-## Overview
+### 7.11.1 Overview
 * **Year**: 2020
 * **Authors**: Jonathan Ho, Ajay Jain, Pieter Abbeel
 * **Key Innovations**:
@@ -2725,7 +2893,7 @@ Here’s the architecture breakdown for Denoising Diffusion Probabilistic Models
 
 * **Sequel to**: Previous generative models (GANs, VAEs)
 
-### Summary Table
+#### Summary Table
 
 | Layer Type              | Count | Parameters  |
 |-------------------------|-------|-------------|
@@ -2733,7 +2901,7 @@ Here’s the architecture breakdown for Denoising Diffusion Probabilistic Models
 | U-Net Architecture      | 1     | 20,000,000  |
 | Total Layers            | 2     | 20,000,128  |
 
-### Computational Power Table
+#### Computational Power Table
 
 | Hardware Used              | FLOPs         | Computation Time | Hours Taken |
 |----------------------------|---------------|------------------|-------------|
@@ -2741,17 +2909,17 @@ Here’s the architecture breakdown for Denoising Diffusion Probabilistic Models
 
 <a id="architecture-details-15"></a>
 
-## Architecture Details
+### 7.11.2 Architecture Details
 
-### Input Layer
+#### Input Layer
 * **Size**: $64 \times 64 \times 3$
 * **Type**: RGB Image
 
-### Layer Calculations
+#### Layer Calculations
 Each convolution layer follows this simple formula:
 $$\text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text{Filter Size}}{\text{Stride}} + 1$$
 
-### Layer by Layer Breakdown
+#### Layer by Layer Breakdown
 
 | Layer                   | Input Size         | Operation                     | Output Size          | Parameters    |
 |-------------------------|--------------------|-------------------------------|----------------------|---------------|
@@ -2766,7 +2934,7 @@ $$\text{Output Size} = \frac{\text{Input Size} + 2 \times \text{Padding} - \text
 | Upconv4                 | $512 \times 512 \times 64$  | Upconv 4×4, stride 2       | $1024 \times 1024 \times 3$ | 896           |
 | **Total**               | -                  | -                             | -                    | **20,000,128** |
 
-### Summary of DDPM Architecture
+#### Summary of DDPM Architecture
 Denoising Diffusion Probabilistic Models utilize a U-Net architecture to progressively denoise an image starting from Gaussian noise. The model is trained to predict the noise added to each image at various stages, effectively learning how to transform noise into coherent images through multiple steps.
 
 If you have any additional questions or need further details, feel free to ask!
@@ -2775,13 +2943,15 @@ If you have any additional questions or need further details, feel free to ask!
 
 Here’s a structured overview of the DALL·E model, including its architecture and innovations, followed by summary and computational power tables.
 
+---
+
 <a id="dall-e-architecture"></a>
 
-# DALL·E Architecture
+## 7.12 DALL·E Architecture
 
 <a id="overview-19"></a>
 
-## Overview
+### 7.12.1 Overview
 * **Year:** 2021
 * **Authors:** Aditya Ramesh et al.
 * **Key Innovations:**
@@ -2789,13 +2959,13 @@ Here’s a structured overview of the DALL·E model, including its architecture 
   * Utilizes a discrete VAE (Variational Autoencoder) to encode images and a powerful attention mechanism to generate images based on text inputs.
   * Capable of combining concepts in novel ways, showcasing high creativity and flexibility in image generation.
 
-### Architecture Details
+#### Architecture Details
 
-#### Input Layer
+##### Input Layer
 * **Size:** Text input (variable length) and image input (variable size)
 * **Type:** Text embeddings and image tokens
 
-#### Layer by Layer Breakdown
+##### Layer by Layer Breakdown
 
 | Layer                  | Input Size                     | Operation                       | Output Size                    | Parameters   |
 |------------------------|--------------------------------|---------------------------------|--------------------------------|--------------|
@@ -2804,14 +2974,14 @@ Here’s a structured overview of the DALL·E model, including its architecture 
 | Cross-Attention Layer  | $N \times D$ and $M \times K$ | Attention Mechanism             | $N \times K$                   | 30 million    |
 | Image Decoder          | $N \times K$                  | VAE Decoder                     | Variable size                   | 20 million    |
 
-### Total Parameters for DALL·E
+#### Total Parameters for DALL·E
 * Approximately 78 million parameters.
 
 ---
 
 Here are the summary and computational power tables for the different versions of DALL·E, including key innovations and parameters.
 
-### DALL·E Versions Summary Table
+#### DALL·E Versions Summary Table
 
 | Version   | Year | Key Innovations                                                 | Parameters      |
 |-----------|------|---------------------------------------------------------------|------------------|
@@ -2819,7 +2989,7 @@ Here are the summary and computational power tables for the different versions o
 | DALL·E 2 | 2022 | Improved image quality, greater detail, and inpainting        | ~3,500,000,000   |
 | DALL·E 3 | 2023 | Enhanced understanding of text, better composition, and style | ~12,000,000,000  |
 
-### Computational Power Table
+#### Computational Power Table
 
 | Version   | Hardware Used           | FLOPs          | Computation Time | Hours Taken |
 |-----------|-------------------------|----------------|------------------|-------------|
@@ -2831,9 +3001,11 @@ Here are the summary and computational power tables for the different versions o
 
 Here’s an overview of the models you mentioned, along with links to relevant papers or resources where available:
 
+---
+
 <a id="1-video-generation"></a>
 
-### 1. Video Generation
+# 8. Video Generation
 - **Runway Gen3**: A generative model for creating and editing videos.
   - **Resource**: [Runway Gen3](https://runwayml.com/)
 - **OpenAI Sora**: Focuses on generating video content from text descriptions or other input modalities.
@@ -2841,21 +3013,29 @@ Here’s an overview of the models you mentioned, along with links to relevant p
 - **Kling 1.5**: An updated version of a video generation model emphasizing efficiency and quality.
   - **Resource**: [Kling](https://www.kling.ai/) (Check for official documentation or research papers)
 
-### 2. Personalized Video Generation
+<a id="81-personalized-video-generation"></a>
+
+## 8.1 Personalized Video Generation
 - **ID-Animator**: Specializes in creating personalized video content by animating static images or text.
   - **Paper**: [ID-Animator: Personalized Video Animation](https://arxiv.org/abs/2104.08878) (Check for the most relevant paper or resource)
 
-### 3. Video Editing
+<a id="82-video-editing"></a>
+
+## 8.2 Video Editing
 - **Runway Gen3 Style**: Tailored for video editing tasks, offering style transfer and editing capabilities.
   - **Resource**: [Runway Gen3 Style](https://runwayml.com/)
   
-### 4. Audio Generation
+<a id="83-audio-generation"></a>
+
+## 8.3 Audio Generation
 - **PikaLabs Sound Gen**: Produces soundtracks or sound effects to accompany visual content.
   - **Resource**: [PikaLabs](https://pikavideo.com/)
 - **External Music Gen. API**: Enables users to generate music programmatically, integrating various styles.
   - **Paper**: [Music Generation with Neural Networks](https://arxiv.org/abs/1904.05858) (Not directly linked to an API but relevant for understanding music generation)
 
-### Note
+<a id="84-note"></a>
+
+## 8.4 Note
 Some of these models may not have specific academic papers available, especially those that are commercial products. However, you can often find detailed documentation or blog posts that describe their functionality and underlying technologies on the official websites. If you have specific models in mind or need more detailed academic resources, feel free to ask!
 
 1. What is the significance of skip connections in ResNet? How do they help in training deep networks?

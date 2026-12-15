@@ -1,21 +1,39 @@
 # Notes_ML
 
+## Index
+
+- [1. logistic regression](#logistic-regression)
+  - [1.1 Assumptions](#11-assumptions)
+  - [1.2 Working](#12-working)
+  - [1.3 Cost Function](#13-cost-function)
+  - [1.4 Why Use Log-Likelihood for Logistic Regression Instead of MSE](#14-why-use-log-likelihood-for-logistic-regression-instead-of)
+  - [1.5 Performance Metrics](#15-performance-metrics)
+  - [1.6 Advantages](#16-advantages)
+  - [1.7 Disadvantages](#17-disadvantages)
+
+---
+
+
 <a id="logistic-regression"></a>
 
-# logistic regression
+# 1. logistic regression
 
 **Linear Regression vs. Logistic Regression for Classification:**
 
 Linear regression is not ideal for classification because it produces continuous outputs that range from \(-\infty\) to \(+\infty\), which do not naturally fit within the 0 to 1 probability range needed for classification tasks. This necessitates manually applying a threshold to determine class labels, which can be unreliable and does not provide calibrated probabilities. Additionally, linear regression uses Mean Squared Error (MSE) as the cost function, which is not well-suited for classification as it does not appropriately handle the asymmetry between false positives and false negatives. In contrast, logistic regression is designed specifically for classification. It uses the sigmoid function to produce probabilities between 0 and 1, offering a direct and interpretable measure of class membership. The Log Loss (Binary Cross-Entropy) cost function aligns with classification needs by penalizing misclassifications more effectively, and the sigmoid function's output helps in maintaining stable performance even in the presence of outliers.
 
-### **1. Assumptions**
+<a id="11-assumptions"></a>
+
+## 1.1 **Assumptions**
 - **Linearity of the Logit**: The log odds of the outcome are a linear combination of the input features.
 - **Independence of Observations**: Each observation is independent of the others.
 - **No Multicollinearity**: The input features should not be highly correlated with each other.
 - **Binary Outcome**: Logistic regression is designed for binary classification tasks (though it can be extended to multiclass problems).
 - **Large Sample Size**: Logistic regression performs better with a larger sample size to ensure reliable estimates.
 
-### **2. Working**
+<a id="12-working"></a>
+
+## 1.2 **Working**
 
 ![image.png](images/notes-ml/cell00_image.png)
 
@@ -29,7 +47,9 @@ Linear regression is not ideal for classification because it produces continuous
    ```
 - The model coefficients are estimated by maximizing the **likelihood function**, which represents the probability of observing the given data under the model.
 
-### **3. Cost Function**
+<a id="13-cost-function"></a>
+
+## 1.3 **Cost Function**
 - The cost function used in logistic regression is the **log-loss** or **cross-entropy loss**.
   
   **Cost Function**:
@@ -38,7 +58,9 @@ Linear regression is not ideal for classification because it produces continuous
   ```
 - **Graph of the Cost Function**:
 
-### **Why Use Log-Likelihood for Logistic Regression Instead of MSE:**
+<a id="14-why-use-log-likelihood-for-logistic-regression-instead-of"></a>
+
+## 1.4 **Why Use Log-Likelihood for Logistic Regression Instead of MSE:**
 
 **1. Convexity of Cost Function**
 - **Log-Likelihood**: Provides a convex cost function for binary classification, ensuring a single global minimum. This makes optimization more straightforward and reliable.
@@ -56,7 +78,9 @@ Linear regression is not ideal for classification because it produces continuous
 
   - The graph of the cost function for logistic regression is convex, meaning it has a single global minimum. This property ensures that gradient descent will converge to the optimal solution.
 
-### **4. Performance Metrics**
+<a id="15-performance-metrics"></a>
+
+## 1.5 **Performance Metrics**
    - **Precision:**------spam classification
      - **Description:** The proportion of positive predictions that are actually positive.
      - **Formula:** ```Precision = True Positives / (True Positives + False Positives)```
@@ -82,14 +106,18 @@ Linear regression is not ideal for classification because it produces continuous
      - **Description:** The area under the ROC curve, representing the model's overall ability to distinguish between classes.
      - **Purpose:** Higher AUC indicates better model performance.
 
-### **5. Advantages**
+<a id="16-advantages"></a>
+
+## 1.6 **Advantages**
 - **Simplicity and Interpretability**: Logistic regression is easy to understand and interpret, especially in terms of odds ratios.
 - **Efficiency**: Computationally efficient, especially for small to medium-sized datasets.
 - **Probability Outputs**: Provides probabilistic predictions, which can be useful in decision-making processes.
 - **Baseline Model**: Often serves as a strong baseline for binary classification tasks.
 - **Regularization Capabilities**: Supports L1 and L2 regularization to prevent overfitting.
 
-### **6. Disadvantages**
+<a id="17-disadvantages"></a>
+
+## 1.7 **Disadvantages**
 - **Linear Decision Boundary**: Assumes a linear relationship between the input features and the log odds, which may not capture complex patterns in the data.
 - **Sensitivity to Outliers**: Logistic regression can be sensitive to outliers, which can disproportionately influence the model.
 - **Multicollinearity Issues**: If the input features are highly correlated, it can lead to unreliable coefficient estimates.

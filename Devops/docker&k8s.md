@@ -2,29 +2,111 @@
 
 ## Index
 
-1. [Docker](#docker)
-2. [Docker Architecture and Requirements](#docker-architecture-and-requirements)
-3. [Kubernetes (K8s)](#kubernetes-k8s)
-   - [Kubernetes Architecture and Overview](#kubernetes-architecture-and-overview)
-   - [Control Plane Components](#control-plane-components)
-   - [Worker Node Components](#worker-node-components)
-   - [Core Kubernetes Objects](#core-kubernetes-objects)
-   - [Configuration Management](#configuration-management)
-   - [Storage in Kubernetes](#storage-in-kubernetes)
-   - [Networking in Kubernetes](#networking-in-kubernetes)
-   - [Namespaces and Resource Management](#namespaces-and-resource-management)
-   - [kubectl Command Reference](#kubectl-command-reference)
-   - [YAML Manifest Structure](#yaml-manifest-structure)
-   - [Resource Management and Optimization](#resource-management-and-optimization)
-   - [Security in Kubernetes](#security-in-kubernetes)
-   - [Monitoring and Logging](#monitoring-and-logging)
-   - [Best Practices](#best-practices)
-   - [Common Troubleshooting Scenarios](#common-troubleshooting-scenarios)
-   - [Advanced Topics](#advanced-topics)
+- [1. Docker](#docker)
+- [2. Docker Architecture and Requirements](#docker-architecture-and-requirements)
+  - [2.1 Linux Kernel Features](#21-linux-kernel-features)
+  - [2.2 Namespaces](#22-namespaces)
+  - [2.3 Cgroups (Control Groups)](#23-cgroups-control-groups)
+  - [2.4 OverlayFS (Union Filesystem)](#24-overlayfs-union-filesystem)
+  - [2.5 Docker Images and Containers](#25-docker-images-and-containers)
+  - [2.6 Docker Images](#26-docker-images)
+  - [2.7 Docker Containers](#27-docker-containers)
+  - [2.8 Image vs Container Comparison](#28-image-vs-container-comparison)
+  - [2.9 Dockerfile Instructions](#29-dockerfile-instructions)
+  - [2.10 Docker Repository Concepts](#210-docker-repository-concepts)
+  - [2.11 Container Management Commands](#211-container-management-commands)
+  - [2.12 Docker Compose](#212-docker-compose)
+  - [2.13 Configuration Management](#213-configuration-management)
+  - [2.14 Storage and Volumes](#214-storage-and-volumes)
+  - [2.15 Networking](#215-networking)
+  - [2.16 Container Dependencies](#216-container-dependencies)
+  - [2.17 Troubleshooting Common Issues](#217-troubleshooting-common-issues)
+  - [2.18 Best Practices](#218-best-practices)
+- [3. Kubernetes (K8s)](#kubernetes-k8s)
+  - [3.1 Kubernetes Architecture and Overview](#kubernetes-architecture-and-overview)
+  - [3.2 Control Plane Components](#control-plane-components)
+    - [3.2.1 API Server (kube-apiserver)](#321-api-server-kube-apiserver)
+    - [3.2.2 etcd](#322-etcd)
+    - [3.2.3 Scheduler (kube-scheduler)](#323-scheduler-kube-scheduler)
+    - [3.2.4 Controller Manager (kube-controller-manager)](#324-controller-manager-kube-controller-manager)
+    - [3.2.5 Cloud Controller Manager](#325-cloud-controller-manager)
+  - [3.3 Worker Node Components](#worker-node-components)
+    - [3.3.1 Kubelet](#331-kubelet)
+    - [3.3.2 Container Runtime](#332-container-runtime)
+    - [3.3.3 Kube-proxy](#333-kube-proxy)
+  - [3.4 Core Kubernetes Objects](#core-kubernetes-objects)
+    - [3.4.1 Pods](#341-pods)
+    - [3.4.2 Deployments](#342-deployments)
+    - [3.4.3 Services](#343-services)
+    - [3.4.4 ReplicaSets](#344-replicasets)
+    - [3.4.5 StatefulSets](#345-statefulsets)
+    - [3.4.6 DaemonSets](#346-daemonsets)
+    - [3.4.7 Jobs and CronJobs](#347-jobs-and-cronjobs)
+  - [3.5 Configuration Management](#configuration-management)
+    - [3.5.1 ConfigMaps](#351-configmaps)
+    - [3.5.2 Secrets](#352-secrets)
+  - [3.6 Storage in Kubernetes](#storage-in-kubernetes)
+    - [3.6.1 Volumes](#361-volumes)
+    - [3.6.2 Persistent Volumes (PV)](#362-persistent-volumes-pv)
+    - [3.6.3 Persistent Volume Claims (PVC)](#363-persistent-volume-claims-pvc)
+    - [3.6.4 Storage Classes](#364-storage-classes)
+  - [3.7 Networking in Kubernetes](#networking-in-kubernetes)
+    - [3.7.1 Cluster Networking Requirements](#371-cluster-networking-requirements)
+    - [3.7.2 Network Plugins (CNI)](#372-network-plugins-cni)
+    - [3.7.3 Ingress](#373-ingress)
+    - [3.7.4 Network Policies](#374-network-policies)
+  - [3.8 Namespaces and Resource Management](#namespaces-and-resource-management)
+    - [3.8.1 Namespaces](#381-namespaces)
+    - [3.8.2 Resource Quotas](#382-resource-quotas)
+    - [3.8.3 Limit Ranges](#383-limit-ranges)
+  - [3.9 kubectl Command Reference](#kubectl-command-reference)
+    - [3.9.1 Basic Commands](#391-basic-commands)
+    - [3.9.2 Pod Management](#392-pod-management)
+    - [3.9.3 Deployment Management](#393-deployment-management)
+    - [3.9.4 Service Management](#394-service-management)
+    - [3.9.5 Debugging and Troubleshooting](#395-debugging-and-troubleshooting)
+    - [3.9.6 Configuration and Context](#396-configuration-and-context)
+  - [3.10 YAML Manifest Structure](#yaml-manifest-structure)
+    - [3.10.1 Basic Pod Manifest](#3101-basic-pod-manifest)
+    - [3.10.2 Deployment Manifest](#3102-deployment-manifest)
+    - [3.10.3 Service Manifest](#3103-service-manifest)
+  - [3.11 Resource Management and Optimization](#resource-management-and-optimization)
+    - [3.11.1 Resource Requests and Limits](#3111-resource-requests-and-limits)
+    - [3.11.2 Quality of Service (QoS) Classes](#3112-quality-of-service-qos-classes)
+    - [3.11.3 Horizontal Pod Autoscaler (HPA)](#3113-horizontal-pod-autoscaler-hpa)
+    - [3.11.4 Vertical Pod Autoscaler (VPA)](#3114-vertical-pod-autoscaler-vpa)
+    - [3.11.5 Cluster Autoscaler](#3115-cluster-autoscaler)
+  - [3.12 Security in Kubernetes](#security-in-kubernetes)
+    - [3.12.1 Role-Based Access Control (RBAC)](#3121-role-based-access-control-rbac)
+    - [3.12.2 Service Accounts](#3122-service-accounts)
+    - [3.12.3 Pod Security Standards](#3123-pod-security-standards)
+    - [3.12.4 Network Policies](#3124-network-policies)
+  - [3.13 Monitoring and Logging](#monitoring-and-logging)
+    - [3.13.1 Built-in Monitoring](#3131-built-in-monitoring)
+    - [3.13.2 Popular Monitoring Solutions](#3132-popular-monitoring-solutions)
+    - [3.13.3 Health Checks](#3133-health-checks)
+  - [3.14 Best Practices](#best-practices)
+    - [3.14.1 Resource Management](#3141-resource-management)
+    - [3.14.2 Security](#3142-security)
+    - [3.14.3 Configuration Management](#3143-configuration-management)
+    - [3.14.4 High Availability](#3144-high-availability)
+    - [3.14.5 Development Workflow](#3145-development-workflow)
+  - [3.15 Common Troubleshooting Scenarios](#common-troubleshooting-scenarios)
+    - [3.15.1 Pod Issues](#3151-pod-issues)
+    - [3.15.2 Resource Issues](#3152-resource-issues)
+    - [3.15.3 Network Issues](#3153-network-issues)
+    - [3.15.4 Storage Issues](#3154-storage-issues)
+  - [3.16 Advanced Topics](#advanced-topics)
+    - [3.16.1 Custom Resource Definitions (CRDs)](#3161-custom-resource-definitions-crds)
+    - [3.16.2 Operators](#3162-operators)
+    - [3.16.3 Service Mesh](#3163-service-mesh)
+    - [3.16.4 Multi-cluster Management](#3164-multi-cluster-management)
+
+---
 
 <a id="docker"></a>
 
-# **Docker**
+# 1. **Docker**
 
 * **Concepts**: Containers, Images, Volumes, Networks.
 * **Commands**:
@@ -45,11 +127,9 @@
 
 ---
 
- 
-
 <a id="docker-architecture-and-requirements"></a>
 
-## Docker Architecture and Requirements
+# 2. Docker Architecture and Requirements
 
 Docker requires Linux kernel features to run containers. On Windows, Docker integrates with WSL2 to provide a real Linux kernel. Docker containers are process-based and specific to applications, unlike VMs which create separate OS instances.
 
@@ -63,9 +143,13 @@ Docker requires Linux kernel features to run containers. On Windows, Docker inte
 - Remains idle but running when no containers are active
 - Only stops when Docker service itself is stopped
 
-## Linux Kernel Features
+<a id="21-linux-kernel-features"></a>
 
-### Namespaces
+## 2.1 Linux Kernel Features
+
+<a id="22-namespaces"></a>
+
+## 2.2 Namespaces
 Isolate different aspects of the system. Each namespace type serves a specific purpose:
 
 **Namespace Types:**
@@ -78,7 +162,9 @@ Isolate different aspects of the system. Each namespace type serves a specific p
 - **CGROUP**: Limits CPU, memory, I/O access
 - **TIME**: Isolates time settings
 
-### Cgroups (Control Groups)
+<a id="23-cgroups-control-groups"></a>
+
+## 2.3 Cgroups (Control Groups)
 Control and limit resource usage for processes:
 
 **Resource Controllers:**
@@ -91,7 +177,9 @@ Control and limit resource usage for processes:
 - **pids**: Limits process creation
 - **freezer**: Suspend/resume processes
 
-### OverlayFS (Union Filesystem)
+<a id="24-overlayfs-union-filesystem"></a>
+
+## 2.4 OverlayFS (Union Filesystem)
 Combines multiple layers into a single virtual filesystem:
 
 **Layer Structure:**
@@ -105,9 +193,13 @@ Combines multiple layers into a single virtual filesystem:
 - Original layers remain unchanged
 - Efficient storage through layer sharing
 
-## Docker Images and Containers
+<a id="25-docker-images-and-containers"></a>
 
-### Docker Images
+## 2.5 Docker Images and Containers
+
+<a id="26-docker-images"></a>
+
+## 2.6 Docker Images
 Immutable blueprints containing:
 - **Layers**: Read-only segments from Dockerfile instructions
 - **Base Image**: Starting image (ubuntu, alpine, etc.)
@@ -121,7 +213,9 @@ Immutable blueprints containing:
 - **Language-Specific**: python:3.9-slim, node:18-slim
 - **Security-Hardened**: distroless, ubi
 
-### Docker Containers
+<a id="27-docker-containers"></a>
+
+## 2.7 Docker Containers
 Runtime instances with:
 - **Writable Layer**: Top layer capturing runtime changes
 - **Runtime State**: Active processes, environment
@@ -130,7 +224,9 @@ Runtime instances with:
 - **Network Settings**: Container-specific networking
 - **Logs**: Runtime output and events
 
-### Image vs Container Comparison
+<a id="28-image-vs-container-comparison"></a>
+
+## 2.8 Image vs Container Comparison
 
 **Shared Foundations:**
 - Same read-only layers and filesystem
@@ -142,7 +238,9 @@ Runtime instances with:
 - **Containers**: Dynamic instances with writable layer and runtime state
 - **Persistence**: Images permanent, container changes ephemeral unless committed
 
-## Dockerfile Instructions
+<a id="29-dockerfile-instructions"></a>
+
+## 2.9 Dockerfile Instructions
 
 **Essential Instructions:**
 - **FROM**: Specifies base image
@@ -168,7 +266,9 @@ Runtime instances with:
 - `--chmod`: Set permissions
 - `--exclude`: Exclude file patterns
 
-## Docker Repository Concepts
+<a id="210-docker-repository-concepts"></a>
+
+## 2.10 Docker Repository Concepts
 
 **Repository Terminology:**
 - **Repository**: Collection of related images under one name
@@ -177,7 +277,9 @@ Runtime instances with:
 - **Repo Digest**: Content-addressable identifier in registry
 - **Build Context**: Directory containing Dockerfile and related files
 
-## Container Management Commands
+<a id="211-container-management-commands"></a>
+
+## 2.11 Container Management Commands
 
 **Basic Operations:**
 ```bash
@@ -212,7 +314,9 @@ docker volume prune          # Remove unused volumes
 docker network prune         # Remove unused networks
 ```
 
-## Docker Compose
+<a id="212-docker-compose"></a>
+
+## 2.12 Docker Compose
 
 **Purpose**: Define and manage multi-container applications using YAML files.
 
@@ -237,7 +341,9 @@ docker-compose logs           # View service logs
 docker-compose ps             # List running services
 ```
 
-## Configuration Management
+<a id="213-configuration-management"></a>
+
+## 2.13 Configuration Management
 
 **Configuration Approaches:**
 - **Build-time**: Copy config files into image with COPY
@@ -249,7 +355,9 @@ docker-compose ps             # List running services
 - No need to rebuild images for config changes
 - Separation of code and configuration
 
-## Storage and Volumes
+<a id="214-storage-and-volumes"></a>
+
+## 2.14 Storage and Volumes
 
 **Volume Types:**
 - **Named Volumes**: Docker-managed persistent storage
@@ -264,7 +372,9 @@ docker volume inspect <name>   # Volume details
 docker volume rm <name>       # Remove volume
 ```
 
-## Networking
+<a id="215-networking"></a>
+
+## 2.15 Networking
 
 Docker provides isolated networking for containers:
 
@@ -282,7 +392,9 @@ docker network inspect <name>  # Network details
 docker network connect <network> <container>  # Connect container
 ```
 
-## Container Dependencies
+<a id="216-container-dependencies"></a>
+
+## 2.16 Container Dependencies
 
 **Dependency Types:**
 - **Functional**: Service stops working without dependency
@@ -290,7 +402,9 @@ docker network connect <network> <container>  # Connect container
 
 **Example**: Sensor container operationally depends on gateway. It keeps retrying connection but remains running when gateway is down.
 
-## Troubleshooting Common Issues
+<a id="217-troubleshooting-common-issues"></a>
+
+## 2.17 Troubleshooting Common Issues
 
 **Port Conflicts:**
 ```bash
@@ -314,7 +428,9 @@ docker exec -it <container> sh    # Access running container
 docker restart <container> && docker exec -it <container> bash
 ```
 
-## Best Practices
+<a id="218-best-practices"></a>
+
+## 2.18 Best Practices
 
 **Image Building:**
 - Use multi-stage builds for smaller images
@@ -344,7 +460,7 @@ docker restart <container> && docker exec -it <container> bash
 
 <a id="kubernetes-k8s"></a>
 
-# **Kubernetes (K8s)**
+# 3. **Kubernetes (K8s)**
 
 * **Core Concepts**: Pods, Services, Deployments, Namespaces, Volumes, ConfigMaps, Secrets
 * **Commands**:
@@ -364,7 +480,7 @@ docker restart <container> && docker exec -it <container> bash
 
 <a id="kubernetes-architecture-and-overview"></a>
 
-## Kubernetes Architecture and Overview
+## 3.1 Kubernetes Architecture and Overview
 
 Kubernetes (K8s) is an open-source system for automating deployment, scaling, and management of containerized applications. It groups containers into logical units for easy management and discovery. A Kubernetes cluster consists of a control plane plus worker nodes that run containerized applications.
 
@@ -386,9 +502,11 @@ Kubernetes (K8s) is an open-source system for automating deployment, scaling, an
 
 <a id="control-plane-components"></a>
 
-## Control Plane Components
+## 3.2 Control Plane Components
 
-### API Server (kube-apiserver)
+<a id="321-api-server-kube-apiserver"></a>
+
+### 3.2.1 API Server (kube-apiserver)
 **Purpose**: Central management component that exposes Kubernetes API
 **Functions**:
 - Validates and configures API objects
@@ -397,7 +515,9 @@ Kubernetes (K8s) is an open-source system for automating deployment, scaling, an
 - Serves REST operations
 - Frontend to cluster's shared state
 
-### etcd
+<a id="322-etcd"></a>
+
+### 3.2.2 etcd
 **Purpose**: Consistent, highly-available key-value store
 **Functions**:
 - Stores all cluster data
@@ -405,7 +525,9 @@ Kubernetes (K8s) is an open-source system for automating deployment, scaling, an
 - Backup and restore capabilities
 - Distributed consensus using Raft algorithm
 
-### Scheduler (kube-scheduler)
+<a id="323-scheduler-kube-scheduler"></a>
+
+### 3.2.3 Scheduler (kube-scheduler)
 **Purpose**: Assigns pods to nodes based on resource requirements
 **Factors Considered**:
 - Resource requirements (CPU, memory)
@@ -414,7 +536,9 @@ Kubernetes (K8s) is an open-source system for automating deployment, scaling, an
 - Data locality
 - Workload interference
 
-### Controller Manager (kube-controller-manager)
+<a id="324-controller-manager-kube-controller-manager"></a>
+
+### 3.2.4 Controller Manager (kube-controller-manager)
 **Purpose**: Runs controller processes that regulate cluster state
 **Controllers Include**:
 - **Node Controller**: Monitors node health
@@ -422,7 +546,9 @@ Kubernetes (K8s) is an open-source system for automating deployment, scaling, an
 - **EndpointSlice Controller**: Manages network endpoints
 - **ServiceAccount Controller**: Creates default ServiceAccounts
 
-### Cloud Controller Manager
+<a id="325-cloud-controller-manager"></a>
+
+### 3.2.5 Cloud Controller Manager
 **Purpose**: Links cluster to cloud provider APIs
 **Functions**:
 - Node management
@@ -432,9 +558,11 @@ Kubernetes (K8s) is an open-source system for automating deployment, scaling, an
 
 <a id="worker-node-components"></a>
 
-## Worker Node Components
+## 3.3 Worker Node Components
 
-### Kubelet
+<a id="331-kubelet"></a>
+
+### 3.3.1 Kubelet
 **Purpose**: Primary node agent that communicates with API server
 **Responsibilities**:
 - Registers node with cluster
@@ -443,14 +571,18 @@ Kubernetes (K8s) is an open-source system for automating deployment, scaling, an
 - Runs container health checks
 - Reports node and pod status
 
-### Container Runtime
+<a id="332-container-runtime"></a>
+
+### 3.3.2 Container Runtime
 **Purpose**: Software responsible for running containers
 **Supported Runtimes**:
 - **containerd**: Industry-standard container runtime
 - **CRI-O**: Lightweight container runtime for Kubernetes
 - **Docker Engine**: Via dockershim (deprecated)
 
-### Kube-proxy
+<a id="333-kube-proxy"></a>
+
+### 3.3.3 Kube-proxy
 **Purpose**: Network proxy maintaining network rules on nodes
 **Functions**:
 - Implements Services concept
@@ -460,9 +592,11 @@ Kubernetes (K8s) is an open-source system for automating deployment, scaling, an
 
 <a id="core-kubernetes-objects"></a>
 
-## Core Kubernetes Objects
+## 3.4 Core Kubernetes Objects
 
-### Pods
+<a id="341-pods"></a>
+
+### 3.4.1 Pods
 Pods are the smallest deployable units in Kubernetes. A Pod is a group of one or more containers with shared storage and network resources.
 
 **Pod Characteristics**:
@@ -479,7 +613,9 @@ Pods are the smallest deployable units in Kubernetes. A Pod is a group of one or
 - **Failed**: All containers terminated, at least one failed
 - **Unknown**: Pod state cannot be determined
 
-### Deployments
+<a id="342-deployments"></a>
+
+### 3.4.2 Deployments
 **Purpose**: Manage stateless applications with declarative updates
 **Features**:
 - Rolling updates and rollbacks
@@ -494,7 +630,9 @@ Pods are the smallest deployable units in Kubernetes. A Pod is a group of one or
 - **Blue-Green**: Switch traffic between versions
 - **Canary**: Route small traffic percentage to new version
 
-### Services
+<a id="343-services"></a>
+
+### 3.4.3 Services
 **Purpose**: Expose applications running on Pods with stable network identities and load balancing
 
 **Service Types**:
@@ -504,7 +642,9 @@ Pods are the smallest deployable units in Kubernetes. A Pod is a group of one or
 - **ExternalName**: Maps service to DNS name
 - **Headless**: Direct pod access without load balancing
 
-### ReplicaSets
+<a id="344-replicasets"></a>
+
+### 3.4.4 ReplicaSets
 **Purpose**: Ensures specified number of pod replicas are running
 **Functions**:
 - Maintains desired replica count
@@ -512,7 +652,9 @@ Pods are the smallest deployable units in Kubernetes. A Pod is a group of one or
 - Scales pods up/down
 - Usually managed by Deployments
 
-### StatefulSets
+<a id="345-statefulsets"></a>
+
+### 3.4.5 StatefulSets
 **Purpose**: Manages stateful applications with stable identities
 **Features**:
 - Stable network identities
@@ -525,7 +667,9 @@ Pods are the smallest deployable units in Kubernetes. A Pod is a group of one or
 - Distributed systems (Kafka, Cassandra)
 - Applications requiring stable hostnames
 
-### DaemonSets
+<a id="346-daemonsets"></a>
+
+### 3.4.6 DaemonSets
 **Purpose**: Ensures one pod runs on each node
 **Use Cases**:
 - Log collection (Fluentd, Filebeat)
@@ -533,7 +677,9 @@ Pods are the smallest deployable units in Kubernetes. A Pod is a group of one or
 - Network plugins
 - Storage daemons
 
-### Jobs and CronJobs
+<a id="347-jobs-and-cronjobs"></a>
+
+### 3.4.7 Jobs and CronJobs
 **Jobs**: Run pods to completion for one-time tasks
 **CronJobs**: Run jobs on schedule (like cron)
 
@@ -544,9 +690,11 @@ Pods are the smallest deployable units in Kubernetes. A Pod is a group of one or
 
 <a id="configuration-management"></a>
 
-## Configuration Management
+## 3.5 Configuration Management
 
-### ConfigMaps
+<a id="351-configmaps"></a>
+
+### 3.5.1 ConfigMaps
 **Purpose**: Store non-confidential configuration data in key-value pairs
 **Usage Methods**:
 - Environment variables
@@ -563,7 +711,9 @@ data:
   debug_mode: "true"
 ```
 
-### Secrets
+<a id="352-secrets"></a>
+
+### 3.5.2 Secrets
 **Purpose**: Store sensitive information (passwords, tokens, keys)
 **Secret Types**:
 - **Opaque**: Arbitrary user-defined data (default)
@@ -579,9 +729,11 @@ data:
 
 <a id="storage-in-kubernetes"></a>
 
-## Storage in Kubernetes
+## 3.6 Storage in Kubernetes
 
-### Volumes
+<a id="361-volumes"></a>
+
+### 3.6.1 Volumes
 **Purpose**: Provide persistent storage that outlives container restarts
 **Volume Types**:
 - **emptyDir**: Temporary storage, deleted when pod removed
@@ -589,7 +741,9 @@ data:
 - **nfs**: Network File System mount
 - **persistentVolumeClaim**: Claims storage from PersistentVolume
 
-### Persistent Volumes (PV)
+<a id="362-persistent-volumes-pv"></a>
+
+### 3.6.2 Persistent Volumes (PV)
 **Purpose**: Cluster-wide storage resources provisioned by administrator
 **Properties**:
 - Independent of pod lifecycle
@@ -597,7 +751,9 @@ data:
 - Have access modes (ReadWriteOnce, ReadOnlyMany, ReadWriteMany)
 - Reclaim policies (Retain, Delete, Recycle)
 
-### Persistent Volume Claims (PVC)
+<a id="363-persistent-volume-claims-pvc"></a>
+
+### 3.6.3 Persistent Volume Claims (PVC)
 **Purpose**: Request for storage by users
 **Binding Process**:
 1. User creates PVC with specific requirements
@@ -605,27 +761,35 @@ data:
 3. PVC binds to PV
 4. Pod uses PVC to access storage
 
-### Storage Classes
+<a id="364-storage-classes"></a>
+
+### 3.6.4 Storage Classes
 **Purpose**: Define different types of storage with provisioners
 **Dynamic Provisioning**: Automatically creates PVs when PVCs are created
 
 <a id="networking-in-kubernetes"></a>
 
-## Networking in Kubernetes
+## 3.7 Networking in Kubernetes
 
-### Cluster Networking Requirements
+<a id="371-cluster-networking-requirements"></a>
+
+### 3.7.1 Cluster Networking Requirements
 - All pods can communicate without NAT
 - All nodes can communicate with all pods
 - Pod sees same IP as others see it
 
-### Network Plugins (CNI)
+<a id="372-network-plugins-cni"></a>
+
+### 3.7.2 Network Plugins (CNI)
 **Popular CNI Plugins**:
 - **Flannel**: Simple overlay network
 - **Calico**: Network policy and routing
 - **Weave**: Mesh networking
 - **Cilium**: eBPF-based networking and security
 
-### Ingress
+<a id="373-ingress"></a>
+
+### 3.7.3 Ingress
 **Purpose**: Manages external access to services, typically HTTP/HTTPS
 **Features**:
 - Load balancing
@@ -639,7 +803,9 @@ data:
 - HAProxy Ingress
 - AWS ALB Ingress Controller
 
-### Network Policies
+<a id="374-network-policies"></a>
+
+### 3.7.4 Network Policies
 **Purpose**: Define rules for pod-to-pod communication
 **Policy Types**:
 - **Ingress**: Controls incoming traffic to pods
@@ -647,9 +813,11 @@ data:
 
 <a id="namespaces-and-resource-management"></a>
 
-## Namespaces and Resource Management
+## 3.8 Namespaces and Resource Management
 
-### Namespaces
+<a id="381-namespaces"></a>
+
+### 3.8.1 Namespaces
 **Purpose**: Virtual clusters within physical cluster for resource isolation
 **Default Namespaces**:
 - **default**: Default namespace for objects
@@ -657,7 +825,9 @@ data:
 - **kube-public**: Public resources accessible to all users
 - **kube-node-lease**: Node heartbeat information
 
-### Resource Quotas
+<a id="382-resource-quotas"></a>
+
+### 3.8.2 Resource Quotas
 **Purpose**: Limit resource consumption per namespace
 **Resources Controlled**:
 - CPU and memory requests/limits
@@ -665,7 +835,9 @@ data:
 - Persistent volume claims
 - Load balancers
 
-### Limit Ranges
+<a id="383-limit-ranges"></a>
+
+### 3.8.3 Limit Ranges
 **Purpose**: Define min/max resource constraints for individual objects
 **Constraints**:
 - Default resource requests/limits
@@ -674,9 +846,11 @@ data:
 
 <a id="kubectl-command-reference"></a>
 
-## kubectl Command Reference
+## 3.9 kubectl Command Reference
 
-### Basic Commands
+<a id="391-basic-commands"></a>
+
+### 3.9.1 Basic Commands
 ```bash
 # Cluster information
 kubectl cluster-info
@@ -705,7 +879,9 @@ kubectl delete -f file.yaml
 kubectl delete deployment deployment-name
 ```
 
-### Pod Management
+<a id="392-pod-management"></a>
+
+### 3.9.2 Pod Management
 ```bash
 # Create and manage pods
 kubectl run nginx --image=nginx
@@ -726,7 +902,9 @@ kubectl cp file.txt pod-name:/tmp/
 kubectl cp pod-name:/tmp/file.txt ./file.txt
 ```
 
-### Deployment Management
+<a id="393-deployment-management"></a>
+
+### 3.9.3 Deployment Management
 ```bash
 # Create deployments
 kubectl create deployment nginx --image=nginx
@@ -742,7 +920,9 @@ kubectl rollout undo deployment/nginx
 kubectl autoscale deployment nginx --cpu-percent=50 --min=1 --max=10
 ```
 
-### Service Management
+<a id="394-service-management"></a>
+
+### 3.9.4 Service Management
 ```bash
 # Create services
 kubectl expose deployment nginx --port=80 --type=ClusterIP
@@ -754,7 +934,9 @@ kubectl get services
 kubectl get endpoints
 ```
 
-### Debugging and Troubleshooting
+<a id="395-debugging-and-troubleshooting"></a>
+
+### 3.9.5 Debugging and Troubleshooting
 ```bash
 # Resource usage
 kubectl top nodes
@@ -775,7 +957,9 @@ kubectl exec -it pod-name -- nslookup service-name
 kubectl exec -it pod-name -- wget -qO- service-name
 ```
 
-### Configuration and Context
+<a id="396-configuration-and-context"></a>
+
+### 3.9.6 Configuration and Context
 ```bash
 # Context management
 kubectl config get-contexts
@@ -790,9 +974,11 @@ kubectl get secrets
 
 <a id="yaml-manifest-structure"></a>
 
-## YAML Manifest Structure
+## 3.10 YAML Manifest Structure
 
-### Basic Pod Manifest
+<a id="3101-basic-pod-manifest"></a>
+
+### 3.10.1 Basic Pod Manifest
 ```yaml
 apiVersion: v1
 kind: Pod
@@ -815,7 +1001,9 @@ spec:
         cpu: "500m"
 ```
 
-### Deployment Manifest
+<a id="3102-deployment-manifest"></a>
+
+### 3.10.2 Deployment Manifest
 ```yaml
 apiVersion: apps/v1
 kind: Deployment
@@ -838,7 +1026,9 @@ spec:
         - containerPort: 80
 ```
 
-### Service Manifest
+<a id="3103-service-manifest"></a>
+
+### 3.10.3 Service Manifest
 ```yaml
 apiVersion: v1
 kind: Service
@@ -856,9 +1046,11 @@ spec:
 
 <a id="resource-management-and-optimization"></a>
 
-## Resource Management and Optimization
+## 3.11 Resource Management and Optimization
 
-### Resource Requests and Limits
+<a id="3111-resource-requests-and-limits"></a>
+
+### 3.11.1 Resource Requests and Limits
 **Requests**: Minimum resources guaranteed to container
 **Limits**: Maximum resources container can use
 
@@ -872,26 +1064,34 @@ resources:
     cpu: "500m"      # 0.5 CPU cores
 ```
 
-### Quality of Service (QoS) Classes
+<a id="3112-quality-of-service-qos-classes"></a>
+
+### 3.11.2 Quality of Service (QoS) Classes
 - **Guaranteed**: Requests = Limits for all containers
 - **Burstable**: At least one container has requests < limits
 - **BestEffort**: No requests or limits specified
 
-### Horizontal Pod Autoscaler (HPA)
+<a id="3113-horizontal-pod-autoscaler-hpa"></a>
+
+### 3.11.3 Horizontal Pod Autoscaler (HPA)
 **Purpose**: Automatically scale pod replicas based on metrics
 **Metrics**:
 - CPU utilization
 - Memory utilization
 - Custom metrics (queue length, request rate)
 
-### Vertical Pod Autoscaler (VPA)
+<a id="3114-vertical-pod-autoscaler-vpa"></a>
+
+### 3.11.4 Vertical Pod Autoscaler (VPA)
 **Purpose**: Automatically adjusts CPU and memory requests/limits
 **Modes**:
 - **Off**: Only provides recommendations
 - **Initial**: Sets requests on pod creation
 - **Auto**: Continuously updates requests and restarts pods
 
-### Cluster Autoscaler
+<a id="3115-cluster-autoscaler"></a>
+
+### 3.11.5 Cluster Autoscaler
 **Purpose**: Automatically adjusts cluster size based on pod resource needs
 **Functions**:
 - Adds nodes when pods can't be scheduled
@@ -899,9 +1099,11 @@ resources:
 
 <a id="security-in-kubernetes"></a>
 
-## Security in Kubernetes
+## 3.12 Security in Kubernetes
 
-### Role-Based Access Control (RBAC)
+<a id="3121-role-based-access-control-rbac"></a>
+
+### 3.12.1 Role-Based Access Control (RBAC)
 **Components**:
 - **Roles**: Define permissions within namespace
 - **ClusterRoles**: Define cluster-wide permissions
@@ -913,20 +1115,26 @@ resources:
 - Groups
 - ServiceAccounts
 
-### Service Accounts
+<a id="3122-service-accounts"></a>
+
+### 3.12.2 Service Accounts
 **Purpose**: Provide identity for processes running in pods
 **Features**:
 - Each namespace has default ServiceAccount
 - Can be bound to roles for specific permissions
 - Automatically mount tokens in pods
 
-### Pod Security Standards
+<a id="3123-pod-security-standards"></a>
+
+### 3.12.3 Pod Security Standards
 **Security Levels**:
 - **Privileged**: Unrestricted policy (most permissive)
 - **Baseline**: Minimally restrictive, prevents known privilege escalations
 - **Restricted**: Heavily restricted, follows pod hardening best practices
 
-### Network Policies
+<a id="3124-network-policies"></a>
+
+### 3.12.4 Network Policies
 **Default Behavior**: All pods can communicate with each other
 **Policy Types**:
 - **Ingress**: Controls incoming traffic
@@ -934,9 +1142,11 @@ resources:
 
 <a id="monitoring-and-logging"></a>
 
-## Monitoring and Logging
+## 3.13 Monitoring and Logging
 
-### Built-in Monitoring
+<a id="3131-built-in-monitoring"></a>
+
+### 3.13.1 Built-in Monitoring
 **Metrics Server**: Collects resource usage metrics (CPU, memory)
 **Usage**:
 ```bash
@@ -945,13 +1155,17 @@ kubectl top pods
 kubectl top pods --containers
 ```
 
-### Popular Monitoring Solutions
+<a id="3132-popular-monitoring-solutions"></a>
+
+### 3.13.2 Popular Monitoring Solutions
 - **Prometheus + Grafana**: Metrics collection and visualization
 - **ELK Stack**: Elasticsearch, Logstash, Kibana for logging
 - **Jaeger**: Distributed tracing
 - **Fluentd**: Log collection and forwarding
 
-### Health Checks
+<a id="3133-health-checks"></a>
+
+### 3.13.3 Health Checks
 **Probes**:
 - **Liveness Probe**: Restarts container if unhealthy
 - **Readiness Probe**: Removes pod from service if not ready
@@ -964,34 +1178,44 @@ kubectl top pods --containers
 
 <a id="best-practices"></a>
 
-## Best Practices
+## 3.14 Best Practices
 
-### Resource Management
+<a id="3141-resource-management"></a>
+
+### 3.14.1 Resource Management
 - Always set resource requests and limits
 - Use namespaces to organize resources
 - Implement resource quotas and limit ranges
 - Monitor resource usage regularly
 
-### Security
+<a id="3142-security"></a>
+
+### 3.14.2 Security
 - Use RBAC to control access
 - Never run containers as root
 - Regularly update images and scan for vulnerabilities
 - Use network policies to restrict communication
 - Enable audit logging
 
-### Configuration Management
+<a id="3143-configuration-management"></a>
+
+### 3.14.3 Configuration Management
 - Use ConfigMaps and Secrets for configuration
 - Avoid hardcoding values in manifests
 - Version control all manifests
 - Use Helm or Kustomize for template management
 
-### High Availability
+<a id="3144-high-availability"></a>
+
+### 3.14.4 High Availability
 - Run multiple replicas of critical applications
 - Spread pods across multiple nodes using anti-affinity
 - Use liveness and readiness probes
 - Implement proper backup and disaster recovery
 
-### Development Workflow
+<a id="3145-development-workflow"></a>
+
+### 3.14.5 Development Workflow
 - Use namespaces to separate environments
 - Implement CI/CD pipelines for deployments
 - Use GitOps practices for configuration management
@@ -999,9 +1223,11 @@ kubectl top pods --containers
 
 <a id="common-troubleshooting-scenarios"></a>
 
-## Common Troubleshooting Scenarios
+## 3.15 Common Troubleshooting Scenarios
 
-### Pod Issues
+<a id="3151-pod-issues"></a>
+
+### 3.15.1 Pod Issues
 ```bash
 # Pod stuck in Pending
 kubectl describe pod pod-name  # Check events
@@ -1016,7 +1242,9 @@ kubectl get endpoints service-name  # Check if pod is in endpoints
 kubectl describe service service-name  # Verify selector matches
 ```
 
-### Resource Issues
+<a id="3152-resource-issues"></a>
+
+### 3.15.2 Resource Issues
 ```bash
 # Node resource pressure
 kubectl describe node node-name
@@ -1027,7 +1255,9 @@ kubectl get events | grep Evicted
 kubectl describe pod evicted-pod-name
 ```
 
-### Network Issues
+<a id="3153-network-issues"></a>
+
+### 3.15.3 Network Issues
 ```bash
 # Service discovery problems
 kubectl exec -it pod-name -- nslookup service-name
@@ -1038,7 +1268,9 @@ kubectl run test-pod --image=busybox -it --rm -- /bin/sh
 # Inside pod: wget -qO- service-name:port
 ```
 
-### Storage Issues
+<a id="3154-storage-issues"></a>
+
+### 3.15.4 Storage Issues
 ```bash
 # PVC binding problems
 kubectl describe pvc pvc-name
@@ -1052,16 +1284,20 @@ kubectl exec -it pod-name -- ls -la /mount/path
 
 <a id="advanced-topics"></a>
 
-## Advanced Topics
+## 3.16 Advanced Topics
 
-### Custom Resource Definitions (CRDs)
+<a id="3161-custom-resource-definitions-crds"></a>
+
+### 3.16.1 Custom Resource Definitions (CRDs)
 **Purpose**: Extend Kubernetes API with custom resources
 **Components**:
 - CRD: Defines new resource type
 - Custom Controller: Manages custom resource lifecycle
 - Operator: Combines CRDs with controllers for application management
 
-### Operators
+<a id="3162-operators"></a>
+
+### 3.16.2 Operators
 **Purpose**: Automate application lifecycle management
 **Popular Operators**:
 - PostgreSQL Operator
@@ -1069,7 +1305,9 @@ kubectl exec -it pod-name -- ls -la /mount/path
 - Prometheus Operator
 - Istio Operator
 
-### Service Mesh
+<a id="3163-service-mesh"></a>
+
+### 3.16.3 Service Mesh
 **Purpose**: Manage service-to-service communication
 **Features**:
 - Traffic management
@@ -1083,7 +1321,9 @@ kubectl exec -it pod-name -- ls -la /mount/path
 - Consul Connect
 - AWS App Mesh
 
-### Multi-cluster Management
+<a id="3164-multi-cluster-management"></a>
+
+### 3.16.4 Multi-cluster Management
 **Approaches**:
 - Cluster federation
 - Multi-cluster services

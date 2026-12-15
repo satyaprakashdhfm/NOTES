@@ -2,10 +2,18 @@
 
 ## Index
 
-1. [INDEX](#index)
-2. [Data Regularization Techniques in Deep Learning](#data-regularization-techniques-in-deep-learning)
-3. [Vanishing Gradient Problem](#vanishing-gradient-problem)
-4. [Hyperparameter Tuning Process](#hyperparameter-tuning-process)
+- [1. Data Regularization Techniques in Deep Learning](#data-regularization-techniques-in-deep-learning)
+- [2. Vanishing Gradient Problem](#vanishing-gradient-problem)
+  - [2.1 Why Vanishing Gradient Happens Mathematically](#21-why-vanishing-gradient-happens-mathematically)
+  - [2.2 Methods to Solve Vanishing Gradient Problem](#22-methods-to-solve-vanishing-gradient-problem)
+  - [2.3 Summary of ResNet and Vanishing Gradient Problem](#23-summary-of-resnet-and-vanishing-gradient-problem)
+- [3. Hyperparameter Tuning Process](#hyperparameter-tuning-process)
+  - [3.1 Importance of Hyperparameters](#31-importance-of-hyperparameters)
+  - [3.2 Choosing the Right Hyperparameters](#32-choosing-the-right-hyperparameters)
+  - [3.3 Tuning Methods](#33-tuning-methods)
+  - [3.4 Conclusion](#34-conclusion)
+
+---
 
 <a id="index"></a>
 
@@ -18,7 +26,7 @@
 
 <a id="data-regularization-techniques-in-deep-learning"></a>
 
-## **Data Regularization Techniques in Deep Learning**
+# 1. **Data Regularization Techniques in Deep Learning**
 
 Data regularization techniques are essential in deep learning to prevent overfitting and improve the generalization of models. Here are some common regularization techniques:
 
@@ -82,16 +90,15 @@ Data regularization techniques play a critical role in enhancing the generalizat
 
 ---
 
----
----
-
 <a id="vanishing-gradient-problem"></a>
 
-### Vanishing Gradient Problem
+# 2. Vanishing Gradient Problem
 
 The vanishing gradient problem occurs in deep neural networks when gradients of the loss function diminish exponentially as they are propagated backward through each layer during training. This results in very small weight updates for the earlier layers, leading to slow learning or even stagnation.
 
-### Why Vanishing Gradient Happens Mathematically
+<a id="21-why-vanishing-gradient-happens-mathematically"></a>
+
+## 2.1 Why Vanishing Gradient Happens Mathematically
 
 1. **Chain Rule of Backpropagation**:
    - The gradient of the loss function \( J \) with respect to the weights \( W \) in a deep network is calculated using the chain rule:
@@ -115,7 +122,9 @@ The vanishing gradient problem occurs in deep neural networks when gradients of 
 3. **Weight Initialization**:
    - Poor weight initialization can exacerbate the vanishing gradient problem. If weights are initialized too small, the activations can remain in the saturating regions of the activation functions, leading to negligible gradients.
 
-### Methods to Solve Vanishing Gradient Problem
+<a id="22-methods-to-solve-vanishing-gradient-problem"></a>
+
+## 2.2 Methods to Solve Vanishing Gradient Problem
 
 1. **ReLU Activation Function**:
    - Using ReLU (Rectified Linear Unit) and its variants (e.g., Leaky ReLU) avoids saturation:
@@ -139,22 +148,23 @@ The vanishing gradient problem occurs in deep neural networks when gradients of 
 6. **Using Shorter Networks**:
    - In cases where deep networks are unnecessary, using shallower architectures can reduce the risk of vanishing gradients.
 
-### Summary of ResNet and Vanishing Gradient Problem
+<a id="23-summary-of-resnet-and-vanishing-gradient-problem"></a>
+
+## 2.3 Summary of ResNet and Vanishing Gradient Problem
 
 The ResNet architecture mitigates the vanishing gradient problem by incorporating skip connections that allow gradients to flow more effectively through the network. In the forward propagation of a ResNet block, the output is given by \( y = F(x) + x \), where \( F(x) \) is the learned residual mapping and \( x \) is the original input. During backpropagation, the gradients can flow through both the learned mapping and the identity mapping, ensuring that the gradient \( \frac{\partial J}{\partial x} \) is a sum of contributions from both paths. This structural change enables more robust learning and addresses the challenges associated with very deep networks.
 
 ---
 
----
----
-
 <a id="hyperparameter-tuning-process"></a>
 
-### Hyperparameter Tuning Process
+# 3. Hyperparameter Tuning Process
 
 Hyperparameter tuning is a critical step in optimizing machine learning models. Here’s a structured approach to tuning hyperparameters effectively.
 
-#### Importance of Hyperparameters
+<a id="31-importance-of-hyperparameters"></a>
+
+## 3.1 Importance of Hyperparameters
 According to Andrew Ng, the following hyperparameters are crucial for model performance:
 
 1. **Learning Rate**: Controls how much to change the model in response to the estimated error each time the model weights are updated.
@@ -167,11 +177,15 @@ According to Andrew Ng, the following hyperparameters are crucial for model perf
 8. **Activation Functions**: Functions used to introduce non-linearity into the model.
 9. **Adam Beta1 & Beta2**: Parameters for the Adam optimizer that control the exponential decay rates for the moment estimates.
 
-#### Choosing the Right Hyperparameters
+<a id="32-choosing-the-right-hyperparameters"></a>
+
+## 3.2 Choosing the Right Hyperparameters
 - The importance of each hyperparameter depends on the specific problem and dataset.
 - It can be challenging to determine which hyperparameter is the most significant without experimentation.
 
-#### Tuning Methods
+<a id="33-tuning-methods"></a>
+
+## 3.3 Tuning Methods
 1. **Grid Search**:
    - Sample a grid with \( N \) hyperparameter settings.
    - Try all combinations of settings on your problem.
@@ -192,5 +206,7 @@ According to Andrew Ng, the following hyperparameters are crucial for model perf
      - **Hyperopt**
      - **Ray Tune**
 
-#### Conclusion
+<a id="34-conclusion"></a>
+
+## 3.4 Conclusion
 Hyperparameter tuning is an essential part of building effective machine learning models. By following structured methods like grid search, random search, and coarse to fine sampling, you can systematically explore hyperparameter combinations to optimize your model's performance.

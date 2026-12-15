@@ -4,18 +4,61 @@
 
 ## Index
 
-1. [RAG & Agentic AI Knowledge Base](#rag-agentic-ai-knowledge-base)
-   - [1. Knowledge Base Fundamentals](#1-knowledge-base-fundamentals)
-   - [2. RAG Comparison](#2-rag-comparison)
-   - [3. Chunking](#3-chunking)
-   - [4. Embeddings & Indexing](#4-embeddings-indexing)
-   - [5. Retrieval](#5-retrieval)
-   - [6. Evaluation](#6-evaluation)
-   - [7. Human-in-the-Loop (HITL)](#7-human-in-the-loop-hitl)
-   - [8. LangGraph Integration](#8-langgraph-integration)
-   - [9. Knowledge Base Architecture](#9-knowledge-base-architecture)
-   - [10. Knowledge Graphs](#10-knowledge-graphs)
-   - [Key Principles](#key-principles)
+- [1. Knowledge Base Fundamentals](#1-knowledge-base-fundamentals)
+  - [1.1 Purpose](#11-purpose)
+  - [1.2 Types of Knowledge Bases](#12-types-of-knowledge-bases)
+  - [1.3 Evolution Path](#13-evolution-path)
+- [2. RAG Comparison](#2-rag-comparison)
+  - [2.1 Traditional RAG vs Agentic RAG](#21-traditional-rag-vs-agentic-rag)
+  - [2.2 Traditional RAG Pipeline (5 Stages)](#22-traditional-rag-pipeline-5-stages)
+  - [2.3 Traditional RAG Limitations](#23-traditional-rag-limitations)
+  - [2.4 Agentic RAG Workflow (6 Stages)](#24-agentic-rag-workflow-6-stages)
+  - [2.5 Agentic RAG Features](#25-agentic-rag-features)
+  - [2.6 Agentic RAG Types](#26-agentic-rag-types)
+- [3. Chunking](#3-chunking)
+  - [3.1 Strategies](#31-strategies)
+  - [3.2 Agent-Aware Chunking](#32-agent-aware-chunking)
+  - [3.3 Size Guidelines](#33-size-guidelines)
+  - [3.4 Code Example](#34-code-example)
+- [4. Embeddings & Indexing](#4-embeddings-indexing)
+  - [4.1 Embedding Models](#41-embedding-models)
+  - [4.2 Vector Databases](#42-vector-databases)
+  - [4.3 Storage Strategy](#43-storage-strategy)
+- [5. Retrieval](#5-retrieval)
+  - [5.1 Retrieval Methods](#51-retrieval-methods)
+  - [5.2 Retrieval Parameters](#52-retrieval-parameters)
+  - [5.3 Advanced Retrieval Techniques](#53-advanced-retrieval-techniques)
+  - [5.4 Retrieval Patterns](#54-retrieval-patterns)
+  - [5.5 Intelligent Techniques](#55-intelligent-techniques)
+  - [5.6 Retrieval Policies per Persona](#56-retrieval-policies-per-persona)
+  - [5.7 Multi-Hop Code Example](#57-multi-hop-code-example)
+- [6. Evaluation](#6-evaluation)
+  - [6.1 Retrieval Evaluation Metrics](#61-retrieval-evaluation-metrics)
+  - [6.2 Generation Evaluation Metrics](#62-generation-evaluation-metrics)
+  - [6.3 RAGAS Metrics](#63-ragas-metrics)
+  - [6.4 Combined Metrics](#64-combined-metrics)
+  - [6.5 Domain-Specific Considerations](#65-domain-specific-considerations)
+- [7. Human-in-the-Loop (HITL)](#7-human-in-the-loop-hitl)
+  - [7.1 When Required](#71-when-required)
+  - [7.2 Intervention Points](#72-intervention-points)
+  - [7.3 Design Patterns](#73-design-patterns)
+- [8. LangGraph Integration](#8-langgraph-integration)
+  - [8.1 KB as LangGraph Node](#81-kb-as-langgraph-node)
+  - [8.2 Interrupt Mechanism](#82-interrupt-mechanism)
+  - [8.3 Resume with Command](#83-resume-with-command)
+  - [8.4 Complete Workflow Example](#84-complete-workflow-example)
+- [9. Knowledge Base Architecture](#9-knowledge-base-architecture)
+  - [9.1 Six Layers](#91-six-layers)
+  - [9.2 Operational Metadata](#92-operational-metadata)
+  - [9.3 Five Knowledge Types](#93-five-knowledge-types)
+- [10. Knowledge Graphs](#10-knowledge-graphs)
+  - [10.1 Why Needed](#101-why-needed)
+  - [10.2 Relationship Types](#102-relationship-types)
+  - [10.3 Hybrid Architecture](#103-hybrid-architecture)
+  - [10.4 Use Cases](#104-use-cases)
+- [11. Key Principles](#key-principles)
+
+---
 
 <a id="rag-agentic-ai-knowledge-base"></a>
 
@@ -23,14 +66,18 @@
 
 <a id="1-knowledge-base-fundamentals"></a>
 
-## 1. Knowledge Base Fundamentals
+# 1. Knowledge Base Fundamentals
 
-### 1.1 Purpose
+<a id="11-purpose"></a>
+
+## 1.1 Purpose
 - Stores structured + unstructured data for AI reasoning
 - Reduces hallucinations by grounding responses in verified facts
 - Enables retrieval + generation hybrid systems
 
-### 1.2 Types of Knowledge Bases
+<a id="12-types-of-knowledge-bases"></a>
+
+## 1.2 Types of Knowledge Bases
 
 | Type | Audience | Content | Purpose |
 |------|----------|---------|---------|
@@ -41,7 +88,9 @@
 | **Unstructured** | Any | Free-form articles, notes | Evolving content, search-dependent |
 | **AI-Powered** | Any | Any format + ML/NLP | Instant answers, suggestions, continuous learning |
 
-### 1.3 Evolution Path
+<a id="13-evolution-path"></a>
+
+## 1.3 Evolution Path
 1. **Traditional DB**: Structured queries, no semantic understanding
 2. **Search Engines**: Keyword matching, no context awareness
 3. **RAG**: Reactive retrieval + LLM generation
@@ -51,9 +100,11 @@
 
 <a id="2-rag-comparison"></a>
 
-## 2. RAG Comparison
+# 2. RAG Comparison
 
-### 2.1 Traditional RAG vs Agentic RAG
+<a id="21-traditional-rag-vs-agentic-rag"></a>
+
+## 2.1 Traditional RAG vs Agentic RAG
 
 | Aspect | Traditional RAG | Agentic RAG |
 |--------|----------------|-------------|
@@ -65,21 +116,27 @@
 | **Tools** | None | APIs, calculators, external systems |
 | **Self-Correction** | No | Self-reflection, quality evaluation |
 
-### 2.2 Traditional RAG Pipeline (5 Stages)
+<a id="22-traditional-rag-pipeline-5-stages"></a>
+
+## 2.2 Traditional RAG Pipeline (5 Stages)
 1. **Ingest**: Load documents (PDFs, APIs, databases)
 2. **Chunk**: Split into 500-1500 token segments
 3. **Embed**: Text → numerical vectors (e.g., 1536D)
 4. **Store**: Vector database (Pinecone, ChromaDB, FAISS)
 5. **Generate**: Query + retrieved context → LLM answer
 
-### 2.3 Traditional RAG Limitations
+<a id="23-traditional-rag-limitations"></a>
+
+## 2.3 Traditional RAG Limitations
 - **Equal weighting**: All sources treated uniformly
 - **Similarity ≠ Relevance**: Top-K assumes closeness = importance
 - **Static queries**: Single pass, no refinement
 - **Reactive only**: Retrieves when prompted, not proactive
 - **No reasoning**: Cannot plan or make decisions
 
-### 2.4 Agentic RAG Workflow (6 Stages)
+<a id="24-agentic-rag-workflow-6-stages"></a>
+
+## 2.4 Agentic RAG Workflow (6 Stages)
 1. **Submit**: User query → Orchestrator
 2. **Retrieve**: KB + external storage + APIs
 3. **Process**: Specialized agents (refinement, ranking, tools)
@@ -87,14 +144,18 @@
 5. **Iterate**: Re-retrieve if quality insufficient
 6. **Deliver**: Final answer to user
 
-### 2.5 Agentic RAG Features
+<a id="25-agentic-rag-features"></a>
+
+## 2.5 Agentic RAG Features
 - **Query Rewriting**: Agent reformulates for precision
 - **Multi-Hop**: Sequential retrieval across sources
 - **Recursive**: Revisits retrieval when gaps found
 - **Tool Integration**: APIs, calculators, external systems
 - **Self-Reflection**: Evaluates own outputs, self-corrects
 
-### 2.6 Agentic RAG Types
+<a id="26-agentic-rag-types"></a>
+
+## 2.6 Agentic RAG Types
 
 | Type | Mechanism | Use Case |
 |------|-----------|----------|
@@ -110,9 +171,11 @@
 
 <a id="3-chunking"></a>
 
-## 3. Chunking
+# 3. Chunking
 
-### 3.1 Strategies
+<a id="31-strategies"></a>
+
+## 3.1 Strategies
 
 | Strategy | Method | Best For |
 |----------|--------|----------|
@@ -122,7 +185,9 @@
 | **Document-Based** | Structural markers (headings) | Technical docs |
 | **Agent-Aware** | Persona-specific granularity | Multi-agent systems |
 
-### 3.2 Agent-Aware Chunking
+<a id="32-agent-aware-chunking"></a>
+
+## 3.2 Agent-Aware Chunking
 - **Planner**: 1500 tokens (high-level overviews)
 - **Developer**: 800 tokens (detailed implementations)
 - **Executive**: 300 tokens (concise summaries)
@@ -136,13 +201,17 @@
 }
 ```
 
-### 3.3 Size Guidelines
+<a id="33-size-guidelines"></a>
+
+## 3.3 Size Guidelines
 - **FAQs**: 200-400 tokens
 - **Reports**: 800-1200 tokens
 - **Overlap**: 10-20% for continuity
 - **Limit**: Stay below model max (e.g., 8000 → use 1500)
 
-### 3.4 Code Example
+<a id="34-code-example"></a>
+
+## 3.4 Code Example
 
 ```python
 def agent_aware_chunks(text, category, persona):
@@ -179,9 +248,11 @@ def agent_aware_chunks(text, category, persona):
 
 <a id="4-embeddings-indexing"></a>
 
-## 4. Embeddings & Indexing
+# 4. Embeddings & Indexing
 
-### 4.1 Embedding Models
+<a id="41-embedding-models"></a>
+
+## 4.1 Embedding Models
 
 | Model | Dimensions | Max Tokens | Use Case |
 |-------|-----------|------------|----------|
@@ -189,7 +260,9 @@ def agent_aware_chunks(text, category, persona):
 | **text-embedding-3-large** | 3072 | 8191 | Higher accuracy |
 | **Cohere multilingual** | 1024 | 4096 | Cross-language |
 
-### 4.2 Vector Databases
+<a id="42-vector-databases"></a>
+
+## 4.2 Vector Databases
 
 | Database | Type | Best For |
 |----------|------|----------|
@@ -197,7 +270,9 @@ def agent_aware_chunks(text, category, persona):
 | **ChromaDB** | Lightweight | Prototyping |
 | **FAISS** | Library | Custom implementations |
 
-### 4.3 Storage Strategy
+<a id="43-storage-strategy"></a>
+
+## 4.3 Storage Strategy
 
 **Single Store + Filters**: Same domain, different personas
 ```python
@@ -227,9 +302,11 @@ for text, category, persona in sources:
 
 <a id="5-retrieval"></a>
 
-## 5. Retrieval
+# 5. Retrieval
 
-### 5.1 Retrieval Methods
+<a id="51-retrieval-methods"></a>
+
+## 5.1 Retrieval Methods
 
 **Similarity Search**: Cosine similarity, Euclidean distance
 - Good for semantic understanding
@@ -247,12 +324,16 @@ score = 0.65 × vector_score + 0.35 × keyword_score
 λ × Similarity(q, doc) - (1-λ) × max Similarity(doc, selected)
 ```
 
-### 5.2 Retrieval Parameters
+<a id="52-retrieval-parameters"></a>
+
+## 5.2 Retrieval Parameters
 - **top_k**: Planner=3-5, Developer=5-8, Researcher=10-20
 - **score_threshold**: High precision=0.75-0.85, Balanced=0.65-0.75
 - **fetch_k**: 2-4× top_k for re-ranking
 
-### 5.3 Advanced Retrieval Techniques
+<a id="53-advanced-retrieval-techniques"></a>
+
+## 5.3 Advanced Retrieval Techniques
 
 **Query Rewriting**
 ```
@@ -281,12 +362,16 @@ Retrieval 3: Foreign income taxation
 Final: Complete calculation
 ```
 
-### 5.4 Retrieval Patterns
+<a id="54-retrieval-patterns"></a>
+
+## 5.4 Retrieval Patterns
 - **As-Tool**: On-demand when confidence < threshold
 - **As-Step**: Mandatory at workflow stage (compliance)
 - **As-Decision**: Agent decides based on meta-reasoning
 
-### 5.5 Intelligent Techniques
+<a id="55-intelligent-techniques"></a>
+
+## 5.5 Intelligent Techniques
 
 **Self-Query**: Natural language → Structured query
 ```sql
@@ -305,7 +390,9 @@ Turn 3: domain='AI', topic='RL', year>=2024
 - Compliance: Legal docs only, high confidence, citations required
 - Developer: Technical specs, code examples, medium-high confidence
 
-### 5.6 Retrieval Policies per Persona
+<a id="56-retrieval-policies-per-persona"></a>
+
+## 5.6 Retrieval Policies per Persona
 ```python
 {
   "planner": {"top_k": 3, "type": "conceptual", "confidence": "medium"},
@@ -314,7 +401,9 @@ Turn 3: domain='AI', topic='RL', year>=2024
 }
 ```
 
-### 5.7 Multi-Hop Code Example
+<a id="57-multi-hop-code-example"></a>
+
+## 5.7 Multi-Hop Code Example
 
 ```python
 def retrieve(query, hop):
@@ -343,9 +432,11 @@ def retrieve(query, hop):
 
 <a id="6-evaluation"></a>
 
-## 6. Evaluation
+# 6. Evaluation
 
-### 6.1 Retrieval Evaluation Metrics
+<a id="61-retrieval-evaluation-metrics"></a>
+
+## 6.1 Retrieval Evaluation Metrics
 
 | Metric | Formula | Target | Meaning |
 |--------|---------|--------|---------|
@@ -367,7 +458,9 @@ def retrieve(query, hop):
 - IDCG = Σ (2^rel_i - 1) / log₂(i + 1) [ideal ranking]
 - rel_i = Relevance score of item at position i
 
-### 6.2 Generation Evaluation Metrics
+<a id="62-generation-evaluation-metrics"></a>
+
+## 6.2 Generation Evaluation Metrics
 
 **BLEU (Bilingual Evaluation Understudy)**
 - Compares n-grams between generated and reference text
@@ -453,7 +546,9 @@ def retrieve(query, hop):
   
 - Goes beyond syntax to understand relationships
 
-### 6.3 RAGAS Metrics
+<a id="63-ragas-metrics"></a>
+
+## 6.3 RAGAS Metrics
 
 | Metric | Measurement | Target | Code Syntax |
 |--------|-------------|--------|-------------|
@@ -496,13 +591,17 @@ print(f"Context Precision: {result['context_precision']}")
 print(f"Faithfulness: {result['faithfulness']}")
 ```
 
-### 6.4 Combined Metrics
+<a id="64-combined-metrics"></a>
+
+## 6.4 Combined Metrics
 - **Context Precision**: Relevance of retrieved documents to query
 - **Context Recall**: Extent relevant information is captured
 - **Faithfulness**: Accuracy of response vs retrieved documents
 - **Response Relevancy**: Relevance of response to original query
 
-### 6.5 Domain-Specific Considerations
+<a id="65-domain-specific-considerations"></a>
+
+## 6.5 Domain-Specific Considerations
 - **Medical RAG**: Factual accuracy, patient safety metrics
 - **Legal RAG**: Citation accuracy, precedent relevance
 - **Financial RAG**: Regulatory compliance, numerical accuracy
@@ -512,20 +611,26 @@ print(f"Faithfulness: {result['faithfulness']}")
 
 <a id="7-human-in-the-loop-hitl"></a>
 
-## 7. Human-in-the-Loop (HITL)
+# 7. Human-in-the-Loop (HITL)
 
-### 7.1 When Required
+<a id="71-when-required"></a>
+
+## 7.1 When Required
 - High stakes (medical, financial, legal)
 - Low AI confidence (<0.7)
 - Ethical sensitivity
 - Regulatory compliance
 
-### 7.2 Intervention Points
+<a id="72-intervention-points"></a>
+
+## 7.2 Intervention Points
 - **Planning**: Validate AI plan before execution
 - **Execution**: Approve high-risk actions in real-time
 - **Validation**: Audit outputs for correctness
 
-### 7.3 Design Patterns
+<a id="73-design-patterns"></a>
+
+## 7.3 Design Patterns
 
 **Approval Gate**: Mandatory human approval
 ```python
@@ -557,9 +662,11 @@ if confidence < 0.7 or ethics_flag:
 
 <a id="8-langgraph-integration"></a>
 
-## 8. LangGraph Integration
+# 8. LangGraph Integration
 
-### 8.1 KB as LangGraph Node
+<a id="81-kb-as-langgraph-node"></a>
+
+## 8.1 KB as LangGraph Node
 ```
 START → Planner → KB_Node → Reasoner → END
                      ↑
@@ -572,7 +679,9 @@ START → Planner → KB_Node → Reasoner → END
 - Attaches results + metadata to state
 - Routes to next node
 
-### 8.2 Interrupt Mechanism
+<a id="82-interrupt-mechanism"></a>
+
+## 8.2 Interrupt Mechanism
 
 **Check for Interrupt**:
 ```python
@@ -598,7 +707,9 @@ def review_node(state):
     return state
 ```
 
-### 8.3 Resume with Command
+<a id="83-resume-with-command"></a>
+
+## 8.3 Resume with Command
 
 **Binary Approval**:
 ```python
@@ -632,7 +743,9 @@ result = app.invoke(
 )
 ```
 
-### 8.4 Complete Workflow Example
+<a id="84-complete-workflow-example"></a>
+
+## 8.4 Complete Workflow Example
 
 ```python
 from langgraph.graph import StateGraph
@@ -719,9 +832,11 @@ print(f"Final Answer: {result['answer']}")
 
 <a id="9-knowledge-base-architecture"></a>
 
-## 9. Knowledge Base Architecture
+# 9. Knowledge Base Architecture
 
-### 9.1 Six Layers
+<a id="91-six-layers"></a>
+
+## 9.1 Six Layers
 1. **Data Sources**: Documents, APIs, graphs, logs
 2. **Ingestion**: Agent-aware chunking + metadata + embeddings
 3. **Storage**: Vector DBs + hybrid indexes + graph DBs
@@ -729,7 +844,9 @@ print(f"Final Answer: {result['answer']}")
 5. **Reasoning**: Goal-driven + planning + LangGraph integration
 6. **Feedback**: Episodic memory + policy updates + learning
 
-### 9.2 Operational Metadata
+<a id="92-operational-metadata"></a>
+
+## 9.2 Operational Metadata
 ```json
 {
   "agent_role": ["architect", "planner"],
@@ -741,7 +858,9 @@ print(f"Final Answer: {result['answer']}")
 }
 ```
 
-### 9.3 Five Knowledge Types
+<a id="93-five-knowledge-types"></a>
+
+## 9.3 Five Knowledge Types
 
 | Type | Content | Enables |
 |------|---------|---------|
@@ -755,20 +874,26 @@ print(f"Final Answer: {result['answer']}")
 
 <a id="10-knowledge-graphs"></a>
 
-## 10. Knowledge Graphs
+# 10. Knowledge Graphs
 
-### 10.1 Why Needed
+<a id="101-why-needed"></a>
+
+## 10.1 Why Needed
 - **Vector DB limits**: No explicit relationships, cannot verify reasoning chains
 - **Graph enables**: Causality (A→B), hierarchy (is-a), dependencies (requires)
 
-### 10.2 Relationship Types
+<a id="102-relationship-types"></a>
+
+## 10.2 Relationship Types
 - **is-a**: Dog is-a Animal
 - **part-of**: Wheel part-of Car
 - **interacts-with**: Drug-A interacts-with Drug-B
 - **causes**: Virus causes Disease
 - **requires**: Feature-X requires Module-Y
 
-### 10.3 Hybrid Architecture
+<a id="103-hybrid-architecture"></a>
+
+## 10.3 Hybrid Architecture
 ```
 Query → Vector Search → Extract Entities → Graph Traversal → Synthesize
 ```
@@ -779,7 +904,9 @@ Query → Vector Search → Extract Entities → Graph Traversal → Synthesize
 - Multi-hop reasoning
 - Explainable reasoning paths
 
-### 10.4 Use Cases
+<a id="104-use-cases"></a>
+
+## 10.4 Use Cases
 
 **Root Cause (IT)**:
 ```
@@ -808,7 +935,7 @@ Recommendation: Alternative treatment
 
 <a id="key-principles"></a>
 
-## Key Principles
+# 11. Key Principles
 
 1. **KB Classification**: Choose type (internal/external/hybrid/structured/unstructured/AI-powered) based on audience and content
 2. **Chunking**: Align with persona needs, not arbitrary size

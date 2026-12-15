@@ -2,15 +2,23 @@
 
 ## Index
 
-1. [MapReduce Engine (old Hadoop style)](#mapreduce-engine-old-hadoop-style)
-2. [Spark Engine](#spark-engine)
-3. [Apache Spark Quick Notes (All APIs)](#apache-spark-quick-notes-all-apis)
-4. [Spark RDD](#spark-rdd)
-5. [spark DataFrames](#spark-dataframes)
+- [1. MapReduce Engine (old Hadoop style)](#mapreduce-engine-old-hadoop-style)
+- [2. Spark Engine](#spark-engine)
+- [3. Apache Spark Quick Notes (All APIs)](#apache-spark-quick-notes-all-apis)
+  - [3.1 RDD (Low-level API)](#31-rdd-low-level-api)
+  - [3.2 DataFrame (High-level API)](#32-dataframe-high-level-api)
+  - [3.3 Spark SQL](#33-spark-sql)
+  - [3.4 Structured Streaming](#34-structured-streaming)
+  - [3.5 MLlib (Machine Learning)](#35-mllib-machine-learning)
+  - [3.6 GraphX (Graphs in Spark — Scala/Java)](#36-graphx-graphs-in-spark-scalajava)
+- [4. - Spark RDD](#spark-rdd)
+- [5. - spark DataFrames](#spark-dataframes)
+
+---
 
 <a id="mapreduce-engine-old-hadoop-style"></a>
 
-# MapReduce Engine (old Hadoop style)
+# 1. MapReduce Engine (old Hadoop style)
 
 - Batch-oriented, disk-heavy (each step writes to HDFS).
 
@@ -22,7 +30,7 @@
 
 <a id="spark-engine"></a>
 
-# Spark Engine :
+# 2. Spark Engine :
 
 <img src="/workspaces/ML--DL--NOTES/assets/image.png" alt="Alt Text" width="500"/>
 
@@ -46,9 +54,11 @@ Here’s the **small, precise, all-in-one** version:
 
 <a id="apache-spark-quick-notes-all-apis"></a>
 
-## **Apache Spark Quick Notes (All APIs)**
+# 3. **Apache Spark Quick Notes (All APIs)**
 
-### **1. RDD (Low-level API)**
+<a id="31-rdd-low-level-api"></a>
+
+## 3.1 **RDD (Low-level API)**
 
 * Immutable, distributed collections.
 * **Create:** `sc.parallelize(list)`, `sc.textFile("path")`
@@ -59,7 +69,9 @@ Here’s the **small, precise, all-in-one** version:
 
 ---
 
-### **2. DataFrame (High-level API)**
+<a id="32-dataframe-high-level-api"></a>
+
+## 3.2 **DataFrame (High-level API)**
 
 * Tabular data with named columns.
 * **Create:** `spark.read.csv("file")`, `spark.createDataFrame(data)`
@@ -70,7 +82,9 @@ Here’s the **small, precise, all-in-one** version:
 
 ---
 
-### **3. Spark SQL**
+<a id="33-spark-sql"></a>
+
+## 3.3 **Spark SQL**
 
 * Run SQL queries directly:
 
@@ -82,7 +96,9 @@ spark.sql("SELECT col1, COUNT(*) FROM table GROUP BY col1")
 
 ---
 
-### **4. Structured Streaming**
+<a id="34-structured-streaming"></a>
+
+## 3.4 **Structured Streaming**
 
 * Real-time processing using DataFrames.
 * **Source:** `.readStream.format("kafka")`, `.readStream.text("dir")`
@@ -91,7 +107,9 @@ spark.sql("SELECT col1, COUNT(*) FROM table GROUP BY col1")
 
 ---
 
-### **5. MLlib (Machine Learning)**
+<a id="35-mllib-machine-learning"></a>
+
+## 3.5 **MLlib (Machine Learning)**
 
 * Algorithms: classification, regression, clustering, recommendation.
 * **Pipeline:**
@@ -109,7 +127,9 @@ model = lr.fit(df)
 
 ---
 
-### **6. GraphX (Graphs in Spark — Scala/Java)**
+<a id="36-graphx-graphs-in-spark-scalajava"></a>
+
+## 3.6 **GraphX (Graphs in Spark — Scala/Java)**
 
 * Graph processing library.
 * Vertices + Edges RDDs.
@@ -135,13 +155,12 @@ model = lr.fit(df)
 | **Ease of Use**    | Complex Scala/Python code                                                                    | API methods (select, filter, groupBy)          | SQL syntax                                   |
 | **Performance**    | Slowest (no query optimization)                                                              | Optimized by Catalyst                          | Optimized + integrated with DataFrame engine |
 | **Industry Usage** | Complex data preprocessing in ML pipelines (e.g., parsing raw logs, custom graph algorithms) | ETL jobs, feature engineering, batch analytics | BI dashboards, reporting, ad-hoc analytics   |
- 
 
 ---
 
 <a id="spark-rdd"></a>
 
-## - Spark RDD:
+# 4. - Spark RDD:
 - rdd reading and writing a file
 - deploying code to cluster:
     - Create RDD locally with `.master("local[*]")` and `spark.sparkContext.parallelize(data)`.
@@ -164,6 +183,6 @@ model = lr.fit(df)
 
 <a id="spark-dataframes"></a>
 
-## - spark DataFrames:
+# 5. - spark DataFrames:
 - creating dataframes seamlessly and form rdd
 - reading and writing avro data , xml data...default parquet format

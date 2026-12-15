@@ -2,46 +2,90 @@
 
 ## Index
 
-1. [Big Data Ecosystem - Complete Guide](#big-data-ecosystem-complete-guide)
-   - [Section 1: Foundation Concepts](#section-1-foundation-concepts)
-2. [section 2: Key Technology Evolution Summary](#section-2-key-technology-evolution-summary)
-3. [Section 3: Processing Engines](#section-3-processing-engines)
-4. [Section 4: Distributed Storage](#section-4-distributed-storage)
-5. [Section 5: Resource Managers](#section-5-resource-managers)
-6. [Section 6: Types of Processing (Categorized by Engine)](#section-6-types-of-processing-categorized-by-engin)
-7. [1. Storage Layer](#1-storage-layer)
-8. [Complete Technology Matrix by Use Case](#complete-technology-matrix-by-use-case)
-9. [Storage](#storage)
-10. [1. hdfs - Storage layer, batch analytics, sequential reads.](#1-hdfs-storage-layer-batch-analytics-sequential-re)
-11. [Database layer](#database-layer)
-12. [1. hbase - Database layer, real-time queries, random reads/writes.](#1-hbase-database-layer-real-time-queries-random-re)
-13. [2.sql normal for big data also , but some are there as non famous like spanner](#2-sql-normal-for-big-data-also-but-some-are-there)
-14. [query engines](#query-engines)
-15. [1. hive](#1-hive)
-16. [Data Movement Tools - Focus on transferring data between systems](#data-movement-tools-focus-on-transferring-data-bet)
-17. [1.sqoop:(ingestion tool)](#1-sqoop-ingestion-tool)
-18. [apache nifi](#apache-nifi)
-19. [stream processing](#stream-processing)
-20. [1. spark streaming](#1-spark-streaming)
-21. [2. apache kafka streams](#2-apache-kafka-streams)
-22. [3. apache storm](#3-apache-storm)
+- [1. Big Data Ecosystem Guide](#1-big-data-ecosystem-guide)
+  - [1.1 Big Data Ecosystem - Complete Guide](#big-data-ecosystem-complete-guide)
+    - [1.1.1 Section 1: Foundation Concepts](#section-1-foundation-concepts)
+  - [1.2 section 2: Key Technology Evolution Summary](#section-2-key-technology-evolution-summary)
+    - [1.2.1 Modern Architecture Patterns](#121-modern-architecture-patterns)
+    - [1.2.2 Sqoop Deep Dive](#122-sqoop-deep-dive)
+    - [1.2.3 What Sqoop Actually Uses](#123-what-sqoop-actually-uses)
+    - [1.2.4 Why POJOs, Not ORM?](#124-why-pojos-not-orm)
+    - [1.2.5 Sqoop Import Example](#125-sqoop-import-example)
+    - [1.2.6 Why Map-Only Jobs for Sqoop?](#126-why-map-only-jobs-for-sqoop)
+  - [1.3 Section 3: Processing Engines](#section-3-processing-engines)
+    - [1.3.1 Hadoop Evolution Context](#131-hadoop-evolution-context)
+    - [1.3.2 MapReduce Engine](#132-mapreduce-engine)
+    - [1.3.3 Spark Engine](#133-spark-engine)
+    - [1.3.4 Other Processing Engines](#134-other-processing-engines)
+    - [1.3.5 Hive vs Spark SQL Comparison](#135-hive-vs-spark-sql-comparison)
+  - [1.4 Section 4: Distributed Storage](#section-4-distributed-storage)
+    - [1.4.1 HDFS (Hadoop Distributed File System)](#141-hdfs-hadoop-distributed-file-system)
+    - [1.4.2 Cloud Storage Solutions](#142-cloud-storage-solutions)
+    - [1.4.3 Other Distributed Storage Systems](#143-other-distributed-storage-systems)
+    - [1.4.4 Big Data Sequence File Formats](#144-big-data-sequence-file-formats)
+  - [1.5 Section 5: Resource Managers](#section-5-resource-managers)
+    - [1.5.1 YARN (Yet Another Resource Negotiator)](#151-yarn-yet-another-resource-negotiator)
+    - [1.5.2 Other Resource Management Systems](#152-other-resource-management-systems)
+    - [1.5.3 Cloud Resource Managers](#153-cloud-resource-managers)
+  - [1.6 Section 6: Types of Processing (Categorized by Engine)](#section-6-types-of-processing-categorized-by-engin)
+    - [1.6.1 Batch Processing](#161-batch-processing)
+    - [1.6.2 Stream Processing](#162-stream-processing)
+    - [1.6.3 SQL Processing](#163-sql-processing)
+    - [1.6.4 Machine Learning Processing](#164-machine-learning-processing)
+    - [1.6.5 Graph Processing](#165-graph-processing)
+    - [1.6.6 Data Movement & Integration Technologies](#166-data-movement-integration-technologies)
+    - [1.6.7 OLTP vs OLAP](#167-oltp-vs-olap)
+- [2. Technology Matrix](#2-technology-matrix)
+  - [2.1 Storage Layer](#1-storage-layer)
+    - [2.1.1 Processing Engines](#211-processing-engines)
+    - [2.1.2 Query Engines](#212-query-engines)
+    - [2.1.3 Workflow Schedulers](#213-workflow-schedulers)
+    - [2.1.4 Ingestion Tools](#214-ingestion-tools)
+    - [2.1.5 Cluster Managers](#215-cluster-managers)
+    - [2.1.6 Summary](#216-summary)
+  - [2.2 Complete Technology Matrix by Use Case](#complete-technology-matrix-by-use-case)
+- [3. Storage and Database Layer](#3-storage-and-database-layer)
+  - [3.1 Storage](#storage)
+  - [3.2 hdfs - Storage layer, batch analytics, sequential reads.](#1-hdfs-storage-layer-batch-analytics-sequential-re)
+  - [3.3 Database layer](#database-layer)
+  - [3.4 hbase - Database layer, real-time queries, random reads/writes.](#1-hbase-database-layer-real-time-queries-random-re)
+  - [3.5 sql normal for big data also , but some are there as non famous like spanner](#2-sql-normal-for-big-data-also-but-some-are-there)
+- [4. Query Engines](#4-query-engines)
+  - [4.1 query engines](#query-engines)
+  - [4.2 hive](#1-hive)
+    - [4.2.1 Hive Complete Reference Notes](#421-hive-complete-reference-notes)
+- [5. Data Movement Tools](#5-data-movement-tools)
+  - [5.1 Data Movement Tools - Focus on transferring data between systems](#data-movement-tools-focus-on-transferring-data-bet)
+  - [5.2 sqoop:(ingestion tool)](#1-sqoop-ingestion-tool)
+  - [5.3 apache nifi](#apache-nifi)
+- [6. Stream Processing](#6-stream-processing)
+  - [6.1 stream processing](#stream-processing)
+  - [6.2 spark streaming](#1-spark-streaming)
+  - [6.3 apache kafka streams](#2-apache-kafka-streams)
+  - [6.4 apache storm](#3-apache-storm)
+
+---
+
+<a id="1-big-data-ecosystem-guide"></a>
+
+# 1. Big Data Ecosystem Guide
 
 <a id="big-data-ecosystem-complete-guide"></a>
 
-# Big Data Ecosystem - Complete Guide
+## 1.1 Big Data Ecosystem - Complete Guide
 
 <a id="section-1-foundation-concepts"></a>
 
-## Section 1: Foundation Concepts
+### 1.1.1 Section 1: Foundation Concepts
 
-### What is Big Data
+#### What is Big Data
 - **Volume, Velocity, Variety** - the 3 V's
 - **Distributed computing basics** - spreading work across multiple machines
 - **CAP theorem** - Consistency, Availability, Partition tolerance (pick 2)
 - **Horizontal vs Vertical scaling** - adding more machines vs bigger machines
 - **Master-slave architecture patterns** - coordinator nodes + worker nodes
 
-### Core Insight: Web vs Big Data Similarities
+#### Core Insight: Web vs Big Data Similarities
 Both domains solve the same fundamental challenges:
 - **Real-Time Messaging**: WebSockets ↔ Kafka (bidirectional communication)
 - **Performance**: CDN ↔ Redis/Caching (distribute closer to consumers)  
@@ -50,13 +94,10 @@ Both domains solve the same fundamental challenges:
 - **Events**: Pub/Sub ↔ Kafka Topics (broadcast to subscribers)
 
 ---
----
-
----
 
 <a id="section-2-key-technology-evolution-summary"></a>
 
-## section 2: Key Technology Evolution Summary
+## 1.2 section 2: Key Technology Evolution Summary
 
 **Storage Evolution**: Local disks → HDFS → Cloud object storage (S3, etc.)
 
@@ -64,7 +105,9 @@ Both domains solve the same fundamental challenges:
 
 **Architecture Evolution**: Monolithic → Hadoop ecosystem → Cloud-native → Lakehouse architecture
 
-### Modern Architecture Patterns
+<a id="121-modern-architecture-patterns"></a>
+
+### 1.2.1 Modern Architecture Patterns
 
 **Traditional Data Warehouse**:
 ```
@@ -88,14 +131,20 @@ Spark engine + TensorFlow/PyTorch + MLflow + SageMaker
 
 ---
 
-## Sqoop Deep Dive
+<a id="122-sqoop-deep-dive"></a>
 
-### What Sqoop Actually Uses
+### 1.2.2 Sqoop Deep Dive
+
+<a id="123-what-sqoop-actually-uses"></a>
+
+### 1.2.3 What Sqoop Actually Uses
 - **JDBC drivers** to connect to databases (MySQL, PostgreSQL, Oracle)
 - **MapReduce jobs** to parallelize data transfer
 - **Code generation** - creates Java POJOs (not full ORM)
 
-### Why POJOs, Not ORM?
+<a id="124-why-pojos-not-orm"></a>
+
+### 1.2.4 Why POJOs, Not ORM?
 Sqoop moves millions/billions of rows efficiently. ORM overhead would hurt performance.
 
 | Aspect | ORM Approach | Sqoop's POJO Approach |
@@ -105,7 +154,9 @@ Sqoop moves millions/billions of rows efficiently. ORM overhead would hurt perfo
 | **Parallelization** | Complex - session conflicts | Simple - stateless POJOs |
 | **Scalability** | Limited - app-level | Unlimited - scales with cluster |
 
-### Sqoop Import Example
+<a id="125-sqoop-import-example"></a>
+
+### 1.2.5 Sqoop Import Example
 ```bash
 sqoop import \
   --connect jdbc:mysql://localhost:3306/retail_db \
@@ -121,22 +172,23 @@ sqoop import \
 - Uses primary key as split-by if available
 - Map-only jobs (no reducers needed for direct copy)
 
-### Why Map-Only Jobs for Sqoop?
+<a id="126-why-map-only-jobs-for-sqoop"></a>
+
+### 1.2.6 Why Map-Only Jobs for Sqoop?
 1. **No aggregation needed** - direct copy from source to target
 2. **Parallel direct writes** - each mapper writes to HDFS
 3. **Maximum performance** - no shuffle/sort overhead
 4. **Data partitioning** - splits by primary key ranges
 
 ---
----
-
----
 
 <a id="section-3-processing-engines"></a>
 
-## Section 3: Processing Engines
+## 1.3 Section 3: Processing Engines
 
-### Hadoop Evolution Context
+<a id="131-hadoop-evolution-context"></a>
+
+### 1.3.1 Hadoop Evolution Context
 **Hadoop 1.x (2011-2012)**:
 - Core: HDFS + MapReduce only
 - MapReduce handles both processing AND resource management
@@ -152,7 +204,9 @@ sqoop import \
 - Performance: Better resource utilization, GPU scheduling
 - Features: Multiple NameNodes, enhanced security, Java 8+
 
-### 1. MapReduce Engine
+<a id="132-mapreduce-engine"></a>
+
+### 1.3.2 MapReduce Engine
 **What it is**: Original distributed processing engine (2004)
 
 **How it works**:
@@ -176,7 +230,9 @@ Country → Revenue (parallel processing)
 Country → Total_Revenue
 ```
 
-### 2. Spark Engine  
+<a id="133-spark-engine"></a>
+
+### 1.3.3 Spark Engine
 **What it is**: Distributed processing engine with in-memory capabilities
 
 **Key advantages over MapReduce**:
@@ -190,7 +246,9 @@ Country → Total_Revenue
 - **MLlib** - machine learning library
 - **GraphX** - graph processing library
 
-### 3. Other Processing Engines
+<a id="134-other-processing-engines"></a>
+
+### 1.3.4 Other Processing Engines
 **Apache Flink**:
 - Stream-first processing engine
 - Low-latency stream processing
@@ -211,7 +269,9 @@ Country → Total_Revenue
 - Batch and stream processing
 - Portable across engines
 
-### Hive vs Spark SQL Comparison
+<a id="135-hive-vs-spark-sql-comparison"></a>
+
+### 1.3.5 Hive vs Spark SQL Comparison
 | Feature | Hive (on MapReduce) | Spark SQL |
 |---------|-------------------|-----------|
 | **Engine** | Uses MapReduce | Uses Spark engine (in-memory) |
@@ -224,15 +284,14 @@ Country → Total_Revenue
 **Note**: Spark is the **engine**, Spark SQL is the **SQL interface** on top of the Spark engine.
 
 ---
----
-
----
 
 <a id="section-4-distributed-storage"></a>
 
-## Section 4: Distributed Storage
+## 1.4 Section 4: Distributed Storage
 
-### HDFS (Hadoop Distributed File System)
+<a id="141-hdfs-hadoop-distributed-file-system"></a>
+
+### 1.4.1 HDFS (Hadoop Distributed File System)
 **What it is**: Distributed file system (not a database) - foundational component
 
 **Key Characteristics**:
@@ -258,7 +317,9 @@ Country → Total_Revenue
 - **Presto/Trino** → Distributed SQL query engine
 - **Apache Drill** → Schema-free SQL query engine
 
-### Cloud Storage Solutions
+<a id="142-cloud-storage-solutions"></a>
+
+### 1.4.2 Cloud Storage Solutions
 | **Provider** | **Storage Service** |
 |--------------|-------------------|
 | **AWS** | S3, Redshift, DynamoDB |
@@ -266,13 +327,17 @@ Country → Total_Revenue
 | **Google Cloud** | Cloud Storage, BigQuery |
 | **Commercial** | Snowflake, MongoDB |
 
-### Other Distributed Storage Systems
+<a id="143-other-distributed-storage-systems"></a>
+
+### 1.4.3 Other Distributed Storage Systems
 - **Apache Cassandra** (NoSQL distributed)
 - **Amazon S3** (object storage service)
 - **Apache Ceph** (unified storage system)
 - **MinIO** (S3-compatible object storage)
 
-### Big Data Sequence File Formats
+<a id="144-big-data-sequence-file-formats"></a>
+
+### 1.4.4 Big Data Sequence File Formats
 
 **Columnar Storage Formats** (60-80% compression):
 - **Apache Parquet** - Open source columnar format, excellent for analytics
@@ -296,15 +361,14 @@ Country → Total_Revenue
 - **FlatBuffers** - Zero-copy serialization library
 
 ---
----
-
----
 
 <a id="section-5-resource-managers"></a>
 
-## Section 5: Resource Managers
+## 1.5 Section 5: Resource Managers
 
-### YARN (Yet Another Resource Negotiator)
+<a id="151-yarn-yet-another-resource-negotiator"></a>
+
+### 1.5.1 YARN (Yet Another Resource Negotiator)
 **What it does**: Manages cluster resources and job scheduling
 
 **Key functions**:
@@ -329,13 +393,15 @@ Country → Total_Revenue
 - **Apache Storm** → YARN integration available
 - **Apache Tez** → Optimized execution engine on YARN
 
-### Other Resource Management Systems
+<a id="152-other-resource-management-systems"></a>
+
+### 1.5.2 Other Resource Management Systems
 
 #### Apache Mesos
 - **What it is**: Datacenter operating system for resource abstraction
 - **Engines supported**: Spark, Marathon, Chronos, Hadoop
 
-#### Kubernetes  
+#### Kubernetes
 - **What it is**: Container orchestration platform
 - **Engines supported**: Spark (Spark on K8s), Flink, custom containerized applications
 
@@ -343,7 +409,9 @@ Country → Total_Revenue
 - **Spark Standalone** → Built-in cluster manager for Spark engine only
 - **Flink Standalone** → Native cluster manager for Flink applications
 
-### Cloud Resource Managers
+<a id="153-cloud-resource-managers"></a>
+
+### 1.5.3 Cloud Resource Managers
 | **Provider** | **Service** | **Engines Supported** |
 |--------------|-------------|----------------------|
 | **AWS** | EMR, ECS, EKS | Spark, Hadoop, Flink, Presto |
@@ -351,15 +419,14 @@ Country → Total_Revenue
 | **Google Cloud** | Dataproc, GKE | Spark, Hadoop, Flink, Beam |
 
 ---
----
-
----
 
 <a id="section-6-types-of-processing-categorized-by-engin"></a>
 
-## Section 6: Types of Processing (Categorized by Engine)
+## 1.6 Section 6: Types of Processing (Categorized by Engine)
 
-### 1. Batch Processing
+<a id="161-batch-processing"></a>
+
+### 1.6.1 Batch Processing
 **What**: Process large volumes of data at rest
 **When**: Scheduled jobs, ETL, historical analysis
 **Example**: Daily sales reports, data warehouse loading
@@ -379,7 +446,9 @@ Country → Total_Revenue
 - **AWS EMR** → Managed batch processing service
 - **Google Dataflow** → Serverless batch processing
 
-### 2. Stream Processing  
+<a id="162-stream-processing"></a>
+
+### 1.6.2 Stream Processing
 **What**: Process continuous data streams in real-time
 **When**: Real-time analytics, monitoring, alerts
 **Example**: Fraud detection, live dashboards
@@ -399,7 +468,9 @@ Country → Total_Revenue
 - **Azure Stream Analytics** → Cloud stream processing
 - **Google Dataflow** → Unified batch/stream processing
 
-### 3. SQL Processing
+<a id="163-sql-processing"></a>
+
+### 1.6.3 SQL Processing
 **What**: Distributed SQL queries across large datasets  
 **When**: Interactive analytics, business intelligence
 **Example**: Ad-hoc queries, reporting
@@ -420,7 +491,9 @@ Country → Total_Revenue
 - **Google BigQuery** → Serverless data warehouse
 - **Snowflake** → Cloud data platform
 
-### 4. Machine Learning Processing
+<a id="164-machine-learning-processing"></a>
+
+### 1.6.4 Machine Learning Processing
 **What**: Distributed training and inference
 **When**: Large-scale ML model training
 **Example**: Training recommendation systems
@@ -440,7 +513,9 @@ Country → Total_Revenue
 - **Azure Machine Learning** → Cloud ML service
 - **Google AI Platform** → Managed ML service
 
-### 5. Graph Processing
+<a id="165-graph-processing"></a>
+
+### 1.6.5 Graph Processing
 **What**: Analyze relationships and connections
 **When**: Social networks, recommendation engines
 **Example**: Friend recommendations, fraud networks
@@ -456,14 +531,18 @@ Country → Total_Revenue
 - **Neo4j** → Native graph database
 - **Amazon Neptune** → Managed graph database
 
-### Data Movement & Integration Technologies
+<a id="166-data-movement-integration-technologies"></a>
+
+### 1.6.6 Data Movement & Integration Technologies
 **Data Ingestion**:
 - Open Source: Apache Kafka, NiFi, Sqoop
 - AWS: Kinesis, DMS
 - Azure: Event Hubs, Data Factory
 - Google Cloud: Pub/Sub, Dataflow
 
-### OLTP vs OLAP
+<a id="167-oltp-vs-olap"></a>
+
+### 1.6.7 OLTP vs OLAP
 **OLTP (Online Transaction Processing)**: Real-time high-volume transactions
 - Tools: Cassandra, HBase, DynamoDB, MongoDB, CockroachDB
 
@@ -478,38 +557,56 @@ No, we **cannot** divide the whole Big Data ecosystem into just two types: tools
 
 Instead, Big Data tools span **multiple layers** with **varied roles**:
 
+---
+
+<a id="2-technology-matrix"></a>
+
+# 2. Technology Matrix
+
 <a id="1-storage-layer"></a>
 
-### 1. **Storage Layer**
+## 2.1 **Storage Layer**
 
 * **HDFS** (used by both MapReduce and Spark)
 * **HBase**, **Hive tables**, **NoSQL DBs**
 
-### 2. **Processing Engines**
+<a id="211-processing-engines"></a>
+
+### 2.1.1 **Processing Engines**
 
 * **MapReduce** → older batch processing
 * **Spark** → fast, in-memory, batch + stream
 * **Flink**, **Storm**, **Tez**, **Samza** → other engines
 
-### 3. **Query Engines**
+<a id="212-query-engines"></a>
+
+### 2.1.2 **Query Engines**
 
 * **Hive** (can run on MapReduce, Tez, or Spark)
 * **Presto**, **Impala** → not Spark or MapReduce
 * **Drill**
 
-### 4. **Workflow Schedulers**
+<a id="213-workflow-schedulers"></a>
+
+### 2.1.3 **Workflow Schedulers**
 
 * **Oozie**, **Airflow**, **Azkaban**
 
-### 5. **Ingestion Tools**
+<a id="214-ingestion-tools"></a>
+
+### 2.1.4 **Ingestion Tools**
 
 * **Sqoop**, **Flume**, **Kafka**, **NiFi**
 
-### 6. **Cluster Managers**
+<a id="215-cluster-managers"></a>
+
+### 2.1.5 **Cluster Managers**
 
 * **YARN**, **Mesos**, **Kubernetes**
 
-### Summary:
+<a id="216-summary"></a>
+
+### 2.1.6 Summary:
 
 Some tools **can use both engines** (e.g., Hive can run with MapReduce, Tez, or Spark). So, the correct view is:
 
@@ -521,7 +618,7 @@ You **cannot** cleanly divide all tools into "Spark-based" and "MapReduce-based"
 
 <a id="complete-technology-matrix-by-use-case"></a>
 
-## Complete Technology Matrix by Use Case
+## 2.2 Complete Technology Matrix by Use Case
 
 | **Use Case**                   | **Primary Technologies**                                                  |
 | ------------------------------ | ------------------------------------------------------------------------- |
@@ -534,21 +631,25 @@ You **cannot** cleanly divide all tools into "Spark-based" and "MapReduce-based"
 
 ---
 
+<a id="3-storage-and-database-layer"></a>
+
+# 3. Storage and Database Layer
+
 <a id="storage"></a>
 
-# Storage: 
+## 3.1 Storage:
 
 ---
 
 <a id="1-hdfs-storage-layer-batch-analytics-sequential-re"></a>
 
-## 1. hdfs - Storage layer, batch analytics, sequential reads.
+## 3.2 hdfs - Storage layer, batch analytics, sequential reads.
 
 ---
 
 <a id="database-layer"></a>
 
-# Database layer : 
+## 3.3 Database layer :
 
 1.  If you want **NoSQL → HBase**
 2.  If you want **SQL → PostgreSQL/MySQL** (or at scale → Spanner, CockroachDB, Yugabyte).
@@ -557,7 +658,7 @@ You **cannot** cleanly divide all tools into "Spark-based" and "MapReduce-based"
 
 <a id="1-hbase-database-layer-real-time-queries-random-re"></a>
 
-## 1. hbase - Database layer, real-time queries, random reads/writes.
+## 3.4 hbase - Database layer, real-time queries, random reads/writes.
 
 You can query HBase with SQL-like layers on top:
 
@@ -568,19 +669,23 @@ You can query HBase with SQL-like layers on top:
 
 <a id="2-sql-normal-for-big-data-also-but-some-are-there"></a>
 
-## 2.sql normal for big data also , but some are there as non famous like spanner
+## 3.5 sql normal for big data also , but some are there as non famous like spanner
 
 ---
 
+<a id="4-query-engines"></a>
+
+# 4. Query Engines
+
 <a id="query-engines"></a>
 
-# query engines:
+## 4.1 query engines:
 
 ---
 
 <a id="1-hive"></a>
 
-## 1. hive: 
+## 4.2 hive:
 - hive can use spark or mapreduce as engine , but it is just a methodology having purpose of datawarehouse management & batch processing.
 
 ![image.png](images/big-data-overview/cell21_image.png)
@@ -594,7 +699,9 @@ You can query HBase with SQL-like layers on top:
     - Azure: Synapse Analytics
     - Google Cloud: BigQuery
     - Commercial: Snowflake
-## Hive Complete Reference Notes
+<a id="421-hive-complete-reference-notes"></a>
+
+### 4.2.1 Hive Complete Reference Notes
 
 **1. Managed vs External Table Types**
 
@@ -1080,9 +1187,13 @@ You can query HBase with SQL-like layers on top:
 
 ---
 
+<a id="5-data-movement-tools"></a>
+
+# 5. Data Movement Tools
+
 <a id="data-movement-tools-focus-on-transferring-data-bet"></a>
 
-# Data Movement Tools - Focus on transferring data between systems:
+## 5.1 Data Movement Tools - Focus on transferring data between systems:
 
 1. sqoop( Ingests data from relational databases into HDFS/Hive/HBase)
     • **Simple**: Copies data between databases and Hadoop like moving files between folders
@@ -1095,13 +1206,11 @@ You can query HBase with SQL-like layers on top:
     • **Technical**: Flow-based programming with processors in directed acyclic graphs (DAGs)
     • **Technical**: Guaranteed delivery via content repository with provenance and backpressure control
 
- 
-
 ---
 
 <a id="1-sqoop-ingestion-tool"></a>
 
-## 1.sqoop:(ingestion tool):
+## 5.2 sqoop:(ingestion tool):
 
 **1. Importing from SQL Database Table**
 
@@ -1423,14 +1532,11 @@ You can query HBase with SQL-like layers on top:
   - Monitor both database and cluster resources during operations
   - Test different mapper counts and fetch sizes for optimal performance
 
-  ---
-  ---
-
 ---
 
 <a id="apache-nifi"></a>
 
-## apache nifi:
+## 5.3 apache nifi:
 
 **What is NiFi?**
 Visual data pipeline tool - drag processors, connect with arrows, data flows automatically
@@ -1473,9 +1579,13 @@ Visual data pipeline tool - drag processors, connect with arrows, data flows aut
 
 ---
 
+<a id="6-stream-processing"></a>
+
+# 6. Stream Processing
+
 <a id="stream-processing"></a>
 
-# stream processing:
+## 6.1 stream processing:
 
 1. Spark Streaming: Micro-batch processing (near real-time)
 2. Apache Flink: True stream processing (millisecond latency)
@@ -1508,7 +1618,7 @@ Visual data pipeline tool - drag processors, connect with arrows, data flows aut
 
 <a id="1-spark-streaming"></a>
 
-## 1. spark streaming:
+## 6.2 spark streaming:
 
 
 **DStreams = Old Spark Streaming API**
@@ -1645,7 +1755,7 @@ Think of it like: **DStreams** was **Spark Streaming v1**, and **Structured Stre
 
 <a id="2-apache-kafka-streams"></a>
 
-## 2. apache kafka streams:
+## 6.3 apache kafka streams:
 - kafka acts both message broker and streaming processing but not storm or  spark streaming
 - Message Broker: Store and forward messages between applications
 - Stream Processing: Transform and analyze data in real-time as it flows
@@ -2080,7 +2190,7 @@ Kafka as a stream processing platform enables building real-time, scalable, and 
 
 <a id="3-apache-storm"></a>
 
-## 3. apache storm
+## 6.4 apache storm
 
 Apache Storm is a **real-time distributed stream processing framework** designed for processing unbounded streams of data with guaranteed message processing and extremely low latency.
 

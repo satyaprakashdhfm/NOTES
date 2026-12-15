@@ -2,45 +2,166 @@
 
 ## Index
 
-1. [FASTAPI - ESSENTIAL THEORY & CORE CONCEPTS (PRODUCTION-READY KNOWLEDGE)](#fastapi-essential-theory-core-concepts-production)
-2. [Complete FastAPI Learning Guide](#complete-fastapi-learning-guide)
-3. [📌 POINT 1: Response Serialization - How Data Converts to JSON](#point-1-response-serialization-how-data-converts-t)
-4. [Python typing Library - Quick Notes](#python-typing-library-quick-notes)
-5. [Python Pydantic - Quick Notes](#python-pydantic-quick-notes)
-6. [Python SQLAlchemy - Quick Notes](#python-sqlalchemy-quick-notes)
-7. [SQLAlchemy vs SQL: Complete Function Reference](#sqlalchemy-vs-sql-complete-function-reference)
-8. [Python os Library - Quick Notes](#python-os-library-quick-notes)
-9. [Python Requests - Quick Notes](#python-requests-quick-notes)
-10. [Python datetime Library - Quick Notes](#python-datetime-library-quick-notes)
+- [1. FASTAPI - ESSENTIAL THEORY & CORE CONCEPTS (PRODUCTION-READY KNOWLEDGE)](#fastapi-essential-theory-core-concepts-production)
+  - [1.1 PYTHON WEB FRAMEWORKS EVOLUTION](#1-python-web-frameworks-evolution)
+  - [1.2 WHY FASTAPI WAS CREATED](#2-why-fastapi-was-created)
+  - [1.3 FASTAPI ARCHITECTURE & COMPONENTS](#3-fastapi-architecture-components)
+  - [1.4 CORE FASTAPI CONCEPTS](#4-core-fastapi-concepts)
+  - [1.5 FASTAPI IN MICROSERVICES ARCHITECTURE](#5-fastapi-in-microservices-architecture)
+  - [1.6 FASTAPI RESPONSE & ERROR HANDLING](#6-fastapi-response-error-handling)
+  - [1.7 FASTAPI MIDDLEWARE CONCEPT](#7-fastapi-middleware-concept)
+  - [1.8 BACKGROUND TASKS IN FASTAPI](#8-background-tasks-in-fastapi)
+  - [1.9 FASTAPI SECURITY CONCEPTS](#9-fastapi-security-concepts)
+  - [1.10 FASTAPI DATABASE INTEGRATION](#10-fastapi-database-integration)
+  - [1.11 FASTAPI TESTING CONCEPTS](#11-fastapi-testing-concepts)
+  - [1.12 FASTAPI PRODUCTION DEPLOYMENT](#12-fastapi-production-deployment)
+  - [1.13 REAL-WORLD FASTAPI USAGE](#13-real-world-fastapi-usage)
+  - [1.14 KEY TAKEAWAYS FOR PRODUCTION](#14-key-takeaways-for-production)
+- [2. Complete FastAPI Learning Guide](#complete-fastapi-learning-guide)
+  - [2.1 📚 PART 1: CORE CONCEPTS & FUNDAMENTALS](#part-1-core-concepts-fundamentals)
+  - [2.2 💡 PART 2: PYDANTIC ESSENTIALS](#part-2-pydantic-essentials)
+  - [2.3 🗄️ PART 3: SQLALCHEMY INTEGRATION](#part-3-sqlalchemy-integration)
+  - [2.4 🏗️ PART 4: MICROSERVICES CONCEPTS](#part-4-microservices-concepts)
+  - [2.5 🚀 QUICK REFERENCE](#quick-reference)
+- [3. 📌 POINT 1: Response Serialization - How Data Converts to JSON](#point-1-response-serialization-how-data-converts-t)
+  - [3.1 What FastAPI Returns](#31-what-fastapi-returns)
+  - [3.2 📌 POINT 2: PATCH vs PUT](#32-point-2-patch-vs-put)
+  - [3.3 PUT - Full Replacement](#33-put-full-replacement)
+  - [3.4 PATCH - Partial Update](#34-patch-partial-update)
+  - [3.5 📌 POINT 3: Path Parameters vs Query Parameters - Route Order Issue](#35-point-3-path-parameters-vs-query-parameters-route-order-i)
+  - [3.6 The Problem](#36-the-problem)
+  - [3.7 The Solution](#37-the-solution)
+- [4. Python typing Library - Quick Notes](#python-typing-library-quick-notes)
+  - [4.1 Basic Types](#basic-types)
+  - [4.2 Optional & Union](#optional-union)
+  - [4.3 Any & Callable](#any-callable)
+  - [4.4 TypeAlias & Generic Types](#typealias-generic-types)
+  - [4.5 Common Collections](#common-collections)
+  - [4.6 Protocol (Structural Typing)](#protocol-structural-typing)
+  - [4.7 Literal & Final](#literal-final)
+  - [4.8 Key Points](#key-points)
+- [5. Python Pydantic - Quick Notes](#python-pydantic-quick-notes)
+  - [5.1 Installation & Basic Model](#installation-basic-model)
+  - [5.2 Type Validation (Automatic)](#type-validation-automatic)
+  - [5.3 Optional & Union Types](#optional-union-types)
+  - [5.4 Field Validation](#field-validation)
+  - [5.5 Custom Validators](#custom-validators)
+  - [5.6 Nested Models](#nested-models)
+  - [5.7 Lists & Dictionaries](#lists-dictionaries)
+  - [5.8 Parse JSON/Dict](#parse-json-dict)
+  - [5.9 Config & Settings](#config-settings)
+  - [5.10 Environment Variables](#environment-variables)
+  - [5.11 Exclude/Include Fields](#exclude-include-fields)
+  - [5.12 Field Aliases](#field-aliases)
+  - [5.13 Common Field Constraints](#common-field-constraints)
+  - [5.14 Error Handling](#error-handling)
+  - [5.15 Key Points](#key-points-2)
+- [6. Python SQLAlchemy - Quick Notes](#python-sqlalchemy-quick-notes)
+- [7. SQLAlchemy vs SQL: Complete Function Reference](#sqlalchemy-vs-sql-complete-function-reference)
+  - [7.1 Core Query Functions](#core-query-functions)
+  - [7.2 20 Perfect Examples](#20-perfect-examples)
+  - [7.3 Installation & Setup](#installation-setup)
+  - [7.4 Define Models (ORM)](#define-models-orm)
+  - [7.5 Session Management](#session-management)
+  - [7.6 INSERT (Create)](#insert-create)
+  - [7.7 SELECT (Read)](#select-read)
+  - [7.8 UPDATE](#update)
+  - [7.9 DELETE](#delete)
+  - [7.10 Relationships & Joins](#relationships-joins)
+  - [7.11 Common Query Filters](#common-query-filters)
+  - [7.12 Common Column Types](#common-column-types)
+  - [7.13 Column Constraints](#column-constraints)
+  - [7.14 Raw SQL Queries](#raw-sql-queries)
+  - [7.15 Transactions](#transactions)
+  - [7.16 Key Points](#key-points-3)
+- [8. Python os Library - Quick Notes](#python-os-library-quick-notes)
+  - [8.1 Import](#import)
+  - [8.2 Current Directory](#current-directory)
+  - [8.3 File & Directory Operations](#file-directory-operations)
+  - [8.4 List Directory Contents](#list-directory-contents)
+  - [8.5 Check File/Directory Existence](#check-file-directory-existence)
+  - [8.6 Path Operations](#path-operations)
+  - [8.7 File Information](#file-information)
+  - [8.8 Walk Directory Tree](#walk-directory-tree)
+  - [8.9 Environment Variables](#environment-variables-2)
+  - [8.10 System Information](#system-information)
+  - [8.11 Execute System Commands](#execute-system-commands)
+  - [8.12 Process Information](#process-information)
+  - [8.13 Practical Examples](#practical-examples)
+  - [8.14 Common Path Patterns](#common-path-patterns)
+  - [8.15 Working with Temp Files](#working-with-temp-files)
+  - [8.16 Key Points](#key-points-4)
+- [9. Python Requests - Quick Notes](#python-requests-quick-notes)
+  - [9.1 Installation & Import](#installation-import)
+  - [9.2 GET Request](#get-request)
+  - [9.3 POST Request](#post-request)
+  - [9.4 Other HTTP Methods](#other-http-methods)
+  - [9.5 Headers](#headers)
+  - [9.6 Authentication](#authentication)
+  - [9.7 Response Object](#response-object)
+  - [9.8 Error Handling](#error-handling-2)
+  - [9.9 Timeouts](#timeouts)
+  - [9.10 Sessions (Persistent Connection)](#sessions-persistent-connection)
+  - [9.11 Cookies](#cookies)
+  - [9.12 Query Parameters](#query-parameters)
+  - [9.13 File Upload](#file-upload)
+  - [9.14 Download Files](#download-files)
+  - [9.15 Proxies](#proxies)
+  - [9.16 SSL Verification](#ssl-verification)
+  - [9.17 Redirects](#redirects)
+  - [9.18 Practical Examples](#practical-examples-2)
+  - [9.19 Key Points](#key-points-5)
+- [10. Python datetime Library - Quick Notes](#python-datetime-library-quick-notes)
+  - [10.1 Import & Basic Objects](#import-basic-objects)
+  - [10.2 datetime Object](#datetime-object)
+  - [10.3 date Object](#date-object)
+  - [10.4 time Object](#time-object)
+  - [10.5 String Formatting (strftime)](#string-formatting-strftime)
+  - [10.6 String Parsing (strptime)](#string-parsing-strptime)
+  - [10.7 timedelta (Date/Time Arithmetic)](#timedelta-date-time-arithmetic)
+  - [10.8 Common Format Codes](#common-format-codes)
+  - [10.9 Timezone Handling](#timezone-handling)
+  - [10.10 Practical Examples](#practical-examples-3)
+  - [10.11 Key Points](#key-points-6)
+
+---
 
 <a id="fastapi-essential-theory-core-concepts-production"></a>
 
-# FASTAPI - ESSENTIAL THEORY & CORE CONCEPTS (PRODUCTION-READY KNOWLEDGE)
+# 1. FASTAPI - ESSENTIAL THEORY & CORE CONCEPTS (PRODUCTION-READY KNOWLEDGE)
 
 <a id="1-python-web-frameworks-evolution"></a>
 
-## **1. PYTHON WEB FRAMEWORKS EVOLUTION**
+## 1.1 **PYTHON WEB FRAMEWORKS EVOLUTION**
 
-### **Three-Tier Web Application Architecture**
+<a id="111-three-tier-web-application-architecture"></a>
+
+### 1.1.1 **Three-Tier Web Application Architecture**
 - **Presentation Tier**: Front-end interface (HTML5, CSS3, JavaScript, Angular)
 - **Application/Service Tier**: Core business logic (Java, Python, NodeJS, PHP, DotNet)
 - **Persistence Tier**: Data storage and querying (Database layer)
 
-### **Full Stack Framework - Django**
+<a id="112-full-stack-framework-django"></a>
+
+### 1.1.2 **Full Stack Framework - Django**
 - **"Batteries-included"** complete framework
 - Provides complete system for building web applications
 - Includes ORM (Object-Relational Mapper)
 - Built-in admin panel
 - Comprehensive, opinionated solution
 
-### **Lightweight/Micro Framework - Flask**
+<a id="113-lightweightmicro-framework-flask"></a>
+
+### 1.1.3 **Lightweight/Micro Framework - Flask**
 - **Minimalist** framework
 - Provides only core features needed
 - Flexibility to choose own libraries
 - Developers get choice in architecture
 - Smaller footprint
 
-### **Modern API Framework - FastAPI**
+<a id="114-modern-api-framework-fastapi"></a>
+
+### 1.1.4 **Modern API Framework - FastAPI**
 - **High-performance** framework specifically designed for modern APIs
 - **Automatic documentation** generation
 - **Fast execution speed**
@@ -52,20 +173,26 @@
 
 <a id="2-why-fastapi-was-created"></a>
 
-## **2. WHY FASTAPI WAS CREATED**
+## 1.2 **WHY FASTAPI WAS CREATED**
 
-### **Traditional Frameworks Were Powerful BUT Built Before:**
+<a id="121-traditional-frameworks-were-powerful-but-built-before"></a>
+
+### 1.2.1 **Traditional Frameworks Were Powerful BUT Built Before:**
 - Asynchronous programming became standard
 - Automatic type checking was essential
 - Interactive API docs were expected
 
-### **Modern API Development Needs:**
+<a id="122-modern-api-development-needs"></a>
+
+### 1.2.2 **Modern API Development Needs:**
 - **Fast**: High execution speed
 - **Type-safe**: Automatic validation
 - **Async-friendly**: Non-blocking operations
 - **Auto-documented**: Zero-effort API docs
 
-### **FastAPI Core Features:**
+<a id="123-fastapi-core-features"></a>
+
+### 1.2.3 **FastAPI Core Features:**
 - High-performance framework
 - Automatic documentation (Swagger UI, ReDoc)
 - Known for automatic type checking
@@ -76,15 +203,19 @@
 
 <a id="3-fastapi-architecture-components"></a>
 
-## **3. FASTAPI ARCHITECTURE & COMPONENTS**
+## 1.3 **FASTAPI ARCHITECTURE & COMPONENTS**
 
-### **Built On Top Of:**
+<a id="131-built-on-top-of"></a>
+
+### 1.3.1 **Built On Top Of:**
 - **Starlette**: For web routing and middleware
 - **Pydantic**: For data validation using Python type hints
 - **ASGI**: Asynchronous Server Gateway Interface (not WSGI)
 - **Uvicorn**: ASGI server for running FastAPI apps
 
-### **Request-Response Flow:**
+<a id="132-request-response-flow"></a>
+
+### 1.3.2 **Request-Response Flow:**
 1. Client sends HTTP request
 2. ASGI server (Uvicorn) receives request
 3. FastAPI router matches path and method
@@ -98,22 +229,28 @@
 
 <a id="4-core-fastapi-concepts"></a>
 
-## **4. CORE FASTAPI CONCEPTS**
+## 1.4 **CORE FASTAPI CONCEPTS**
 
-### **Path Operations**
+<a id="141-path-operations"></a>
+
+### 1.4.1 **Path Operations**
 - Combination of HTTP method (GET, POST, PUT, DELETE, PATCH) + URL path
 - Decorated functions that handle specific routes
 - **Order matters**: Specific routes must come before generic routes
 - Each operation can have tags for API documentation grouping
 
-### **Type Hints & Automatic Validation**
+<a id="142-type-hints-automatic-validation"></a>
+
+### 1.4.2 **Type Hints & Automatic Validation**
 - Python type hints enable automatic request validation
 - Pydantic validates data types automatically
 - Type mismatches return clear error messages
 - Editor autocomplete and IntelliSense support
 - Reduces manual validation code
 
-### **Pydantic Models**
+<a id="143-pydantic-models"></a>
+
+### 1.4.3 **Pydantic Models**
 - Define structure of request and response data
 - Automatic validation and serialization
 - Type coercion (converts compatible types)
@@ -121,21 +258,27 @@
 - Nested models support
 - Generate JSON Schema automatically
 
-### **Dependency Injection System**
+<a id="144-dependency-injection-system"></a>
+
+### 1.4.4 **Dependency Injection System**
 - Reusable components (auth, database sessions, common parameters)
 - Executed before path operation function
 - Can have sub-dependencies (dependencies of dependencies)
 - Supports caching for performance
 - Clean separation of concerns
 
-### **Automatic API Documentation**
+<a id="145-automatic-api-documentation"></a>
+
+### 1.4.5 **Automatic API Documentation**
 - **Swagger UI**: Interactive docs at `/docs`
 - **ReDoc**: Alternative docs at `/redoc`
 - Generated from code and type hints
 - Live API testing in browser
 - No manual documentation needed
 
-### **Async/Await Support**
+<a id="146-asyncawait-support"></a>
+
+### 1.4.6 **Async/Await Support**
 - Native asynchronous operation support
 - Non-blocking I/O for database, API calls
 - Better performance for I/O-bound operations
@@ -146,9 +289,11 @@
 
 <a id="5-fastapi-in-microservices-architecture"></a>
 
-## **5. FASTAPI IN MICROSERVICES ARCHITECTURE**
+## 1.5 **FASTAPI IN MICROSERVICES ARCHITECTURE**
 
-### **Why FastAPI is Perfect for Microservices**
+<a id="151-why-fastapi-is-perfect-for-microservices"></a>
+
+### 1.5.1 **Why FastAPI is Perfect for Microservices**
 - **Lightweight**: Small memory footprint, fast startup
 - **High Performance**: Handles high concurrent requests
 - **Auto Documentation**: Service contract generation
@@ -156,7 +301,9 @@
 - **Async Support**: Non-blocking service-to-service calls
 - **Type Safety**: Prevents inter-service communication errors
 
-### **Service-to-Service Communication in FastAPI**
+<a id="152-service-to-service-communication-in-fastapi"></a>
+
+### 1.5.2 **Service-to-Service Communication in FastAPI**
 
 **Synchronous Communication (REST APIs)**
 - Direct HTTP calls between services using httpx or requests
@@ -169,7 +316,9 @@
 - Eventual consistency
 - Example: Order Service publishes event, multiple services consume
 
-### **Microservice Patterns with FastAPI**
+<a id="153-microservice-patterns-with-fastapi"></a>
+
+### 1.5.3 **Microservice Patterns with FastAPI**
 
 **1. API Gateway Pattern**
 - FastAPI acts as single entry point
@@ -201,7 +350,9 @@
 - Compensating transactions for rollback
 - Event-driven coordination
 
-### **FastAPI Microservice Best Practices**
+<a id="154-fastapi-microservice-best-practices"></a>
+
+### 1.5.4 **FastAPI Microservice Best Practices**
 
 **Health Check Endpoints**
 - Implement `/health` endpoint
@@ -237,23 +388,29 @@
 
 <a id="6-fastapi-response-error-handling"></a>
 
-## **6. FASTAPI RESPONSE & ERROR HANDLING**
+## 1.6 **FASTAPI RESPONSE & ERROR HANDLING**
 
-### **Response Models**
+<a id="161-response-models"></a>
+
+### 1.6.1 **Response Models**
 - Define expected response structure
 - Automatic validation of output
 - Filter sensitive data from responses
 - Multiple response models for different status codes
 - OpenAPI schema generation
 
-### **Status Codes**
+<a id="162-status-codes"></a>
+
+### 1.6.2 **Status Codes**
 - HTTP status codes indicate operation result
 - 2xx: Success (200 OK, 201 Created)
 - 4xx: Client errors (400 Bad Request, 404 Not Found)
 - 5xx: Server errors (500 Internal Server Error)
 - FastAPI makes setting status codes easy
 
-### **Exception Handling**
+<a id="163-exception-handling"></a>
+
+### 1.6.3 **Exception Handling**
 - HTTPException for standard HTTP errors
 - Custom exception handlers for specific error types
 - Validation errors handled automatically
@@ -263,15 +420,19 @@
 
 <a id="7-fastapi-middleware-concept"></a>
 
-## **7. FASTAPI MIDDLEWARE CONCEPT**
+## 1.7 **FASTAPI MIDDLEWARE CONCEPT**
 
-### **What is Middleware**
+<a id="171-what-is-middleware"></a>
+
+### 1.7.1 **What is Middleware**
 - Code that runs before and after each request
 - Intercepts all requests/responses
 - Cross-cutting concerns implementation
 - Runs in order of registration
 
-### **Common Middleware Use Cases**
+<a id="172-common-middleware-use-cases"></a>
+
+### 1.7.2 **Common Middleware Use Cases**
 - **CORS**: Cross-Origin Resource Sharing for frontend
 - **Authentication**: Verify tokens on every request
 - **Logging**: Log all incoming requests and responses
@@ -283,15 +444,19 @@
 
 <a id="8-background-tasks-in-fastapi"></a>
 
-## **8. BACKGROUND TASKS IN FASTAPI**
+## 1.8 **BACKGROUND TASKS IN FASTAPI**
 
-### **Purpose**
+<a id="181-purpose"></a>
+
+### 1.8.1 **Purpose**
 - Execute tasks after returning response
 - Don't make user wait for long operations
 - Send emails, process files, update cache
 - Non-blocking operations
 
-### **Use Cases**
+<a id="182-use-cases"></a>
+
+### 1.8.2 **Use Cases**
 - Send email notifications
 - Generate reports in background
 - Update analytics data
@@ -302,15 +467,19 @@
 
 <a id="9-fastapi-security-concepts"></a>
 
-## **9. FASTAPI SECURITY CONCEPTS**
+## 1.9 **FASTAPI SECURITY CONCEPTS**
 
-### **Authentication Methods**
+<a id="191-authentication-methods"></a>
+
+### 1.9.1 **Authentication Methods**
 - **OAuth2**: Industry standard for authorization
 - **JWT (JSON Web Tokens)**: Stateless authentication
 - **API Keys**: Simple key-based access
 - **Basic Auth**: Username/password (not recommended for production)
 
-### **Security Best Practices**
+<a id="192-security-best-practices"></a>
+
+### 1.9.2 **Security Best Practices**
 - Always use HTTPS in production
 - Validate and sanitize all inputs
 - Use password hashing (never store plain text)
@@ -323,21 +492,27 @@
 
 <a id="10-fastapi-database-integration"></a>
 
-## **10. FASTAPI DATABASE INTEGRATION**
+## 1.10 **FASTAPI DATABASE INTEGRATION**
 
-### **ORM Support**
+<a id="1101-orm-support"></a>
+
+### 1.10.1 **ORM Support**
 - **SQLAlchemy**: Most popular Python ORM
 - Defines database models as Python classes
 - Database-agnostic (works with PostgreSQL, MySQL, SQLite)
 - Session management via dependency injection
 
-### **Database Session Pattern**
+<a id="1102-database-session-pattern"></a>
+
+### 1.10.2 **Database Session Pattern**
 - Create session for each request
 - Use dependency injection to provide session
 - Automatically close session after request
 - Transaction management
 
-### **Async Database Support**
+<a id="1103-async-database-support"></a>
+
+### 1.10.3 **Async Database Support**
 - Use async database drivers for better performance
 - Non-blocking database queries
 - Higher concurrency
@@ -347,15 +522,19 @@
 
 <a id="11-fastapi-testing-concepts"></a>
 
-## **11. FASTAPI TESTING CONCEPTS**
+## 1.11 **FASTAPI TESTING CONCEPTS**
 
-### **Why Testing Matters**
+<a id="1111-why-testing-matters"></a>
+
+### 1.11.1 **Why Testing Matters**
 - Ensures API behaves as expected
 - Catches bugs before production
 - Validates business logic
 - Regression testing
 
-### **Testing Approaches**
+<a id="1112-testing-approaches"></a>
+
+### 1.11.2 **Testing Approaches**
 - **Unit Tests**: Test individual functions
 - **Integration Tests**: Test API endpoints with TestClient
 - **Dependency Overrides**: Mock databases, external services
@@ -365,28 +544,36 @@
 
 <a id="12-fastapi-production-deployment"></a>
 
-## **12. FASTAPI PRODUCTION DEPLOYMENT**
+## 1.12 **FASTAPI PRODUCTION DEPLOYMENT**
 
-### **ASGI Server (Uvicorn)**
+<a id="1121-asgi-server-uvicorn"></a>
+
+### 1.12.1 **ASGI Server (Uvicorn)**
 - Development: Single worker with --reload
 - Production: Multiple workers for concurrency
 - Process manager (Gunicorn + Uvicorn workers)
 - Use environment variables for config
 
-### **Containerization**
+<a id="1122-containerization"></a>
+
+### 1.12.2 **Containerization**
 - Docker containers for consistency
 - Multi-stage builds for smaller images
 - Docker Compose for local development
 - Kubernetes for production orchestration
 
-### **Performance Optimization**
+<a id="1123-performance-optimization"></a>
+
+### 1.12.3 **Performance Optimization**
 - Use async for I/O-bound operations
 - Database connection pooling
 - Response caching where appropriate
 - CDN for static content
 - Load balancing across instances
 
-### **Monitoring & Logging**
+<a id="1124-monitoring-logging"></a>
+
+### 1.12.4 **Monitoring & Logging**
 - Application logs in JSON format
 - Centralized logging (ELK stack)
 - Performance metrics (Prometheus + Grafana)
@@ -397,9 +584,11 @@
 
 <a id="13-real-world-fastapi-usage"></a>
 
-## **13. REAL-WORLD FASTAPI USAGE**
+## 1.13 **REAL-WORLD FASTAPI USAGE**
 
-### **When to Use FastAPI**
+<a id="1131-when-to-use-fastapi"></a>
+
+### 1.13.1 **When to Use FastAPI**
 - Building REST APIs
 - Microservices architecture
 - Real-time applications with WebSocket
@@ -407,12 +596,16 @@
 - Data processing pipelines
 - IoT backend services
 
-### **When NOT to Use FastAPI**
+<a id="1132-when-not-to-use-fastapi"></a>
+
+### 1.13.2 **When NOT to Use FastAPI**
 - Traditional server-rendered web apps (use Django)
 - Simple static websites
 - Heavy computational tasks without async benefits
 
-### **FastAPI vs Other Frameworks**
+<a id="1133-fastapi-vs-other-frameworks"></a>
+
+### 1.13.3 **FastAPI vs Other Frameworks**
 
 **vs Flask**
 - FastAPI: Better performance, automatic docs, type safety
@@ -430,9 +623,11 @@
 
 <a id="14-key-takeaways-for-production"></a>
 
-## **14. KEY TAKEAWAYS FOR PRODUCTION**
+## 1.14 **KEY TAKEAWAYS FOR PRODUCTION**
 
-### **Must Know Concepts**
+<a id="1141-must-know-concepts"></a>
+
+### 1.14.1 **Must Know Concepts**
 1. **Async/await**: Non-blocking I/O operations
 2. **Type hints**: Enable automatic validation and docs
 3. **Dependency injection**: Reusable components pattern
@@ -444,7 +639,9 @@
 9. **Security**: OAuth2, JWT, input validation
 10. **Testing**: TestClient for endpoint testing
 
-### **Production Checklist**
+<a id="1142-production-checklist"></a>
+
+### 1.14.2 **Production Checklist**
 - ✅ Use environment variables for configuration
 - ✅ Implement proper logging and monitoring
 - ✅ Set up health check endpoints
@@ -456,7 +653,9 @@
 - ✅ Set up CI/CD pipelines
 - ✅ Monitor performance and errors
 
-### **Common Pitfalls to Avoid**
+<a id="1143-common-pitfalls-to-avoid"></a>
+
+### 1.14.3 **Common Pitfalls to Avoid**
 - ❌ Blocking I/O in async functions
 - ❌ Not closing database connections
 - ❌ Hardcoding secrets in code
@@ -470,13 +669,15 @@
 
 <a id="complete-fastapi-learning-guide"></a>
 
-# Complete FastAPI Learning Guide
+# 2. Complete FastAPI Learning Guide
 
 <a id="part-1-core-concepts-fundamentals"></a>
 
-## 📚 PART 1: CORE CONCEPTS & FUNDAMENTALS
+## 2.1 📚 PART 1: CORE CONCEPTS & FUNDAMENTALS
 
-### 1. What is FastAPI?
+<a id="211-what-is-fastapi"></a>
+
+### 2.1.1 What is FastAPI?
 FastAPI is a modern, high-performance web framework for building APIs with Python 3.7+ based on standard Python type hints. It's designed to be fast (comparable to NodeJS and Go), easy to code, and reduces about 40% of developer-induced errors. It automatically generates interactive API documentation and validates request/response data using Pydantic models.
 
 **Key Features:**
@@ -489,7 +690,9 @@ FastAPI is a modern, high-performance web framework for building APIs with Pytho
 
 ---
 
-### 2. ASGI (Asynchronous Server Gateway Interface)
+<a id="212-asgi-asynchronous-server-gateway-interface"></a>
+
+### 2.1.2 ASGI (Asynchronous Server Gateway Interface)
 ASGI is the spiritual successor to WSGI, designed to handle asynchronous Python web applications. FastAPI is built on top of Starlette (an ASGI framework), which allows it to handle async/await patterns efficiently. This makes FastAPI capable of handling thousands of concurrent connections, WebSockets, and long-running requests without blocking, making it ideal for modern real-time applications.
 
 **Why ASGI matters:**
@@ -500,7 +703,9 @@ ASGI is the spiritual successor to WSGI, designed to handle asynchronous Python 
 
 ---
 
-### 3. REST API Principles
+<a id="213-rest-api-principles"></a>
+
+### 2.1.3 REST API Principles
 REST (Representational State Transfer) is an architectural style where resources are identified by URLs and manipulated using standard HTTP methods:
 - **GET** - Retrieve resources (e.g., get user details)
 - **POST** - Create new resources (e.g., create new user)
@@ -516,7 +721,9 @@ REST (Representational State Transfer) is an architectural style where resources
 
 ---
 
-### 4. Path Operations & Routing
+<a id="214-path-operations-routing"></a>
+
+### 2.1.4 Path Operations & Routing
 Path operations define how your API responds to different endpoints and HTTP methods. In FastAPI, decorators like `@app.get()`, `@app.post()` bind URL paths to Python functions.
 
 **Key concepts:**
@@ -527,7 +734,9 @@ Path operations define how your API responds to different endpoints and HTTP met
 
 ---
 
-### 5. Dependency Injection System
+<a id="215-dependency-injection-system"></a>
+
+### 2.1.5 Dependency Injection System
 FastAPI's dependency injection allows you to declare reusable logic (database connections, authentication, pagination) that gets automatically executed before your path operation. 
 
 **Benefits:**
@@ -546,7 +755,9 @@ FastAPI's dependency injection allows you to declare reusable logic (database co
 
 ---
 
-### 6. Request & Response Lifecycle
+<a id="216-request-response-lifecycle"></a>
+
+### 2.1.6 Request & Response Lifecycle
 
 **Complete request flow:**
 1. Client sends HTTP request to FastAPI server
@@ -563,7 +774,9 @@ This entire pipeline provides **type safety** and **automatic validation** at ev
 
 ---
 
-### 7. Automatic API Documentation
+<a id="217-automatic-api-documentation"></a>
+
+### 2.1.7 Automatic API Documentation
 FastAPI automatically generates interactive API documentation using OpenAPI standards.
 
 **Two built-in interfaces:**
@@ -579,7 +792,9 @@ FastAPI automatically generates interactive API documentation using OpenAPI stan
 
 ---
 
-### 8. Type Hints & Validation Power
+<a id="218-type-hints-validation-power"></a>
+
+### 2.1.8 Type Hints & Validation Power
 Python type hints (`: str`, `: int`, etc.) drive FastAPI's entire validation system.
 
 **What type hints enable:**
@@ -604,15 +819,19 @@ def get_user(user_id: int, include_posts: bool = False) -> UserResponse:
 
 <a id="part-2-pydantic-essentials"></a>
 
-## 💡 PART 2: PYDANTIC ESSENTIALS
+## 2.2 💡 PART 2: PYDANTIC ESSENTIALS
 
-### Understanding Pydantic Models
+<a id="221-understanding-pydantic-models"></a>
+
+### 2.2.1 Understanding Pydantic Models
 
 Pydantic is a data validation library that uses Python type hints. In FastAPI, Pydantic models define the structure of request/response data.
 
 ---
 
-### 1. Basic Model Structure
+<a id="222-basic-model-structure"></a>
+
+### 2.2.2 Basic Model Structure
 
 ```python
 from pydantic import BaseModel
@@ -635,7 +854,9 @@ class User(BaseModel):
 
 ---
 
-### 2. Field Validation with Field()
+<a id="223-field-validation-with-field"></a>
+
+### 2.2.3 Field Validation with Field()
 
 ```python
 from pydantic import BaseModel, Field
@@ -658,7 +879,9 @@ class Product(BaseModel):
 
 ---
 
-### 3. Constrained Types
+<a id="224-constrained-types"></a>
+
+### 2.2.4 Constrained Types
 
 ```python
 from pydantic import BaseModel, conint, constr, confloat
@@ -673,7 +896,9 @@ class RestrictedModel(BaseModel):
 
 ---
 
-### 4. Special Types
+<a id="225-special-types"></a>
+
+### 2.2.5 Special Types
 
 ```python
 from pydantic import BaseModel, EmailStr, HttpUrl, SecretStr
@@ -690,7 +915,9 @@ class AdvancedUser(BaseModel):
 
 ---
 
-### 5. Collections & Nested Models
+<a id="226-collections-nested-models"></a>
+
+### 2.2.6 Collections & Nested Models
 
 ```python
 from typing import List, Dict, Optional
@@ -721,7 +948,9 @@ user = UserWithAddress(
 
 ---
 
-### 6. Custom Validators
+<a id="227-custom-validators"></a>
+
+### 2.2.7 Custom Validators
 
 ```python
 from pydantic import BaseModel, validator
@@ -751,7 +980,9 @@ class Order(BaseModel):
 
 ---
 
-### 7. Root Validators (Cross-field validation)
+<a id="228-root-validators-cross-field-validation"></a>
+
+### 2.2.8 Root Validators (Cross-field validation)
 
 ```python
 from pydantic import BaseModel, root_validator
@@ -780,7 +1011,9 @@ class Discount(BaseModel):
 
 ---
 
-### 8. Model Configuration
+<a id="229-model-configuration"></a>
+
+### 2.2.9 Model Configuration
 
 ```python
 class ConfiguredModel(BaseModel):
@@ -808,7 +1041,9 @@ class ConfiguredModel(BaseModel):
 
 ---
 
-### 9. Model Methods
+<a id="2210-model-methods"></a>
+
+### 2.2.10 Model Methods
 
 ```python
 class User(BaseModel):
@@ -836,15 +1071,19 @@ class User(BaseModel):
 
 <a id="part-3-sqlalchemy-integration"></a>
 
-## 🗄️ PART 3: SQLALCHEMY INTEGRATION
+## 2.3 🗄️ PART 3: SQLALCHEMY INTEGRATION
 
-### Understanding SQLAlchemy
+<a id="231-understanding-sqlalchemy"></a>
+
+### 2.3.1 Understanding SQLAlchemy
 
 SQLAlchemy is a SQL toolkit and ORM (Object-Relational Mapping) for Python. It allows you to interact with databases using Python objects instead of writing raw SQL.
 
 ---
 
-### 1. Core Concepts
+<a id="232-core-concepts"></a>
+
+### 2.3.2 Core Concepts
 
 **ORM (Object-Relational Mapping):**
 - Maps database tables to Python classes
@@ -864,7 +1103,9 @@ SQLAlchemy is a SQL toolkit and ORM (Object-Relational Mapping) for Python. It a
 
 ---
 
-### 2. Setting Up Database Connection
+<a id="233-setting-up-database-connection"></a>
+
+### 2.3.3 Setting Up Database Connection
 
 ```python
 from sqlalchemy import create_engine
@@ -891,7 +1132,9 @@ Base = declarative_base()
 
 ---
 
-### 3. Defining SQLAlchemy Models
+<a id="234-defining-sqlalchemy-models"></a>
+
+### 2.3.4 Defining SQLAlchemy Models
 
 ```python
 from sqlalchemy import Column, Integer, String, Boolean, Float, DateTime, ForeignKey
@@ -935,7 +1178,9 @@ class Post(Base):
 
 ---
 
-### 4. Pydantic Schemas for SQLAlchemy Models
+<a id="235-pydantic-schemas-for-sqlalchemy-models"></a>
+
+### 2.3.5 Pydantic Schemas for SQLAlchemy Models
 
 ```python
 from pydantic import BaseModel
@@ -996,7 +1241,9 @@ class UserWithPosts(UserResponse):
 
 ---
 
-### 5. Database Dependency
+<a id="236-database-dependency"></a>
+
+### 2.3.6 Database Dependency
 
 ```python
 from typing import Generator
@@ -1020,7 +1267,9 @@ def get_user(user_id: int, db: Session = Depends(get_db)):
 
 ---
 
-### 6. Common CRUD Operations
+<a id="237-common-crud-operations"></a>
+
+### 2.3.7 Common CRUD Operations
 
 ```python
 from sqlalchemy.orm import Session
@@ -1087,7 +1336,9 @@ def delete_user(db: Session, user_id: int):
 
 ---
 
-### 7. Complete FastAPI + SQLAlchemy Example
+<a id="238-complete-fastapi-sqlalchemy-example"></a>
+
+### 2.3.8 Complete FastAPI + SQLAlchemy Example
 
 ```python
 from fastapi import FastAPI, Depends, HTTPException
@@ -1142,9 +1393,11 @@ def delete_user_endpoint(user_id: int, db: Session = Depends(get_db)):
 
 <a id="part-4-microservices-concepts"></a>
 
-## 🏗️ PART 4: MICROSERVICES CONCEPTS
+## 2.4 🏗️ PART 4: MICROSERVICES CONCEPTS
 
-### What are Microservices?
+<a id="241-what-are-microservices"></a>
+
+### 2.4.1 What are Microservices?
 
 Microservices architecture breaks down applications into small, independent services that communicate via APIs (usually REST or message queues).
 
@@ -1154,7 +1407,9 @@ Microservices architecture breaks down applications into small, independent serv
 
 ---
 
-### Key Microservices Principles
+<a id="242-key-microservices-principles"></a>
+
+### 2.4.2 Key Microservices Principles
 
 **1. Single Responsibility**
 - Each service handles ONE business capability
@@ -1183,7 +1438,9 @@ Microservices architecture breaks down applications into small, independent serv
 
 ---
 
-### FastAPI in Microservices
+<a id="243-fastapi-in-microservices"></a>
+
+### 2.4.3 FastAPI in Microservices
 
 **Why FastAPI is great for microservices:**
 - Fast performance (critical for service-to-service calls)
@@ -1194,7 +1451,9 @@ Microservices architecture breaks down applications into small, independent serv
 
 ---
 
-### Service Communication Patterns
+<a id="244-service-communication-patterns"></a>
+
+### 2.4.4 Service Communication Patterns
 
 **1. Synchronous (REST API calls)**
 ```python
@@ -1241,7 +1500,9 @@ def on_order_created(event_data):
 
 ---
 
-### API Gateway Pattern
+<a id="245-api-gateway-pattern"></a>
+
+### 2.4.5 API Gateway Pattern
 
 API Gateway sits in front of all microservices, routing requests to appropriate services.
 
@@ -1275,7 +1536,9 @@ async def get_product(product_id: int):
 
 ---
 
-### Service Discovery
+<a id="246-service-discovery"></a>
+
+### 2.4.6 Service Discovery
 
 Services need to find each other. Solutions:
 - **Static configuration** (hardcoded URLs) - Simple but inflexible
@@ -1292,7 +1555,9 @@ ORDER_SERVICE_URL = os.getenv("ORDER_SERVICE_URL", "http://localhost:8002")
 
 ---
 
-### Health Checks & Monitoring
+<a id="247-health-checks-monitoring"></a>
+
+### 2.4.7 Health Checks & Monitoring
 
 Each service should expose health endpoints:
 
@@ -1318,7 +1583,9 @@ def db_health_check(db: Session = Depends(get_db)):
 
 ---
 
-### Docker for Microservices
+<a id="248-docker-for-microservices"></a>
+
+### 2.4.8 Docker for Microservices
 
 **Dockerfile for FastAPI service:**
 ```dockerfile
@@ -1362,7 +1629,9 @@ services:
 
 ---
 
-### Best Practices
+<a id="249-best-practices"></a>
+
+### 2.4.9 Best Practices
 
 **1. Keep services small and focused**
 - If a service is doing too much, split it
@@ -1394,9 +1663,11 @@ services:
 
 <a id="quick-reference"></a>
 
-## 🚀 QUICK REFERENCE
+## 2.5 🚀 QUICK REFERENCE
 
-### Running FastAPI
+<a id="251-running-fastapi"></a>
+
+### 2.5.1 Running FastAPI
 
 ```bash
 # Install
@@ -1413,7 +1684,9 @@ http://localhost:8000/docs  (Swagger UI)
 http://localhost:8000/redoc (ReDoc)
 ```
 
-### Project Structure
+<a id="252-project-structure"></a>
+
+### 2.5.2 Project Structure
 ```
 my_service/
 ├── main.py              # FastAPI app
@@ -1442,9 +1715,11 @@ Here are the points short and precise:
 
 <a id="point-1-response-serialization-how-data-converts-t"></a>
 
-## 📌 POINT 1: Response Serialization - How Data Converts to JSON
+# 3. 📌 POINT 1: Response Serialization - How Data Converts to JSON
 
-### What FastAPI Returns:
+<a id="31-what-fastapi-returns"></a>
+
+## 3.1 What FastAPI Returns:
 
 **Basic Types → JSON directly**
 - Dict → JSON object
@@ -1489,9 +1764,13 @@ def get_user(user_id: int, db: Session = Depends(get_db)):
 
 ---
 
-## 📌 POINT 2: PATCH vs PUT
+<a id="32-point-2-patch-vs-put"></a>
 
-### PUT - Full Replacement
+## 3.2 📌 POINT 2: PATCH vs PUT
+
+<a id="33-put-full-replacement"></a>
+
+## 3.3 PUT - Full Replacement
 - Replace **entire resource**
 - ALL fields must be sent
 - Missing fields = removed/null
@@ -1510,7 +1789,9 @@ def update_full(user_id: int, user: UserUpdate):
     db_user.age = user.age
 ```
 
-### PATCH - Partial Update
+<a id="34-patch-partial-update"></a>
+
+## 3.4 PATCH - Partial Update
 - Update **only specific fields**
 - Send only fields to change
 - Other fields unchanged
@@ -1535,9 +1816,13 @@ def update_partial(user_id: int, user: UserPatch):
 
 ---
 
-## 📌 POINT 3: Path Parameters vs Query Parameters - Route Order Issue
+<a id="35-point-3-path-parameters-vs-query-parameters-route-order-i"></a>
 
-### The Problem:
+## 3.5 📌 POINT 3: Path Parameters vs Query Parameters - Route Order Issue
+
+<a id="36-the-problem"></a>
+
+## 3.6 The Problem:
 ```python
 @app.get("/users/me")  # Specific route
 def get_current_user():
@@ -1565,7 +1850,9 @@ def get_current_user():
 - Treats "me" as `user_id`
 - Tries to convert "me" to int → **Error!**
 
-### The Solution:
+<a id="37-the-solution"></a>
+
+## 3.7 The Solution:
 **Always put specific routes BEFORE generic ones**
 
 ```python
@@ -1595,11 +1882,11 @@ def get_user(user_id: int):
 
 <a id="python-typing-library-quick-notes"></a>
 
-# Python typing Library - Quick Notes
+# 4. Python typing Library - Quick Notes
 
 <a id="basic-types"></a>
 
-## Basic Types
+## 4.1 Basic Types
 ```python
 from typing import List, Dict, Set, Tuple, Optional
 
@@ -1613,7 +1900,7 @@ coords: Tuple[float, float] = (10.5, 20.3)
 
 <a id="optional-union"></a>
 
-## Optional & Union
+## 4.2 Optional & Union
 ```python
 from typing import Optional, Union
 
@@ -1628,7 +1915,7 @@ def process(data: Union[int, str]) -> str:
 
 <a id="any-callable"></a>
 
-## Any & Callable
+## 4.3 Any & Callable
 ```python
 from typing import Any, Callable
 
@@ -1642,7 +1929,7 @@ def executor(func: Callable[[int, int], int]) -> int:
 
 <a id="typealias-generic-types"></a>
 
-## TypeAlias & Generic Types
+## 4.4 TypeAlias & Generic Types
 ```python
 from typing import TypeAlias, List, Dict
 
@@ -1656,7 +1943,7 @@ def get_user(id: UserId) -> UserData:
 
 <a id="common-collections"></a>
 
-## Common Collections
+## 4.5 Common Collections
 ```python
 from typing import List, Dict, Set, Tuple
 
@@ -1668,7 +1955,7 @@ point: Tuple[int, int, int] = (1, 2, 3)
 
 <a id="protocol-structural-typing"></a>
 
-## Protocol (Structural Typing)
+## 4.6 Protocol (Structural Typing)
 ```python
 from typing import Protocol
 
@@ -1681,7 +1968,7 @@ def render(obj: Drawable) -> None:
 
 <a id="literal-final"></a>
 
-## Literal & Final
+## 4.7 Literal & Final
 ```python
 from typing import Literal, Final
 
@@ -1697,25 +1984,21 @@ MAX_SIZE: Final = 100
 
 <a id="key-points"></a>
 
-## Key Points
+## 4.8 Key Points
 - **Type hints don't enforce at runtime** - use mypy/pyright for checking
 - **Use Optional[T]** instead of T | None for Python < 3.10
 - **from __future__ import annotations** enables newer syntax in older Python
 - **typing.cast()** for explicit type conversions when needed
 
 ---
----
----
-
----
 
 <a id="python-pydantic-quick-notes"></a>
 
-# Python Pydantic - Quick Notes
+# 5. Python Pydantic - Quick Notes
 
 <a id="installation-basic-model"></a>
 
-## Installation & Basic Model
+## 5.1 Installation & Basic Model
 ```python
 # pip install pydantic
 
@@ -1744,7 +2027,7 @@ user.model_dump_json()  # '{"id":1,"name":"John",...}'
 
 <a id="type-validation-automatic"></a>
 
-## Type Validation (Automatic)
+## 5.2 Type Validation (Automatic)
 ```python
 from pydantic import BaseModel
 
@@ -1767,7 +2050,7 @@ except Exception as e:
 
 <a id="optional-union-types"></a>
 
-## Optional & Union Types
+## 5.3 Optional & Union Types
 ```python
 from typing import Optional, Union
 from pydantic import BaseModel
@@ -1783,7 +2066,7 @@ user = User(name="John")  # Valid (email is None)
 
 <a id="field-validation"></a>
 
-## Field Validation
+## 5.4 Field Validation
 ```python
 from pydantic import BaseModel, Field
 
@@ -1803,7 +2086,7 @@ user = User(id=1, name="John", age=25, email="john@example.com")
 
 <a id="custom-validators"></a>
 
-## Custom Validators
+## 5.5 Custom Validators
 ```python
 from pydantic import BaseModel, field_validator, model_validator
 
@@ -1838,7 +2121,7 @@ print(user.email)  # john@example.com (lowercased)
 
 <a id="nested-models"></a>
 
-## Nested Models
+## 5.6 Nested Models
 ```python
 from pydantic import BaseModel
 from typing import List
@@ -1864,7 +2147,7 @@ print(user.address.city)  # NYC
 
 <a id="lists-dictionaries"></a>
 
-## Lists & Dictionaries
+## 5.7 Lists & Dictionaries
 ```python
 from pydantic import BaseModel
 from typing import List, Dict
@@ -1886,7 +2169,7 @@ print(team.scores["Alice"])  # 95
 
 <a id="parse-json-dict"></a>
 
-## Parse JSON/Dict
+## 5.8 Parse JSON/Dict
 ```python
 from pydantic import BaseModel
 
@@ -1909,7 +2192,7 @@ users = [User(**data) for data in users_data]
 
 <a id="config-settings"></a>
 
-## Config & Settings
+## 5.9 Config & Settings
 ```python
 from pydantic import BaseModel, ConfigDict
 
@@ -1931,7 +2214,7 @@ print(user.name)  # "John" (stripped)
 
 <a id="environment-variables"></a>
 
-## Environment Variables
+## 5.10 Environment Variables
 ```python
 from pydantic_settings import BaseSettings
 
@@ -1951,7 +2234,7 @@ print(settings.database_url)
 
 <a id="exclude-include-fields"></a>
 
-## Exclude/Include Fields
+## 5.11 Exclude/Include Fields
 ```python
 from pydantic import BaseModel
 
@@ -1974,7 +2257,7 @@ user.model_dump(include={'id', 'name'})
 
 <a id="field-aliases"></a>
 
-## Field Aliases
+## 5.12 Field Aliases
 ```python
 from pydantic import BaseModel, Field
 
@@ -1992,7 +2275,7 @@ print(user.email)  # john@example.com
 
 <a id="common-field-constraints"></a>
 
-## Common Field Constraints
+## 5.13 Common Field Constraints
 ```python
 from pydantic import BaseModel, Field
 
@@ -2016,7 +2299,7 @@ class Example(BaseModel):
 
 <a id="error-handling"></a>
 
-## Error Handling
+## 5.14 Error Handling
 ```python
 from pydantic import BaseModel, ValidationError
 
@@ -2034,7 +2317,7 @@ except ValidationError as e:
 
 <a id="key-points-2"></a>
 
-## Key Points
+## 5.15 Key Points
 - **Automatic validation** on object creation
 - **Type coercion** - converts compatible types automatically
 - **Data parsing** from JSON/dict easily
@@ -2049,94 +2332,135 @@ except ValidationError as e:
 
 <a id="python-sqlalchemy-quick-notes"></a>
 
-# Python SQLAlchemy - Quick Notes
+# 6. Python SQLAlchemy - Quick Notes
 
+---
 
 <a id="sqlalchemy-vs-sql-complete-function-reference"></a>
 
-# SQLAlchemy vs SQL: Complete Function Reference
+# 7. SQLAlchemy vs SQL: Complete Function Reference
 
 <a id="core-query-functions"></a>
 
-## Core Query Functions
+## 7.1 Core Query Functions
 
-### SELECT Operations
+<a id="711-select-operations"></a>
+
+### 7.1.1 SELECT Operations
 - **SQL**: `SELECT column FROM table`
 - **SQLAlchemy**: `session.query(Model.column)` or `select(Model.column)`
 
-### WHERE Clause
+<a id="712-where-clause"></a>
+
+### 7.1.2 WHERE Clause
 - **SQL**: `WHERE column = value`
 - **SQLAlchemy**: `.filter(Model.column == value)` or `.where(Model.column == value)`
 
-### AND/OR Conditions
+<a id="713-andor-conditions"></a>
+
+### 7.1.3 AND/OR Conditions
 - **SQL**: `WHERE col1 = val1 AND col2 = val2`
 - **SQLAlchemy**: `.filter(and_(Model.col1 == val1, Model.col2 == val2))` or `.filter(Model.col1 == val1, Model.col2 == val2)`
 
-### ORDER BY
+<a id="714-order-by"></a>
+
+### 7.1.4 ORDER BY
 - **SQL**: `ORDER BY column ASC/DESC`
 - **SQLAlchemy**: `.order_by(Model.column.asc())` or `.order_by(Model.column.desc())`
 
-### LIMIT/OFFSET
+<a id="715-limitoffset"></a>
+
+### 7.1.5 LIMIT/OFFSET
 - **SQL**: `LIMIT 10 OFFSET 5`
 - **SQLAlchemy**: `.limit(10).offset(5)`
 
-### JOIN
+<a id="716-join"></a>
+
+### 7.1.6 JOIN
 - **SQL**: `JOIN table2 ON table1.id = table2.foreign_id`
 - **SQLAlchemy**: `.join(Model2, Model1.id == Model2.foreign_id)`
 
-### GROUP BY
+<a id="717-group-by"></a>
+
+### 7.1.7 GROUP BY
 - **SQL**: `GROUP BY column`
 - **SQLAlchemy**: `.group_by(Model.column)`
 
-### HAVING
+<a id="718-having"></a>
+
+### 7.1.8 HAVING
 - **SQL**: `HAVING COUNT(*) > 5`
 - **SQLAlchemy**: `.having(func.count() > 5)`
 
-### COUNT/SUM/AVG
+<a id="719-countsumavg"></a>
+
+### 7.1.9 COUNT/SUM/AVG
 - **SQL**: `COUNT(*), SUM(column), AVG(column)`
 - **SQLAlchemy**: `func.count()`, `func.sum(Model.column)`, `func.avg(Model.column)`
 
-### DISTINCT
+<a id="7110-distinct"></a>
+
+### 7.1.10 DISTINCT
 - **SQL**: `SELECT DISTINCT column`
 - **SQLAlchemy**: `.distinct()` or `select(Model.column).distinct()`
 
-### INSERT
+<a id="7111-insert"></a>
+
+### 7.1.11 INSERT
 - **SQL**: `INSERT INTO table (col1, col2) VALUES (val1, val2)`
 - **SQLAlchemy**: `session.add(Model(col1=val1, col2=val2))`
 
-### UPDATE
+<a id="7112-update"></a>
+
+### 7.1.12 UPDATE
 - **SQL**: `UPDATE table SET column = value WHERE id = 1`
 - **SQLAlchemy**: `.update({Model.column: value})` or modify object + `session.commit()`
 
-### DELETE
+<a id="7113-delete"></a>
+
+### 7.1.13 DELETE
 - **SQL**: `DELETE FROM table WHERE condition`
 - **SQLAlchemy**: `.delete()` or `session.delete(obj)`
 
-### LIKE Pattern
+<a id="7114-like-pattern"></a>
+
+### 7.1.14 LIKE Pattern
 - **SQL**: `WHERE column LIKE '%pattern%'`
 - **SQLAlchemy**: `.filter(Model.column.like('%pattern%'))`
 
-### IN Clause
+<a id="7115-in-clause"></a>
+
+### 7.1.15 IN Clause
 - **SQL**: `WHERE column IN (1, 2, 3)`
 - **SQLAlchemy**: `.filter(Model.column.in_([1, 2, 3]))`
 
-### BETWEEN
+<a id="7116-between"></a>
+
+### 7.1.16 BETWEEN
 - **SQL**: `WHERE column BETWEEN 10 AND 20`
 - **SQLAlchemy**: `.filter(Model.column.between(10, 20))`
 
-### NULL Checks
+<a id="7117-null-checks"></a>
+
+### 7.1.17 NULL Checks
 - **SQL**: `WHERE column IS NULL / IS NOT NULL`
 - **SQLAlchemy**: `.filter(Model.column.is_(None))` or `.filter(Model.column.isnot(None))`
 
-### UNION
+<a id="7118-union"></a>
+
+### 7.1.18 UNION
 - **SQL**: `query1 UNION query2`
 - **SQLAlchemy**: `query1.union(query2)`
 
-### Subqueries
+<a id="7119-subqueries"></a>
+
+### 7.1.19 Subqueries
 - **SQL**: `SELECT * FROM (SELECT ...) AS subq`
 - **SQLAlchemy**: `subq = select(...).subquery()` then use in main query
 
-### CASE Statements
+<a id="7120-case-statements"></a>
+
+### 7.1.20 CASE Statements
 - **SQL**: `CASE WHEN condition THEN result END`
 - **SQLAlchemy**: `case((condition, result), else_=default)`
 
@@ -2144,85 +2468,125 @@ except ValidationError as e:
 
 <a id="20-perfect-examples"></a>
 
-## 20 Perfect Examples
+## 7.2 20 Perfect Examples
 
-### 1. Simple Select All
+<a id="721-simple-select-all"></a>
+
+### 7.2.1 Simple Select All
 **SQL**: `SELECT * FROM users;`
 **SQLAlchemy**: `session.query(User).all()`
 
-### 2. Select Specific Columns
+<a id="722-select-specific-columns"></a>
+
+### 7.2.2 Select Specific Columns
 **SQL**: `SELECT name, email FROM users;`
 **SQLAlchemy**: `session.query(User.name, User.email).all()`
 
-### 3. Filter with WHERE
+<a id="723-filter-with-where"></a>
+
+### 7.2.3 Filter with WHERE
 **SQL**: `SELECT * FROM users WHERE age > 18;`
 **SQLAlchemy**: `session.query(User).filter(User.age > 18).all()`
 
-### 4. Multiple Conditions (AND)
+<a id="724-multiple-conditions-and"></a>
+
+### 7.2.4 Multiple Conditions (AND)
 **SQL**: `SELECT * FROM users WHERE age > 18 AND city = 'NYC';`
 **SQLAlchemy**: `session.query(User).filter(User.age > 18, User.city == 'NYC').all()`
 
-### 5. OR Condition
+<a id="725-or-condition"></a>
+
+### 7.2.5 OR Condition
 **SQL**: `SELECT * FROM users WHERE city = 'NYC' OR city = 'LA';`
 **SQLAlchemy**: `session.query(User).filter(or_(User.city == 'NYC', User.city == 'LA')).all()`
 
-### 6. Order By Descending
+<a id="726-order-by-descending"></a>
+
+### 7.2.6 Order By Descending
 **SQL**: `SELECT * FROM users ORDER BY created_at DESC;`
 **SQLAlchemy**: `session.query(User).order_by(User.created_at.desc()).all()`
 
-### 7. Limit Results
+<a id="727-limit-results"></a>
+
+### 7.2.7 Limit Results
 **SQL**: `SELECT * FROM users LIMIT 10;`
 **SQLAlchemy**: `session.query(User).limit(10).all()`
 
-### 8. Pagination
+<a id="728-pagination"></a>
+
+### 7.2.8 Pagination
 **SQL**: `SELECT * FROM users LIMIT 10 OFFSET 20;`
 **SQLAlchemy**: `session.query(User).limit(10).offset(20).all()`
 
-### 9. Count Records
+<a id="729-count-records"></a>
+
+### 7.2.9 Count Records
 **SQL**: `SELECT COUNT(*) FROM users;`
 **SQLAlchemy**: `session.query(func.count(User.id)).scalar()`
 
-### 10. Group By with Count
+<a id="7210-group-by-with-count"></a>
+
+### 7.2.10 Group By with Count
 **SQL**: `SELECT city, COUNT(*) FROM users GROUP BY city;`
 **SQLAlchemy**: `session.query(User.city, func.count(User.id)).group_by(User.city).all()`
 
-### 11. Join Tables
+<a id="7211-join-tables"></a>
+
+### 7.2.11 Join Tables
 **SQL**: `SELECT users.*, orders.* FROM users JOIN orders ON users.id = orders.user_id;`
 **SQLAlchemy**: `session.query(User, Order).join(Order).all()`
 
-### 12. Left Join
+<a id="7212-left-join"></a>
+
+### 7.2.12 Left Join
 **SQL**: `SELECT * FROM users LEFT JOIN orders ON users.id = orders.user_id;`
 **SQLAlchemy**: `session.query(User).outerjoin(Order).all()`
 
-### 13. LIKE Pattern Match
+<a id="7213-like-pattern-match"></a>
+
+### 7.2.13 LIKE Pattern Match
 **SQL**: `SELECT * FROM users WHERE email LIKE '%@gmail.com';`
 **SQLAlchemy**: `session.query(User).filter(User.email.like('%@gmail.com')).all()`
 
-### 14. IN Clause
+<a id="7214-in-clause"></a>
+
+### 7.2.14 IN Clause
 **SQL**: `SELECT * FROM users WHERE id IN (1, 2, 3, 4);`
 **SQLAlchemy**: `session.query(User).filter(User.id.in_([1, 2, 3, 4])).all()`
 
-### 15. IS NULL Check
+<a id="7215-is-null-check"></a>
+
+### 7.2.15 IS NULL Check
 **SQL**: `SELECT * FROM users WHERE deleted_at IS NULL;`
 **SQLAlchemy**: `session.query(User).filter(User.deleted_at.is_(None)).all()`
 
-### 16. Insert Record
+<a id="7216-insert-record"></a>
+
+### 7.2.16 Insert Record
 **SQL**: `INSERT INTO users (name, email) VALUES ('John', 'john@example.com');`
 **SQLAlchemy**: `session.add(User(name='John', email='john@example.com')); session.commit()`
 
-### 17. Update Record
+<a id="7217-update-record"></a>
+
+### 7.2.17 Update Record
 **SQL**: `UPDATE users SET email = 'new@example.com' WHERE id = 5;`
 **SQLAlchemy**: `session.query(User).filter(User.id == 5).update({'email': 'new@example.com'}); session.commit()`
 
-### 18. Delete Record
+<a id="7218-delete-record"></a>
+
+### 7.2.18 Delete Record
 **SQL**: `DELETE FROM users WHERE id = 5;`
 **SQLAlchemy**: `session.query(User).filter(User.id == 5).delete(); session.commit()`
 
-### 19. Aggregate Functions
+<a id="7219-aggregate-functions"></a>
+
+### 7.2.19 Aggregate Functions
 **SQL**: `SELECT AVG(age), MAX(age), MIN(age) FROM users;`
 **SQLAlchemy**: `session.query(func.avg(User.age), func.max(User.age), func.min(User.age)).first()`
 
-### 20. Subquery
+<a id="7220-subquery"></a>
+
+### 7.2.20 Subquery
 **SQL**: `SELECT * FROM users WHERE age > (SELECT AVG(age) FROM users);`
 **SQLAlchemy**: 
 ```python
@@ -2233,7 +2597,7 @@ session.query(User).filter(User.age > subq).all()
 
 <a id="installation-setup"></a>
 
-## Installation & Setup
+## 7.3 Installation & Setup
 ```python
 # pip install sqlalchemy
 
@@ -2250,7 +2614,7 @@ Base = declarative_base()
 
 <a id="define-models-orm"></a>
 
-## Define Models (ORM)
+## 7.4 Define Models (ORM)
 ```python
 class User(Base):
     __tablename__ = 'users'
@@ -2280,7 +2644,7 @@ Base.metadata.create_all(engine)
 
 <a id="session-management"></a>
 
-## Session Management
+## 7.5 Session Management
 ```python
 # Create session
 Session = sessionmaker(bind=engine)
@@ -2294,7 +2658,7 @@ with Session() as session:
 
 <a id="insert-create"></a>
 
-## INSERT (Create)
+## 7.6 INSERT (Create)
 ```python
 # Single insert
 user = User(name="John", email="john@example.com", age=25)
@@ -2312,7 +2676,7 @@ session.commit()
 
 <a id="select-read"></a>
 
-## SELECT (Read)
+## 7.7 SELECT (Read)
 ```python
 # Get all
 users = session.query(User).all()
@@ -2347,7 +2711,7 @@ count = session.query(User).count()
 
 <a id="update"></a>
 
-## UPDATE
+## 7.8 UPDATE
 ```python
 # Method 1: Get and modify
 user = session.query(User).filter_by(id=1).first()
@@ -2365,7 +2729,7 @@ session.commit()
 
 <a id="delete"></a>
 
-## DELETE
+## 7.9 DELETE
 ```python
 # Method 1: Get and delete
 user = session.query(User).filter_by(id=1).first()
@@ -2383,7 +2747,7 @@ session.commit()
 
 <a id="relationships-joins"></a>
 
-## Relationships & Joins
+## 7.10 Relationships & Joins
 ```python
 # Access related data
 user = session.query(User).filter_by(id=1).first()
@@ -2403,7 +2767,7 @@ users = session.query(User).join(Post).filter(
 
 <a id="common-query-filters"></a>
 
-## Common Query Filters
+## 7.11 Common Query Filters
 ```python
 from sqlalchemy import and_, or_, not_
 
@@ -2446,7 +2810,7 @@ users = session.query(User).filter(User.email != None).all()
 
 <a id="common-column-types"></a>
 
-## Common Column Types
+## 7.12 Common Column Types
 ```python
 from sqlalchemy import Integer, String, Float, Boolean, DateTime, Text, Date
 
@@ -2461,7 +2825,7 @@ Column(Date)              # Date only
 
 <a id="column-constraints"></a>
 
-## Column Constraints
+## 7.13 Column Constraints
 ```python
 Column(Integer, primary_key=True)           # Primary key
 Column(String(50), nullable=False)          # NOT NULL
@@ -2473,7 +2837,7 @@ Column(Integer, ForeignKey('users.id'))     # Foreign key
 
 <a id="raw-sql-queries"></a>
 
-## Raw SQL Queries
+## 7.14 Raw SQL Queries
 ```python
 from sqlalchemy import text
 
@@ -2489,7 +2853,7 @@ result = session.query(User).from_statement(
 
 <a id="transactions"></a>
 
-## Transactions
+## 7.15 Transactions
 ```python
 try:
     user = User(name="John")
@@ -2505,7 +2869,7 @@ finally:
 
 <a id="key-points-3"></a>
 
-## Key Points
+## 7.16 Key Points
 - **Engine** = database connection
 - **Base** = base class for models
 - **Session** = handles transactions
@@ -2520,18 +2884,18 @@ finally:
 
 <a id="python-os-library-quick-notes"></a>
 
-# Python os Library - Quick Notes
+# 8. Python os Library - Quick Notes
 
 <a id="import"></a>
 
-## Import
+## 8.1 Import
 ```python
 import os
 ```
 
 <a id="current-directory"></a>
 
-## Current Directory
+## 8.2 Current Directory
 ```python
 # Get current working directory
 current_dir = os.getcwd()
@@ -2546,7 +2910,7 @@ os.chdir('..')
 
 <a id="file-directory-operations"></a>
 
-## File & Directory Operations
+## 8.3 File & Directory Operations
 ```python
 # Create directory
 os.mkdir('new_folder')
@@ -2572,7 +2936,7 @@ os.unlink('file.txt')
 
 <a id="list-directory-contents"></a>
 
-## List Directory Contents
+## 8.4 List Directory Contents
 ```python
 # List all files and folders
 items = os.listdir('.')  # Current directory
@@ -2590,7 +2954,7 @@ for item in os.listdir('.'):
 
 <a id="check-file-directory-existence"></a>
 
-## Check File/Directory Existence
+## 8.5 Check File/Directory Existence
 ```python
 # Check if path exists
 os.path.exists('file.txt')  # True or False
@@ -2612,7 +2976,7 @@ os.path.isabs('file.txt')    # False
 
 <a id="path-operations"></a>
 
-## Path Operations
+## 8.6 Path Operations
 ```python
 # Join paths (works across OS)
 path = os.path.join('folder', 'subfolder', 'file.txt')
@@ -2642,7 +3006,7 @@ name, ext = os.path.splitext('document.pdf')
 
 <a id="file-information"></a>
 
-## File Information
+## 8.7 File Information
 ```python
 # Get file size (bytes)
 size = os.path.getsize('file.txt')
@@ -2660,7 +3024,7 @@ mode = os.stat('file.txt').st_mode
 
 <a id="walk-directory-tree"></a>
 
-## Walk Directory Tree
+## 8.8 Walk Directory Tree
 ```python
 # Traverse all subdirectories
 for root, dirs, files in os.walk('/path/to/directory'):
@@ -2679,7 +3043,7 @@ for root, dirs, files in os.walk('.'):
 
 <a id="environment-variables-2"></a>
 
-## Environment Variables
+## 8.9 Environment Variables
 ```python
 # Get environment variable
 home = os.environ.get('HOME')
@@ -2702,7 +3066,7 @@ if 'API_KEY' in os.environ:
 
 <a id="system-information"></a>
 
-## System Information
+## 8.10 System Information
 ```python
 # Operating system name
 os.name  # 'posix' (Linux/Mac), 'nt' (Windows)
@@ -2722,7 +3086,7 @@ os.linesep  # '\n' on Linux/Mac, '\r\n' on Windows
 
 <a id="execute-system-commands"></a>
 
-## Execute System Commands
+## 8.11 Execute System Commands
 ```python
 # Execute command (simple, not recommended)
 os.system('ls -l')
@@ -2736,7 +3100,7 @@ print(result.stdout)
 
 <a id="process-information"></a>
 
-## Process Information
+## 8.12 Process Information
 ```python
 # Get process ID
 pid = os.getpid()
@@ -2753,7 +3117,7 @@ os.kill(pid, signal.SIGTERM)
 
 <a id="practical-examples"></a>
 
-## Practical Examples
+## 8.13 Practical Examples
 ```python
 # Create directory if not exists
 def create_dir(path):
@@ -2811,7 +3175,7 @@ def find_recent_files(directory, days=7):
 
 <a id="common-path-patterns"></a>
 
-## Common Path Patterns
+## 8.14 Common Path Patterns
 ```python
 # User home directory
 home = os.path.expanduser('~')  # /home/username
@@ -2834,7 +3198,7 @@ rel_path = os.path.relpath('/home/user/file.txt', '/home')
 
 <a id="working-with-temp-files"></a>
 
-## Working with Temp Files
+## 8.15 Working with Temp Files
 ```python
 # Get temp directory
 temp_dir = os.environ.get('TEMP') or os.environ.get('TMP') or '/tmp'
@@ -2846,7 +3210,7 @@ temp_file = os.path.join(tempfile.gettempdir(), 'myfile.txt')
 
 <a id="key-points-4"></a>
 
-## Key Points
+## 8.16 Key Points
 - **os.path** - path manipulations (join, split, exists, etc.)
 - **Always use os.path.join()** - works across Windows/Linux/Mac
 - **os.walk()** - traverse directory trees
@@ -2860,11 +3224,11 @@ temp_file = os.path.join(tempfile.gettempdir(), 'myfile.txt')
 
 <a id="python-requests-quick-notes"></a>
 
-# Python Requests - Quick Notes
+# 9. Python Requests - Quick Notes
 
 <a id="installation-import"></a>
 
-## Installation & Import
+## 9.1 Installation & Import
 ```python
 # pip install requests
 
@@ -2873,7 +3237,7 @@ import requests
 
 <a id="get-request"></a>
 
-## GET Request
+## 9.2 GET Request
 ```python
 # Simple GET
 response = requests.get('https://api.example.com/users')
@@ -2892,7 +3256,7 @@ print(response.headers)      # Response headers
 
 <a id="post-request"></a>
 
-## POST Request
+## 9.3 POST Request
 ```python
 # POST with JSON data
 data = {'name': 'John', 'email': 'john@example.com'}
@@ -2909,7 +3273,7 @@ response = requests.post('https://api.example.com/upload', files=files)
 
 <a id="other-http-methods"></a>
 
-## Other HTTP Methods
+## 9.4 Other HTTP Methods
 ```python
 # PUT (update)
 response = requests.put('https://api.example.com/users/1', json={'name': 'John Doe'})
@@ -2929,7 +3293,7 @@ response = requests.options('https://api.example.com/users')
 
 <a id="headers"></a>
 
-## Headers
+## 9.5 Headers
 ```python
 # Custom headers
 headers = {
@@ -2946,7 +3310,7 @@ headers = {'API-Key': 'your_api_key'}
 
 <a id="authentication"></a>
 
-## Authentication
+## 9.6 Authentication
 ```python
 # Basic Auth
 from requests.auth import HTTPBasicAuth
@@ -2964,7 +3328,7 @@ response = requests.get('https://api.example.com/data', headers=headers)
 
 <a id="response-object"></a>
 
-## Response Object
+## 9.7 Response Object
 ```python
 response = requests.get('https://api.example.com/users')
 
@@ -2986,7 +3350,7 @@ response.elapsed           # Time taken (timedelta)
 
 <a id="error-handling-2"></a>
 
-## Error Handling
+## 9.8 Error Handling
 ```python
 try:
     response = requests.get('https://api.example.com/users')
@@ -3004,7 +3368,7 @@ except requests.exceptions.RequestException as e:
 
 <a id="timeouts"></a>
 
-## Timeouts
+## 9.9 Timeouts
 ```python
 # Timeout in seconds
 response = requests.get('https://api.example.com/users', timeout=5)
@@ -3016,7 +3380,7 @@ response = requests.get('https://api.example.com/users', timeout=(3, 10))
 
 <a id="sessions-persistent-connection"></a>
 
-## Sessions (Persistent Connection)
+## 9.10 Sessions (Persistent Connection)
 ```python
 # Reuse connection - faster for multiple requests
 session = requests.Session()
@@ -3034,7 +3398,7 @@ session.close()
 
 <a id="cookies"></a>
 
-## Cookies
+## 9.11 Cookies
 ```python
 # Send cookies
 cookies = {'session_id': '12345'}
@@ -3052,7 +3416,7 @@ session.get('https://api.example.com/profile')  # Uses cookies automatically
 
 <a id="query-parameters"></a>
 
-## Query Parameters
+## 9.12 Query Parameters
 ```python
 # Method 1: Dict
 params = {'search': 'python', 'page': 1, 'sort': 'recent'}
@@ -3068,7 +3432,7 @@ response = requests.get('https://api.example.com/search?q=python&page=1')
 
 <a id="file-upload"></a>
 
-## File Upload
+## 9.13 File Upload
 ```python
 # Single file
 files = {'file': open('document.pdf', 'rb')}
@@ -3089,7 +3453,7 @@ response = requests.post('https://api.example.com/upload', files=files, data=dat
 
 <a id="download-files"></a>
 
-## Download Files
+## 9.14 Download Files
 ```python
 # Download file
 response = requests.get('https://example.com/file.pdf')
@@ -3105,7 +3469,7 @@ with open('largefile.zip', 'wb') as f:
 
 <a id="proxies"></a>
 
-## Proxies
+## 9.15 Proxies
 ```python
 # HTTP proxy
 proxies = {
@@ -3117,7 +3481,7 @@ response = requests.get('https://api.example.com/data', proxies=proxies)
 
 <a id="ssl-verification"></a>
 
-## SSL Verification
+## 9.16 SSL Verification
 ```python
 # Disable SSL verification (not recommended for production)
 response = requests.get('https://api.example.com/data', verify=False)
@@ -3128,7 +3492,7 @@ response = requests.get('https://api.example.com/data', verify='/path/to/certfil
 
 <a id="redirects"></a>
 
-## Redirects
+## 9.17 Redirects
 ```python
 # Allow redirects (default=True)
 response = requests.get('https://example.com', allow_redirects=True)
@@ -3142,7 +3506,7 @@ print(response.history)  # List of redirect responses
 
 <a id="practical-examples-2"></a>
 
-## Practical Examples
+## 9.18 Practical Examples
 ```python
 # API call with error handling
 def fetch_user(user_id):
@@ -3187,7 +3551,7 @@ def download_file(url, filename):
 
 <a id="key-points-5"></a>
 
-## Key Points
+## 9.19 Key Points
 - **Simple API** - easy to use for HTTP requests
 - **Automatic encoding** - handles JSON, forms, files
 - **Sessions** - reuse connections for better performance
@@ -3201,11 +3565,11 @@ def download_file(url, filename):
 
 <a id="python-datetime-library-quick-notes"></a>
 
-# Python datetime Library - Quick Notes
+# 10. Python datetime Library - Quick Notes
 
 <a id="import-basic-objects"></a>
 
-## Import & Basic Objects
+## 10.1 Import & Basic Objects
 ```python
 from datetime import datetime, date, time, timedelta
 
@@ -3216,7 +3580,7 @@ today = date.today()          # 2025-11-15
 
 <a id="datetime-object"></a>
 
-## datetime Object
+## 10.2 datetime Object
 ```python
 # Create specific datetime
 dt = datetime(2025, 11, 15, 14, 30, 45)
@@ -3233,7 +3597,7 @@ dt.weekday()   # 0=Monday, 6=Sunday
 
 <a id="date-object"></a>
 
-## date Object
+## 10.3 date Object
 ```python
 # Create date
 d = date(2025, 11, 15)
@@ -3247,7 +3611,7 @@ d.year, d.month, d.day
 
 <a id="time-object"></a>
 
-## time Object
+## 10.4 time Object
 ```python
 # Create time
 t = time(14, 30, 45)  # hour, minute, second
@@ -3258,7 +3622,7 @@ t.hour, t.minute, t.second
 
 <a id="string-formatting-strftime"></a>
 
-## String Formatting (strftime)
+## 10.5 String Formatting (strftime)
 ```python
 dt = datetime.now()
 
@@ -3271,7 +3635,7 @@ dt.strftime("%A")                 # Saturday
 
 <a id="string-parsing-strptime"></a>
 
-## String Parsing (strptime)
+## 10.6 String Parsing (strptime)
 ```python
 # Parse string to datetime
 dt = datetime.strptime("2025-11-15", "%Y-%m-%d")
@@ -3280,7 +3644,7 @@ dt = datetime.strptime("15/11/2025 14:30", "%d/%m/%Y %H:%M")
 
 <a id="timedelta-date-time-arithmetic"></a>
 
-## timedelta (Date/Time Arithmetic)
+## 10.7 timedelta (Date/Time Arithmetic)
 ```python
 from datetime import timedelta
 
@@ -3301,7 +3665,7 @@ diff.total_seconds()  # total seconds
 
 <a id="common-format-codes"></a>
 
-## Common Format Codes
+## 10.8 Common Format Codes
 | Code | Meaning | Example |
 |------|---------|---------|
 | `%Y` | Year (4 digits) | 2025 |
@@ -3319,7 +3683,7 @@ diff.total_seconds()  # total seconds
 
 <a id="timezone-handling"></a>
 
-## Timezone Handling
+## 10.9 Timezone Handling
 ```python
 from datetime import timezone, timedelta
 
@@ -3337,7 +3701,7 @@ dt_ist = dt_utc.astimezone(timezone(timedelta(hours=5, minutes=30)))
 
 <a id="practical-examples-3"></a>
 
-## Practical Examples
+## 10.10 Practical Examples
 ```python
 # Age calculation
 birth = date(1990, 5, 15)
@@ -3358,7 +3722,7 @@ is_past = datetime(2020, 1, 1) < datetime.now()
 
 <a id="key-points-6"></a>
 
-## Key Points
+## 10.11 Key Points
 - **datetime** = date + time combined
 - **date** = just year, month, day
 - **time** = just hour, minute, second

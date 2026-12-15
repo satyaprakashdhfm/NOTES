@@ -2,22 +2,52 @@
 
 ## Index
 
-1. [🟩 Node.js Vocabulary](#node-js-vocabulary)
-2. [Node.js Essential Framework Guide](#node-js-essential-framework-guide)
-   - [🛠️ NPM - Node Package Manager (like Maven for Java)](#npm-node-package-manager-like-maven-for-java)
-   - [🗄️ 1. Database Layer](#1-database-layer)
-3. [🌐 2. Web Layer & Routing](#2-web-layer-routing)
+- [1. 🟩 Node.js Vocabulary](#node-js-vocabulary)
+- [2. Node.js Essential Framework Guide](#node-js-essential-framework-guide)
+  - [2.1 🛠️ NPM - Node Package Manager (like Maven for Java)](#npm-node-package-manager-like-maven-for-java)
+    - [2.1.1 ✅ 1. What is NPM?](#211-1-what-is-npm)
+    - [2.1.2 ✅ 2. NPM vs Maven Concepts](#212-2-npm-vs-maven-concepts)
+    - [2.1.3 🔁 3. Common NPM Commands](#213-3-common-npm-commands)
+    - [2.1.4 📦 Project Structure Understanding](#214-project-structure-understanding)
+  - [2.2 🗄️ 1. Database Layer](#1-database-layer)
+    - [2.2.1 📊 Database Approaches in Node.js](#221-database-approaches-in-nodejs)
+    - [2.2.2 🔧 Popular Database Solutions](#222-popular-database-solutions)
+    - [2.2.3 📝 Database Patterns (ORM Approach)](#223-database-patterns-orm-approach)
+    - [2.2.4 ⚙️ Transaction Management](#224-transaction-management)
+- [3. 🌐 2. Web Layer & Routing](#2-web-layer-routing)
+  - [3.1 🛣️ Express.js Framework Concepts](#31-expressjs-framework-concepts)
+  - [3.2 📡 HTTP Method Mapping](#32-http-method-mapping)
+  - [3.3 🔧 Request/Response Handling Concepts](#33-requestresponse-handling-concepts)
+  - [3.4 🔌 Middleware Concept](#34-middleware-concept)
+  - [3.5 🎯 Architecture Layers](#35-architecture-layers)
+  - [3.6 🔐 3. Security](#36-3-security)
+  - [3.7 🛡️ Authentication Approaches](#37-authentication-approaches)
+  - [3.8 🔑 JWT (JSON Web Tokens) Concept](#38-jwt-json-web-tokens-concept)
+  - [3.9 🔒 Authentication Flow](#39-authentication-flow)
+  - [3.10 🛡️ Security Best Practices](#310-security-best-practices)
+  - [3.11 ☁️ 4. Microservices](#311-4-microservices)
+  - [3.12 🏗️ Microservices Architecture Concepts](#312-microservices-architecture-concepts)
+  - [3.13 🔧 Service Communication Patterns](#313-service-communication-patterns)
+  - [3.14 📡 Service Discovery Concept](#314-service-discovery-concept)
+  - [3.15 🚀 Deployment Patterns](#315-deployment-patterns)
+  - [3.16 ⚙️ Configuration Management](#316-configuration-management)
+  - [3.17 📊 Monitoring & Health Checks](#317-monitoring-health-checks)
+  - [3.18 🎯 Node.js vs Java Spring - Key Concepts](#318-nodejs-vs-java-spring-key-concepts)
+  - [3.19 🔄 Fundamental Differences](#319-fundamental-differences)
+  - [3.20 🎭 When to Choose What?](#320-when-to-choose-what)
+  - [3.21 💡 Core Takeaway](#321-core-takeaway)
+
+---
 
 - Hardware → OS → **Node.js runtime** → Express.js
 - Hardware → OS → **Python + WSGI server** → Django  
 - Hardware → OS → **JVM + Tomcat** → Spring Boot
- 
 
 ---
 
 <a id="node-js-vocabulary"></a>
 
-### 🟩 Node.js Vocabulary
+# 1. 🟩 Node.js Vocabulary
 
 **Server**: A server in Node.js is a program that listens to incoming client requests and sends appropriate responses.
 
@@ -71,13 +101,15 @@
 
 <a id="node-js-essential-framework-guide"></a>
 
-# Node.js Essential Framework Guide
+# 2. Node.js Essential Framework Guide
 
 <a id="npm-node-package-manager-like-maven-for-java"></a>
 
-## 🛠️ NPM - Node Package Manager (like Maven for Java)
+## 2.1 🛠️ NPM - Node Package Manager (like Maven for Java)
 
-### ✅ 1. What is NPM?
+<a id="211-1-what-is-npm"></a>
+
+### 2.1.1 ✅ 1. What is NPM?
 
 > **NPM** is Node.js's dependency manager and build tool, just like Maven handles Java projects.
 
@@ -92,7 +124,9 @@
 
 ---
 
-### ✅ 2. NPM vs Maven Concepts
+<a id="212-2-npm-vs-maven-concepts"></a>
+
+### 2.1.2 ✅ 2. NPM vs Maven Concepts
 
 | NPM Concept | Maven Equivalent | Purpose |
 |-------------|------------------|---------|
@@ -104,7 +138,9 @@
 
 ---
 
-### 🔁 3. Common NPM Commands
+<a id="213-3-common-npm-commands"></a>
+
+### 2.1.3 🔁 3. Common NPM Commands
 
 | NPM Command | Maven Equivalent | What it does |
 |-------------|------------------|--------------|
@@ -118,7 +154,9 @@
 
 ---
 
-### 📦 Project Structure Understanding
+<a id="214-project-structure-understanding"></a>
+
+### 2.1.4 📦 Project Structure Understanding
 
 **NPM manages two types of projects**:
 1. **Applications** - Complete web apps (like Spring Boot projects)
@@ -133,9 +171,11 @@
 
 <a id="1-database-layer"></a>
 
-## 🗄️ 1. Database Layer
+## 2.2 🗄️ 1. Database Layer
 
-### 📊 Database Approaches in Node.js
+<a id="221-database-approaches-in-nodejs"></a>
+
+### 2.2.1 📊 Database Approaches in Node.js
 
 **Three main approaches** (similar to Java's database evolution):
 
@@ -147,7 +187,9 @@
 
 ---
 
-### 🔧 Popular Database Solutions
+<a id="222-popular-database-solutions"></a>
+
+### 2.2.2 🔧 Popular Database Solutions
 
 **SQL Databases**:
 - **Sequelize** - Most popular ORM (like Hibernate)
@@ -162,7 +204,9 @@
 
 ---
 
-### 📝 Database Patterns (ORM Approach)
+<a id="223-database-patterns-orm-approach"></a>
+
+### 2.2.3 📝 Database Patterns (ORM Approach)
 
 **Entity Definition** (like JPA `@Entity`):
 ```javascript
@@ -182,7 +226,9 @@ const userSchema = {
 
 ---
 
-### ⚙️ Transaction Management
+<a id="224-transaction-management"></a>
+
+### 2.2.4 ⚙️ Transaction Management
 
 **Java approach**: `@Transactional` annotation
 **Node.js approach**: Manual session management
@@ -191,13 +237,13 @@ const userSchema = {
 
 ---
 
----
-
 <a id="2-web-layer-routing"></a>
 
-## 🌐 2. Web Layer & Routing
+# 3. 🌐 2. Web Layer & Routing
 
-### 🛣️ Express.js Framework Concepts
+<a id="31-expressjs-framework-concepts"></a>
+
+## 3.1 🛣️ Express.js Framework Concepts
 
 > **Express.js** is the standard web framework for Node.js, equivalent to Spring MVC
 
@@ -208,7 +254,9 @@ const userSchema = {
 
 ---
 
-### 📡 HTTP Method Mapping
+<a id="32-http-method-mapping"></a>
+
+## 3.2 📡 HTTP Method Mapping
 
 | Express Method | Spring Annotation | Purpose |
 |----------------|-------------------|---------|
@@ -221,7 +269,9 @@ const userSchema = {
 
 ---
 
-### 🔧 Request/Response Handling Concepts
+<a id="33-requestresponse-handling-concepts"></a>
+
+## 3.3 🔧 Request/Response Handling Concepts
 
 **Path Parameters** (like `@PathVariable`):
 - Express: `req.params.id`
@@ -239,7 +289,9 @@ const userSchema = {
 
 ---
 
-### 🔌 Middleware Concept
+<a id="34-middleware-concept"></a>
+
+## 3.4 🔌 Middleware Concept
 
 **Middleware** = Functions that run **before** your route handler
 
@@ -255,7 +307,9 @@ const userSchema = {
 
 ---
 
-### 🎯 Architecture Layers
+<a id="35-architecture-layers"></a>
+
+## 3.5 🎯 Architecture Layers
 
 **3-Layer Architecture** (same as Spring):
 
@@ -267,9 +321,13 @@ const userSchema = {
 
 ---
 
-## 🔐 3. Security
+<a id="36-3-security"></a>
 
-### 🛡️ Authentication Approaches
+## 3.6 🔐 3. Security
+
+<a id="37-authentication-approaches"></a>
+
+## 3.7 🛡️ Authentication Approaches
 
 **Two main approaches** (same concepts as Spring Security):
 
@@ -280,7 +338,9 @@ const userSchema = {
 
 ---
 
-### 🔑 JWT (JSON Web Tokens) Concept
+<a id="38-jwt-json-web-tokens-concept"></a>
+
+## 3.8 🔑 JWT (JSON Web Tokens) Concept
 
 **What is JWT?**
 - A **string token** containing user information
@@ -296,7 +356,9 @@ const userSchema = {
 
 ---
 
-### 🔒 Authentication Flow
+<a id="39-authentication-flow"></a>
+
+## 3.9 🔒 Authentication Flow
 
 **Login Process**:
 1. User sends username/password
@@ -315,7 +377,9 @@ const userSchema = {
 
 ---
 
-### 🛡️ Security Best Practices
+<a id="310-security-best-practices"></a>
+
+## 3.10 🛡️ Security Best Practices
 
 **Password Security**:
 - **Never store plain text passwords**
@@ -334,9 +398,13 @@ const userSchema = {
 
 ---
 
-## ☁️ 4. Microservices
+<a id="311-4-microservices"></a>
 
-### 🏗️ Microservices Architecture Concepts
+## 3.11 ☁️ 4. Microservices
+
+<a id="312-microservices-architecture-concepts"></a>
+
+## 3.12 🏗️ Microservices Architecture Concepts
 
 **What are Microservices?**
 - **Small, independent services** that work together
@@ -357,7 +425,9 @@ const userSchema = {
 
 ---
 
-### 🔧 Service Communication Patterns
+<a id="313-service-communication-patterns"></a>
+
+## 3.13 🔧 Service Communication Patterns
 
 **Synchronous Communication**:
 - **HTTP/REST APIs** - Direct service-to-service calls
@@ -373,7 +443,9 @@ const userSchema = {
 
 ---
 
-### 📡 Service Discovery Concept
+<a id="314-service-discovery-concept"></a>
+
+## 3.14 📡 Service Discovery Concept
 
 **Problem**: Services need to find each other dynamically
 
@@ -389,7 +461,9 @@ const userSchema = {
 
 ---
 
-### 🚀 Deployment Patterns
+<a id="315-deployment-patterns"></a>
+
+## 3.15 🚀 Deployment Patterns
 
 **Containerization**:
 - **Docker** - Package service with dependencies
@@ -403,7 +477,9 @@ const userSchema = {
 
 ---
 
-### ⚙️ Configuration Management
+<a id="316-configuration-management"></a>
+
+## 3.16 ⚙️ Configuration Management
 
 **Environment-based Config**:
 - **Development** - Local database, debug logging
@@ -417,7 +493,9 @@ const userSchema = {
 
 ---
 
-### 📊 Monitoring & Health Checks
+<a id="317-monitoring-health-checks"></a>
+
+## 3.17 📊 Monitoring & Health Checks
 
 **Health Check Endpoints**:
 - `/health` - Is service running?
@@ -432,9 +510,13 @@ const userSchema = {
 
 ---
 
-## 🎯 Node.js vs Java Spring - Key Concepts
+<a id="318-nodejs-vs-java-spring-key-concepts"></a>
 
-### 🔄 Fundamental Differences
+## 3.18 🎯 Node.js vs Java Spring - Key Concepts
+
+<a id="319-fundamental-differences"></a>
+
+## 3.19 🔄 Fundamental Differences
 
 | Aspect | Node.js | Java Spring | Impact |
 |--------|---------|-------------|---------|
@@ -445,7 +527,9 @@ const userSchema = {
 
 ---
 
-### 🎭 When to Choose What?
+<a id="320-when-to-choose-what"></a>
+
+## 3.20 🎭 When to Choose What?
 
 **Choose Node.js when**:
 - Building **real-time applications** (chat, gaming)
@@ -463,7 +547,9 @@ const userSchema = {
 
 ---
 
-### 💡 Core Takeaway
+<a id="321-core-takeaway"></a>
+
+## 3.21 💡 Core Takeaway
 
 **Both ecosystems solve the same problems**:
 - Dependency management (NPM vs Maven)

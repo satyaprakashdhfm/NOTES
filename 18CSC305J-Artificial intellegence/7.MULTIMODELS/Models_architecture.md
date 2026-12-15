@@ -2,32 +2,35 @@
 
 ## Index
 
-1. [Pretraining](#pretraining)
-2. [Post-training (Fine-tuning)](#post-training-fine-tuning)
-3. [Knowledge Distillation](#knowledge-distillation)
-   - [1. Definition](#1-definition)
-   - [2. Process Overview](#2-process-overview)
-   - [3. Loss Function](#3-loss-function)
-   - [4. Advantages](#4-advantages)
-   - [5. Use Cases](#5-use-cases)
-   - [6. Summary](#6-summary)
-4. [never trust model but ask it to use tool like coding or web search because model can't see…](#never-trust-model-but-ask-it-to-use-tool-like-codi)
-5. [Multimodal AI Models by Year](#multimodal-ai-models-by-year)
-6. [Differences between ai agents vs multimodal ai](#differences-between-ai-agents-vs-multimodal-ai)
+- [1. Pretraining](#pretraining)
+- [2. Post-training (Fine-tuning)](#post-training-fine-tuning)
+- [3. Knowledge Distillation](#knowledge-distillation)
+  - [3.1 Definition](#1-definition)
+  - [3.2 Process Overview](#2-process-overview)
+  - [3.3 Loss Function](#3-loss-function)
+  - [3.4 Advantages](#4-advantages)
+  - [3.5 Use Cases](#5-use-cases)
+  - [3.6 Summary](#6-summary)
+- [4. never trust model but ask it to use tool like coding or web search because mo...](#never-trust-model-but-ask-it-to-use-tool-like-codi)
+- [5. Multimodal AI Models by Year](#multimodal-ai-models-by-year)
+- [6. Differences between ai agents vs multimodal ai](#differences-between-ai-agents-vs-multimodal-ai)
+
+---
 
 <a id="pretraining"></a>
 
-# Pretraining:
+# 1. Pretraining:
 **Definition:** Training a model on a large amount of text data to learn general language patterns (like grammar and word relationships) without focusing on a specific task.
 
 **Usage in NLP:** 
 - Helps the model understand language structure (syntax, semantics).
 - Example: A model like BERT is pretrained on vast text sources like books and articles.
 
+---
 
 <a id="post-training-fine-tuning"></a>
 
-# Post-training (Fine-tuning):
+# 2. Post-training (Fine-tuning):
 **Definition:** After pretraining, the model is further trained on a smaller, task-specific dataset to adapt it to a specific NLP task (like sentiment analysis or translation).
 
 **Usage in NLP:** 
@@ -55,21 +58,19 @@ https://atlas.nomic.ai/data/stingning/ultrachat
 LoRA (Low-Rank Adaptation) is a technique for efficiently fine-tuning large language models (LLMs) for specific tasks by adding low-rank matrices to the frozen, pre-trained model, thereby adapting it without retraining all parameters[1]. This approach significantly reduces the number of trainable parameters, leading to reduced memory footprint, faster training, and the feasibility of using less powerful hardware[2][3]. LoRA decomposes weight update matrices into smaller matrices, reducing computational overhead and allowing a base model to be shared across multiple tasks with small LoRA modules[3][4]. The technique's linear design introduces no inference latency and can be applied across various types of neural networks, though it is predominantly showcased within NLP[2][3]. LoRA is versatile and supported for use in various applications and can be combined with other training techniques[6]. It offers a balance between adaptation and computational efficiency, making it a practical approach for adapting large pre-trained models[3][4][5].
 
 ---
----
-
 
 <a id="knowledge-distillation"></a>
 
-# Knowledge Distillation
+# 3. Knowledge Distillation
 
 <a id="1-definition"></a>
 
-## 1. Definition
+## 3.1 Definition
 Knowledge Distillation (KD) is a model compression technique where a smaller **student** model learns to replicate the behavior of a larger **teacher** model. The goal is to reduce computational cost while maintaining high performance.
 
 <a id="2-process-overview"></a>
 
-## 2. Process Overview
+## 3.2 Process Overview
 1. **Train the Teacher Model**: A large, well-performing neural network is trained on the dataset.  
 2. **Generate Soft Labels**: The teacher produces probability distributions instead of hard labels.  
 3. **Train the Student Model**: The student learns using both:  
@@ -78,7 +79,7 @@ Knowledge Distillation (KD) is a model compression technique where a smaller **s
 
 <a id="3-loss-function"></a>
 
-## 3. Loss Function
+## 3.3 Loss Function
 $$
 L = (1-\alpha) H(y, S) + \alpha D_{KL}(T, S)
 $$
@@ -89,7 +90,7 @@ where:
 
 <a id="4-advantages"></a>
 
-## 4. Advantages
+## 3.4 Advantages
 | Feature        | Benefit                                    |
 |---------------|-------------------------------------------|
 | **Compression** | Reduces model size significantly       |
@@ -98,7 +99,7 @@ where:
 
 <a id="5-use-cases"></a>
 
-## 5. Use Cases
+## 3.5 Use Cases
 1. **Natural Language Processing (NLP)**
    - BERT → TinyBERT  
    - GPT-3 → DistilGPT  
@@ -112,7 +113,7 @@ where:
 
 <a id="6-summary"></a>
 
-## 6. Summary
+## 3.6 Summary
 - Knowledge Distillation allows a smaller model to learn from a larger one.  
 - It helps in model compression without significant accuracy loss.  
 - Commonly used in NLP, computer vision, and speech recognition.  
@@ -124,10 +125,11 @@ where:
 <img src="/workspaces/ML--DL--NOTES/llm_nevertrust.png
 " alt="Sample Image" width="400"/>
 
+---
 
 <a id="never-trust-model-but-ask-it-to-use-tool-like-codi"></a>
 
-## never trust model but ask it to use tool like coding or web search because model can't see character of strings but they can see only tokens... thats y strabarry has two r's in previous it is sayin..now it is trained with way of answering by openai employees......
+# 4. never trust model but ask it to use tool like coding or web search because model can't see character of strings but they can see only tokens... thats y strabarry has two r's in previous it is sayin..now it is trained with way of answering by openai employees......
 
 why the fuck??? can we change architecture
 
@@ -135,9 +137,11 @@ why the fuck??? can we change architecture
 
 https://bbycroft.net/llm 
 
+---
+
 <a id="multimodal-ai-models-by-year"></a>
 
-### Multimodal AI Models by Year
+# 5. Multimodal AI Models by Year
 
 1. **DALL-E** (2021) - OpenAI's model that generates images from textual descriptions, marking an early significant step in multimodal AI.
 
@@ -163,13 +167,11 @@ https://bbycroft.net/llm
 
 This timeline highlights the evolution of multimodal AI models from their inception to the present day, showcasing advancements in integrating various data types for more complex interactions and outputs.
 
- 
-
 ---
 
 <a id="differences-between-ai-agents-vs-multimodal-ai"></a>
 
-# Differences between ai agents vs multimodal ai :
+# 6. Differences between ai agents vs multimodal ai :
 **Functionality** :
 
 AI Agents are designed primarily for task execution, decision-making, and interaction with environments (e.g., customer service bots, autonomous vehicles).

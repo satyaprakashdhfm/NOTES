@@ -2,39 +2,45 @@
 
 ## Index
 
-1. [Compound Scaling in Neural Networks 🔬](#compound-scaling-in-neural-networks)
-   - [Mathematical Foundations](#mathematical-foundations)
-   - [Practical Insights](#practical-insights)
-   - [Visualization of Scaling Impact](#visualization-of-scaling-impact)
-2. [Important Terms in CNNs](#important-terms-in-cnns)
-3. [CNN Loss Functions and Transfer Learning](#cnn-loss-functions-and-transfer-learning)
-4. [Triplet Loss](#triplet-loss)
-5. [Noise Handling](#noise-handling)
-6. [similar but not exact duplicate images (near-duplicates)](#similar-but-not-exact-duplicate-images-near-duplic)
-7. [feature engineering techniques is used in different computer vision (CV) applications and …](#feature-engineering-techniques-is-used-in-differen)
-8. [Feature Importance](#feature-importance)
-9. [handle image imbalance](#handle-image-imbalance)
-10. [Handling Class Imbalance in Image Classification](#handling-class-imbalance-in-image-classification)
-11. [While both data augmentation and oversampling aim to improve model performance, they addre…](#while-both-data-augmentation-and-oversampling-aim)
-12. [Data Augmentation Techniques in Convolutional Neural Networks (CNNs)](#data-augmentation-techniques-in-convolutional-neur)
-13. [Handling Overfitting](#handling-overfitting)
-14. [1. Network Architecture Hyperparameters](#1-network-architecture-hyperparameters)
-15. [Rank-1 Accuracy](#rank-1-accuracy)
-16. [evaluation metrics used for computer vision (CV)](#evaluation-metrics-used-for-computer-vision-cv)
-17. [Encoding is often required in Image EDA to transform raw images into a form suitable for a…](#encoding-is-often-required-in-image-eda-to-transfo)
-18. [Autoencoders in Computer Vision -- can do anything from features extraction to everything](#autoencoders-in-computer-vision-can-do-anything-fr)
-19. [EDA Questions for CV (Image Data)](#eda-questions-for-cv-image-data)
-20. [how dlib detects faces and facial features like lips and nose](#how-dlib-detects-faces-and-facial-features-like-li)
-21. [1. Getting Started with OpenCV](#1-getting-started-with-opencv)
-22. [PYTORCH](#pytorch)
-23. [1. Plotting Images (Matplotlib + PyTorch)](#1-plotting-images-matplotlib-pytorch)
-24. [KERAS-TENSORFLOW](#keras-tensorflow)
-25. [Keras: LeNet and AlexNet](#keras-lenet-and-alexnet)
-26. [Deep Dream](#deep-dream)
-27. [Siamese Networks](#siamese-networks)
-28. [Types of Point Cloud Segmentation](#types-of-point-cloud-segmentation)
-29. [Key Features of DeepSORT](#key-features-of-deepsort)
-30. [shawdow removal techniques](#shawdow-removal-techniques)
+- [1. CNN Concepts and Loss Functions](#1-cnn-concepts-and-loss-functions)
+  - [1.1 Compound Scaling in Neural Networks 🔬](#compound-scaling-in-neural-networks)
+  - [1.2 Important Terms in CNNs](#important-terms-in-cnns)
+  - [1.3 CNN Loss Functions and Transfer Learning](#cnn-loss-functions-and-transfer-learning)
+  - [1.4 Triplet Loss](#triplet-loss)
+- [2. Image Cleaning and Features](#2-image-cleaning-and-features)
+  - [2.1 Noise Handling](#noise-handling)
+  - [2.2 similar but not exact duplicate images (near-duplicates)](#similar-but-not-exact-duplicate-images-near-duplic)
+  - [2.3 feature engineering techniques is used in different computer vision (CV) appl...](#feature-engineering-techniques-is-used-in-differen)
+  - [2.4 Feature Importance](#feature-importance)
+- [3. Class Imbalance and Augmentation](#3-class-imbalance-and-augmentation)
+  - [3.1 handle image imbalance](#handle-image-imbalance)
+  - [3.2 Handling Class Imbalance in Image Classification](#handling-class-imbalance-in-image-classification)
+  - [3.3 While both data augmentation and oversampling aim to improve model performanc...](#while-both-data-augmentation-and-oversampling-aim)
+  - [3.4 Data Augmentation Techniques in Convolutional Neural Networks (CNNs)](#data-augmentation-techniques-in-convolutional-neur)
+- [4. Training, Tuning and Evaluation](#4-training-tuning-and-evaluation)
+  - [4.1 Handling Overfitting](#handling-overfitting)
+  - [4.2 Network Architecture Hyperparameters](#1-network-architecture-hyperparameters)
+  - [4.3 Rank-1 Accuracy](#rank-1-accuracy)
+  - [4.4 evaluation metrics used for computer vision (CV)](#evaluation-metrics-used-for-computer-vision-cv)
+- [5. Encoding and Autoencoders](#5-encoding-and-autoencoders)
+  - [5.1 Encoding is often required in Image EDA to transform raw images into a form s...](#encoding-is-often-required-in-image-eda-to-transfo)
+  - [5.2 Autoencoders in Computer Vision](#autoencoders-in-computer-vision-can-do-anything-fr)
+- [6. EDA Questions for CV (Image Data)](#eda-questions-for-cv-image-data)
+- [7. Tools: dlib, OpenCV, PyTorch, Keras](#7-tools-dlib-opencv-pytorch-keras)
+  - [7.1 how dlib detects faces and facial features like lips and nose](#how-dlib-detects-faces-and-facial-features-like-li)
+  - [7.2 Getting Started with OpenCV](#1-getting-started-with-opencv)
+  - [7.3 PYTORCH](#pytorch)
+  - [7.4 Plotting Images (Matplotlib + PyTorch)](#1-plotting-images-matplotlib-pytorch)
+  - [7.5 KERAS-TENSORFLOW](#keras-tensorflow)
+  - [7.6 Keras: LeNet and AlexNet](#keras-lenet-and-alexnet)
+- [8. Other Techniques](#8-other-techniques)
+  - [8.1 Deep Dream](#deep-dream)
+  - [8.2 Siamese Networks](#siamese-networks)
+  - [8.3 Types of Point Cloud Segmentation](#types-of-point-cloud-segmentation)
+  - [8.4 Key Features of DeepSORT](#key-features-of-deepsort)
+  - [8.5 shawdow removal techniques](#shawdow-removal-techniques)
+
+---
 
 Index:
 1. Scaling possibility in cnns
@@ -60,20 +66,24 @@ Index:
 
 ---
 
+<a id="1-cnn-concepts-and-loss-functions"></a>
+
+# 1. CNN Concepts and Loss Functions
+
 <a id="compound-scaling-in-neural-networks"></a>
 
-# Compound Scaling in Neural Networks 🔬
+## 1.1 Compound Scaling in Neural Networks 🔬
 
 <a id="mathematical-foundations"></a>
 
-## Mathematical Foundations
+### 1.1.1 Mathematical Foundations
 
-### 1. Traditional Scaling Dimensions
+#### 1. Traditional Scaling Dimensions
 - **Depth (d)**: Number of network layers
 - **Width (w)**: Number of channels/filters
 - **Resolution (r)**: Input image size
 
-### 2. Compound Scaling Formula
+#### 2. Compound Scaling Formula
 $$
 \begin{aligned}
 \text{depth}: & d = \alpha^{\phi} \\
@@ -82,18 +92,18 @@ $$
 \end{aligned}
 $$
 
-### 3. Constraint Equation
+#### 3. Constraint Equation
 $$
 \alpha \cdot \beta^2 \cdot \gamma^2 \approx 2
 $$
 
-### 4. Key Parameters
+#### 4. Key Parameters
 - $\phi$: Compound scaling coefficient
 - $\alpha, \beta, \gamma$: Dimension-specific scaling coefficients
 
 <a id="practical-insights"></a>
 
-## Practical Insights
+### 1.1.2 Practical Insights
 - Systematically increases model capacity
 - Balances computational complexity
 - Prevents performance degradation
@@ -101,7 +111,7 @@ $$
 
 <a id="visualization-of-scaling-impact"></a>
 
-## Visualization of Scaling Impact
+### 1.1.3 Visualization of Scaling Impact
 ```python
 def compound_scaling(phi, alpha=1.2, beta=1.1, gamma=1.15):
     depth = alpha ** phi
@@ -114,13 +124,12 @@ for phi in range(5):
     d, w, r = compound_scaling(phi)
     print(f"φ={phi}: Depth={d:.2f}, Width={w:.2f}, Resolution={r:.2f}")
 ```
----
 
 ---
 
 <a id="important-terms-in-cnns"></a>
 
-### **Important Terms in CNNs**  
+## 1.2 **Important Terms in CNNs**
 
 1️⃣ **Depthwise Separable Convolution** (xception-2017)– Breaks standard convolution into **Depthwise Convolution** (one filter per channel) and **Pointwise Convolution** (1×1 conv to mix channels), reducing computation. 
 
@@ -384,14 +393,15 @@ Let’s assume the following for a simple example:
 
 🔟 **Dynamic Convolutions** – Uses input-dependent filters instead of fixed ones, making convolutions more adaptive and efficient.  
 
-
 ---
 
 <a id="cnn-loss-functions-and-transfer-learning"></a>
 
-# CNN Loss Functions and Transfer Learning
+## 1.3 CNN Loss Functions and Transfer Learning
 
-## Loss Functions in CNNs
+<a id="131-loss-functions-in-cnns"></a>
+
+### 1.3.1 Loss Functions in CNNs
 
 
 | **Task**                             | **Common CNN Architectures**    | **Loss Function**                          |  
@@ -407,9 +417,11 @@ Let’s assume the following for a simple example:
 | Image Inpainting                     | Context Encoder, Partial Conv  | L1 Loss, Perceptual Loss, Adversarial Loss |  
 | Diffusion Models                     | DDPM, Stable Diffusion         | Variational Lower Bound Loss (ELBO), MSE Loss |  
 
+---
+
 <a id="triplet-loss"></a>
 
-# Triplet Loss
+## 1.4 Triplet Loss
 
 Triplet loss is a loss function commonly used in deep learning, particularly in tasks involving similarity learning, such as face recognition and image retrieval. It aims to ensure that the distance between an anchor sample and a positive sample (similar) is smaller than the distance between the anchor sample and a negative sample (dissimilar) by a predefined margin. 
 
@@ -440,14 +452,16 @@ By applying triplet loss in CNNs, models can achieve higher accuracy and robustn
 
 ---
 ---
-## Transfer Learning in CNNs
+<a id="141-transfer-learning-in-cnns"></a>
 
-### Why Transfer Learning?
+### 1.4.1 Transfer Learning in CNNs
+
+#### Why Transfer Learning?
 - Reduces training time
 - Improves performance on small datasets
 - Leverages pre-trained network features
 
-### Implementation Strategies
+#### Implementation Strategies
 1. **Feature Extraction**
    - Freeze pre-trained layers
    - Add custom classification layer
@@ -470,13 +484,15 @@ By applying triplet loss in CNNs, models can achieve higher accuracy and robustn
    model.compile(optimizer=tf.keras.optimizers.Adam(1e-5))
    ```
 
-### Popular Pre-trained Models
+#### Popular Pre-trained Models
 - ResNet
 - VGG
 - Inception
 - EfficientNet
 
-## One Shot Learning
+<a id="142-one-shot-learning"></a>
+
+### 1.4.2 One Shot Learning
 
 **One Shot Learning** is a machine learning approach that enables a recognition system to identify or classify objects based on a single example or image. This is particularly challenging in face recognition, where traditionally, deep learning models require large datasets to achieve good performance.
 
@@ -509,18 +525,15 @@ $$
 **Conclusion**
 One Shot Learning provides a solution to the challenge of recognizing individuals from very limited data. By focusing on learning a similarity function, it allows for effective face recognition even with just a single example image.
 
-
----
----
----
----
 ---
 
----
+<a id="2-image-cleaning-and-features"></a>
+
+# 2. Image Cleaning and Features
 
 <a id="noise-handling"></a>
 
-### Noise Handling:
+## 2.1 Noise Handling:
 
 
 | **Task**                             | **Noise Handling Needed?** | **Reason**                                      |
@@ -538,54 +551,80 @@ One Shot Learning provides a solution to the challenge of recognizing individual
 
  
 
-### **1. Image Quality Assessment (IQA)**  
+<a id="211-image-quality-assessment-iqa"></a>
+
+### 2.1.1 **Image Quality Assessment (IQA)**
 - Use metrics like **BRISQUE, NIQE, or PIQE** to quantify image quality.  
 - Use deep learning-based **no-reference IQA models** to filter out bad-quality images.  
 
-### **2. Preprocessing and Enhancement**  
+<a id="212-preprocessing-and-enhancement"></a>
+
+### 2.1.2 **Preprocessing and Enhancement**
 - **Deblurring**: Use deconvolution, Wiener filters, or deep learning models like **DeblurGAN**.  
 - **Denoising**: Use **Gaussian filters, Non-Local Means, or DnCNN (deep learning)**.  
 - **Contrast Enhancement**: Use **CLAHE (Contrast Limited Adaptive Histogram Equalization)**.  
 
-### **3. Data Augmentation for Variability**  
+<a id="213-data-augmentation-for-variability"></a>
+
+### 2.1.3 **Data Augmentation for Variability**
 - Simulate real-world distortions to make the model robust (motion blur, rotations, occlusions).  
 
-### **4. Removing Low-Quality Images**  
+<a id="214-removing-low-quality-images"></a>
+
+### 2.1.4 **Removing Low-Quality Images**
 - Automatically filter out images with extreme blurriness, poor lighting, or occlusions.  
 
-### **5. Synthetic Data & Inpainting**  
+<a id="215-synthetic-data-inpainting"></a>
+
+### 2.1.5 **Synthetic Data & Inpainting**
 - Use **GANs or diffusion models** to generate missing parts of an image.  
 - **Image inpainting models** like **DeepFill** can reconstruct damaged or missing areas.  
 
-### **6. Active Learning & Human-in-the-Loop**  
+<a id="216-active-learning-human-in-the-loop"></a>
+
+### 2.1.6 **Active Learning & Human-in-the-Loop**
 - Have a manual or semi-automated review system where bad images are labeled and handled.  
 
 
-### outlier treatment
+<a id="217-outlier-treatment"></a>
+
+### 2.1.7 outlier treatment
  
 
-### **How to Detect Outliers in Images?**  
+<a id="218-how-to-detect-outliers-in-images"></a>
 
-#### **1. Statistical & Traditional Methods**  
+### 2.1.8 **How to Detect Outliers in Images?**
+
+<a id="219-statistical-traditional-methods"></a>
+
+### 2.1.9 **Statistical & Traditional Methods**
 - **Histogram Analysis**: Check pixel intensity distributions for anomalies.  
 - **Edge Detection (Sobel, Canny)**: Detect unusual patterns in images.  
 - **Z-Score on Features**: Extract features (like color histograms, texture) and apply Z-score to detect outliers.  
 
-#### **2. Feature-Based Methods (Using CNNs or Pretrained Models)**  
+<a id="2110-feature-based-methods-using-cnns-or-pretrained-models"></a>
+
+### 2.1.10 **Feature-Based Methods (Using CNNs or Pretrained Models)**
 - Extract deep features using **ResNet, VGG, or MobileNet** and apply:  
   - **t-SNE or PCA**: Visualize clusters and find outliers.  
   - **K-Means Clustering**: Identify rare classes.  
   - **Isolation Forest / One-Class SVM**: Detect anomalies in feature space.  
 
-#### **3. Autoencoders (Unsupervised Anomaly Detection)**  
+<a id="2111-autoencoders-unsupervised-anomaly-detection"></a>
+
+### 2.1.11 **Autoencoders (Unsupervised Anomaly Detection)**
 - Train an **autoencoder to reconstruct normal images**, then measure reconstruction error.  
 - High error = outlier image.  
 
-#### **4. Deep Learning-Based Anomaly Detection**  
+<a id="2112-deep-learning-based-anomaly-detection"></a>
+
+### 2.1.12 **Deep Learning-Based Anomaly Detection**
 - **GAN-Based Methods (AnoGAN, f-AnoGAN)**: Learn the normal data distribution and detect anomalies.  
 - **Vision Transformers (ViTs) for Anomaly Detection**: Detect spatial inconsistencies in images.  
 
-#### **5. Object-Based Outlier Detection**  
+<a id="2113-object-based-outlier-detection"></a>
+
+### 2.1.13 **Object-Based Outlier Detection**
 - Use **object detection models (YOLO, Faster R-CNN)** to check if an unexpected object is present in the image.  
 
 
@@ -603,15 +642,14 @@ One Shot Learning provides a solution to the challenge of recognizing individual
 | Diffusion Models (DDPM, Stable Diff.)| ❌ No                         | No filtering needed; noise is part of training |  
 
 ---
----
-
----
 
 <a id="similar-but-not-exact-duplicate-images-near-duplic"></a>
 
-## **similar but not exact duplicate images** (near-duplicates)
+## 2.2 **similar but not exact duplicate images** (near-duplicates)
 
-### **how we can compare one image with another image** 
+<a id="221-how-we-can-compare-one-image-with-another-image"></a>
+
+### 2.2.1 **how we can compare one image with another image**
 
 Here’s how you can handle it:  
 
@@ -647,13 +685,10 @@ Here’s how you can handle it:
 ✅ **Reweight them** – Reduce their impact during training.  
 
 ---
----
-
----
 
 <a id="feature-engineering-techniques-is-used-in-differen"></a>
 
-###  **feature engineering** techniques is **used in different computer vision (CV) applications and architectures**:  
+## 2.3 **feature engineering** techniques is **used in different computer vision (CV) applications and architectures**:
 
 
 | **Task**                             | **Feature Scaling Needed?** | **What to Do?**                          |  
@@ -673,8 +708,12 @@ Here’s how you can handle it:
 - **Discriminative models** (classification, detection, segmentation) need **feature scaling** to improve convergence and stability.  
 - **Generative models** (super-resolution, inpainting, diffusion) often work directly with raw pixel values. 🚀
 
-## **1. Feature Scaling & Normalization (Preprocessing)**
-### **Where It’s Used?**
+<a id="231-feature-scaling-normalization-preprocessing"></a>
+
+### 2.3.1 **Feature Scaling & Normalization (Preprocessing)**
+<a id="232-where-its-used"></a>
+
+### 2.3.2 **Where It’s Used?**
 ✅ **Deep Learning Models (CNNs, ViTs, etc.)** – Normalization ensures stable and faster convergence.  
 ✅ **Image Generation (GANs, VAEs)** – Helps models learn a balanced distribution of pixel intensities.  
 ✅ **Medical Imaging** – Standardization ensures that pixel intensities remain comparable across scans.  
@@ -695,8 +734,12 @@ Normalization helps stabilize training and improve model performance. Below is a
 | **Spectral Normalization (SN)** | $ \mathbf{w} = \frac{\mathbf{w}}{\sigma_{\text{max}}(\mathbf{w})} $ | Weights of the network | Controls Lipschitz constant, stabilizes GANs | Generative Adversarial Networks (GANs) |
 
 
-## **2. Feature Transformation (Extracting Meaningful Representations)**
-### **Where It’s Used?**
+<a id="233-feature-transformation-extracting-meaningful-representat"></a>
+
+### 2.3.3 **Feature Transformation (Extracting Meaningful Representations)**
+<a id="234-where-its-used"></a>
+
+### 2.3.4 **Where It’s Used?**
 ✅ **Color Space Transformations** –  
    - **Face Recognition** (HSV color space improves skin tone detection).  
    - **Autonomous Vehicles** (LAB helps in road/lane detection).  
@@ -713,81 +756,127 @@ Normalization helps stabilize training and improve model performance. Below is a
    - **Satellite Image Enhancement** (improves contrast for feature detection).  
    - **Surveillance Cameras** (enhances night-vision footage).  
 
-### **dimensionality reduction** 
+<a id="235-dimensionality-reduction"></a>
+
+### 2.3.5 **dimensionality reduction**
 fits within the context of **computer vision** specifically. Let's dive into how **dimensionality reduction** methods are applied directly to **images** and how they benefit **computer vision tasks**.
 
-### **Dimensionality Reduction in Computer Vision**
+<a id="236-dimensionality-reduction-in-computer-vision"></a>
+
+### 2.3.6 **Dimensionality Reduction in Computer Vision**
 
 In computer vision, images are often represented as **high-dimensional data** (especially after feature extraction), which can be **computationally expensive** and **difficult to manage**. Dimensionality reduction techniques are used to handle this challenge by **compressing the data** while preserving key information. Here's how dimensionality reduction is used in **computer vision**:
 
 
-## **1. Image Compression**  
-### **Why it’s Needed:**
+<a id="237-image-compression"></a>
+
+### 2.3.7 **Image Compression**
+<a id="238-why-its-needed"></a>
+
+### 2.3.8 **Why it’s Needed:**
 - **Reducing storage space** for images or videos.
 - **Improving transmission speeds** for large datasets or when sending images over the internet.
 
-### **How It’s Done:**
+<a id="239-how-its-done"></a>
+
+### 2.3.9 **How It’s Done:**
 - **PCA**: Can be used to compress images by transforming the data into a lower-dimensional space and keeping only the **most important principal components**. This reduces the number of features without losing too much information.
   
-#### **Where it’s Used**:
+<a id="2310-where-its-used"></a>
+
+### 2.3.10 **Where it’s Used**:
 - **Medical Imaging**: Storing large volumes of high-resolution images (e.g., MRI scans, X-rays) more efficiently.
 - **Satellite Imaging**: Compressing high-resolution imagery to reduce storage and transmission needs.
 
 
-## **2. Feature Compression & Speeding Up CNNs**
-### **Why it’s Needed:**
+<a id="2311-feature-compression-speeding-up-cnns"></a>
+
+### 2.3.11 **Feature Compression & Speeding Up CNNs**
+<a id="2312-why-its-needed"></a>
+
+### 2.3.12 **Why it’s Needed:**
 - **Reducing complexity** in neural networks, particularly when dealing with high-dimensional feature maps from convolutional layers.
 - **Improving model efficiency** and reducing the risk of overfitting by focusing on the most informative features.
 
-### **How It’s Done:**
+<a id="2313-how-its-done"></a>
+
+### 2.3.13 **How It’s Done:**
 - **Autoencoders**: Learn to compress feature maps (from CNNs) into a smaller latent representation. The encoder part of the autoencoder reduces the dimensions, while the decoder tries to reconstruct the original image.
   
-#### **Where it’s Used**:
+<a id="2314-where-its-used"></a>
+
+### 2.3.14 **Where it’s Used**:
 - **Deep Learning**: In deep networks like **VGG**, **ResNet**, and **EfficientNet**, autoencoders can be used to reduce the dimensionality of features extracted by convolutional layers.
 - **Facial Recognition**: After extracting deep features, dimensionality reduction techniques like PCA or t-SNE can help in visualizing and comparing facial features across a dataset of images.
 
 
-## **3. Visualization and Exploration of Image Features**  
-### **Why it’s Needed:**
+<a id="2315-visualization-and-exploration-of-image-features"></a>
+
+### 2.3.15 **Visualization and Exploration of Image Features**
+<a id="2316-why-its-needed"></a>
+
+### 2.3.16 **Why it’s Needed:**
 - **Understanding and exploring** the feature space of high-dimensional image data.
 - **Visualizing complex data** (like embeddings from deep learning models) in a human-readable way.
 
-### **How It’s Done:**
+<a id="2317-how-its-done"></a>
+
+### 2.3.17 **How It’s Done:**
 - **t-SNE** and **UMAP**: These methods are commonly used to **visualize** high-dimensional embeddings (e.g., deep features from CNNs or pre-trained models) in **2D or 3D** spaces. They help reveal clusters, similarities, and relationships between image features.
   
-#### **Where it’s Used**:
+<a id="2318-where-its-used"></a>
+
+### 2.3.18 **Where it’s Used**:
 - **Feature Visualization**: Visualizing the learned features of a CNN to better understand how the network is representing different objects or scenes.
 - **Cluster Visualization**: Grouping similar images together based on extracted features to identify patterns or anomalies.
 
 
-## **4. Image Classification and Feature Selection**  
-### **Why it’s Needed:**
+<a id="2319-image-classification-and-feature-selection"></a>
+
+### 2.3.19 **Image Classification and Feature Selection**
+<a id="2320-why-its-needed"></a>
+
+### 2.3.20 **Why it’s Needed:**
 - **Reducing the dimensionality** of the feature space can make classification tasks more efficient and less prone to overfitting.
 - **Improving accuracy** by focusing on the most relevant features.
 
-### **How It’s Done:**
+<a id="2321-how-its-done"></a>
+
+### 2.3.21 **How It’s Done:**
 - **PCA**: Used to reduce the dimensionality of image data after feature extraction (e.g., from CNNs). By selecting only the **top principal components**, PCA helps in **focusing on the most important patterns** for classification tasks.
 - **LDA**: Applied when we have labeled data and need to **separate classes** by finding features that maximize the distance between class distributions.
 
-#### **Where it’s Used**:
+<a id="2322-where-its-used"></a>
+
+### 2.3.22 **Where it’s Used**:
 - **Object Recognition**: Reducing image features to a lower-dimensional space to improve model performance and classification accuracy.
 - **Face Recognition**: Using **Eigenfaces** (a PCA variant) for dimensionally reducing facial feature data, which helps identify unique faces in a dataset.
 
 
-## **5. Speeding Up Object Detection**  
-### **Why it’s Needed:**
+<a id="2323-speeding-up-object-detection"></a>
+
+### 2.3.23 **Speeding Up Object Detection**
+<a id="2324-why-its-needed"></a>
+
+### 2.3.24 **Why it’s Needed:**
 - **Faster object detection** for real-time applications (e.g., autonomous driving or security surveillance).
 - Reducing **background noise** or irrelevant features that could slow down the detection process.
 
-### **How It’s Done:**
+<a id="2325-how-its-done"></a>
+
+### 2.3.25 **How It’s Done:**
 - **PCA/Autoencoders**: These techniques are used to compress and reduce the number of features in **object detection** models, making them faster without compromising much on accuracy.
   
-#### **Where it’s Used**:
+<a id="2326-where-its-used"></a>
+
+### 2.3.26 **Where it’s Used**:
 - **Autonomous Driving**: Speeding up the object detection pipeline by reducing the dimensionality of sensor data (e.g., images from cameras).
 - **Video Surveillance**: Reducing the complexity of object detection in crowded or dynamic scenes to improve performance and detection speed.
 
 
-### **🔥 Summary of Dimensionality Reduction in CV**:
+<a id="2327-summary-of-dimensionality-reduction-in-cv"></a>
+
+### 2.3.27 **🔥 Summary of Dimensionality Reduction in CV**:
 
 - **PCA** and **autoencoders** are widely used for **image compression** and **speeding up** deep learning models.
 - **t-SNE** and **UMAP** are great for **visualizing** high-dimensional image data, especially when working with feature embeddings.
@@ -797,10 +886,16 @@ In computer vision, images are often represented as **high-dimensional data** (e
 ---
 ---
 
-## **3. Feature Extraction (Handcrafted Features vs. Deep Features)**
-### **Where It’s Used?**
+<a id="2328-feature-extraction-handcrafted-features-vs-deep-feature"></a>
 
-### **Traditional Feature Extraction**
+### 2.3.28 **Feature Extraction (Handcrafted Features vs. Deep Features)**
+<a id="2329-where-its-used"></a>
+
+### 2.3.29 **Where It’s Used?**
+
+<a id="2330-traditional-feature-extraction"></a>
+
+### 2.3.30 **Traditional Feature Extraction**
 ✅ **HOG (Histogram of Oriented Gradients)** –  
    - **Pedestrian Detection** (used in early versions of object detection).  
    - **Handwritten Digit Recognition** (captures shape-based features).  
@@ -811,7 +906,9 @@ In computer vision, images are often represented as **high-dimensional data** (e
    - **Augmented Reality (AR)** (feature matching in real-world applications).  
    - **Image Stitching** (used in panorama creation).  
 
-### **Deep Learning Feature Extraction**
+<a id="2331-deep-learning-feature-extraction"></a>
+
+### 2.3.31 **Deep Learning Feature Extraction**
 ✅ **CNN Feature Maps (ResNet, VGG, EfficientNet, etc.)** –  
    - **Transfer Learning** (extracts high-level features for new tasks).  
    - **Object Recognition & Classification** (used in modern vision models).  
@@ -820,8 +917,12 @@ In computer vision, images are often represented as **high-dimensional data** (e
    - **Data Compression (learns low-dimensional embeddings for images)**.  
 
 
-## **4. Feature Selection (Choosing the Best Features)**
-### **Where It’s Used?**
+<a id="2332-feature-selection-choosing-the-best-features"></a>
+
+### 2.3.32 **Feature Selection (Choosing the Best Features)**
+<a id="2333-where-its-used"></a>
+
+### 2.3.33 **Where It’s Used?**
 ✅ **PCA/t-SNE/UMAP** –  
    - **Dimensionality Reduction** (used in visualizing large image datasets).  
    - **Face Recognition** (Eigenfaces method for efficient feature representation).  
@@ -833,24 +934,25 @@ In computer vision, images are often represented as **high-dimensional data** (e
    - **Object Detection (YOLO, Faster R-CNN with Attention Layers)** (focus on key regions).  
 
 
-### **🔥 Summary**
+<a id="2334-summary"></a>
+
+### 2.3.34 **🔥 Summary**
 - **Feature scaling & normalization** → Used in all deep learning models for stability.  
 - **Feature transformation** → Helps in domain-specific tasks like **medical imaging, AR, remote sensing**.  
 - **Feature extraction** → Used in **object detection, recognition, and AR applications**.  
 - **Feature selection** → Improves efficiency in **medical, industrial, and geospatial tasks**.  
 
 ---
----
-
----
 
 <a id="feature-importance"></a>
 
-## Feature Importance:
+## 2.4 Feature Importance:
 
 Yes! **Identifying important features in images** is crucial for many **computer vision tasks**, and there are various ways to extract and define "important" features based on the specific problem you're solving. 
 
-### **What are "Important Features" in Images?**
+<a id="241-what-are-important-features-in-images"></a>
+
+### 2.4.1 **What are "Important Features" in Images?**
 
 **Important features** are the distinctive parts of an image that provide the most **relevant information** for a given task, such as:
 - **Objects of interest** (e.g., a car in an image for autonomous driving).
@@ -862,7 +964,9 @@ These features could be:
 
 ---
 
-### **Common Image Features and Their Importance:**
+<a id="242-common-image-features-and-their-importance"></a>
+
+### 2.4.2 **Common Image Features and Their Importance:**
 
 #### **1. Edges**
 - **Edge Detection (Sobel, Canny, etc.)**:  
@@ -916,7 +1020,9 @@ These features could be:
 
 ---
 
-### **How to Find Important Features?**
+<a id="243-how-to-find-important-features"></a>
+
+### 2.4.3 **How to Find Important Features?**
 1. **Manual Feature Engineering**:  
    - Detect and extract features manually, like **edges, keypoints, and textures**.
    - **Example**: Using HOG for capturing the structure of objects in an image.
@@ -935,7 +1041,9 @@ These features could be:
 
 ---
 
-### **In Summary:**
+<a id="244-in-summary"></a>
+
+### 2.4.4 **In Summary:**
 - **Important features** depend on the task (e.g., **edges** for object detection, **textures** for material recognition, **deep features** for classification).
 - Feature extraction can be **manual** (traditional methods like **HOG, LBP, edges**) or **automatic** (using **CNNs** or **transformers**).
 - For tasks like **object detection**, **segmentation**, and **classification**, identifying and using the right features can significantly improve model performance.
@@ -944,9 +1052,13 @@ Would you like to dive deeper into **how to extract these features** or **how CN
 
 ---
 
+<a id="3-class-imbalance-and-augmentation"></a>
+
+# 3. Class Imbalance and Augmentation
+
 <a id="handle-image-imbalance"></a>
 
-### handle image imbalance:  
+## 3.1 handle image imbalance:
 
 1. **Oversampling** – Duplicate minority class images to balance the dataset.  
 2. **Undersampling** – Remove images from the majority class to balance the dataset.  
@@ -957,10 +1069,11 @@ Would you like to dive deeper into **how to extract these features** or **how CN
 7. **Transfer Learning** – Use pre-trained models that generalize well even with imbalanced data.  
 8. **Anomaly Detection Approaches** – Treat minority class as an anomaly and use detection models.  
 
+---
 
 <a id="handling-class-imbalance-in-image-classification"></a>
 
-# Handling Class Imbalance in Image Classification
+## 3.2 Handling Class Imbalance in Image Classification
 
 Handling class imbalance in image classification involves techniques to ensure that the model doesn't become biased toward the majority class. Here are common approaches:
 
@@ -997,13 +1110,13 @@ Each technique can be combined depending on the severity of imbalance, dataset s
 
 <a id="while-both-data-augmentation-and-oversampling-aim"></a>
 
-# While both data augmentation and oversampling aim to improve model performance, they address different challenges in machine learning. Data augmentation enhances dataset diversity, whereas oversampling focuses on correcting class imbalance.
+## 3.3 While both data augmentation and oversampling aim to improve model performance, they address different challenges in machine learning. Data augmentation enhances dataset diversity, whereas oversampling focuses on correcting class imbalance.
 
 ---
 
 <a id="data-augmentation-techniques-in-convolutional-neur"></a>
 
-# Data Augmentation Techniques in Convolutional Neural Networks (CNNs)
+## 3.4 Data Augmentation Techniques in Convolutional Neural Networks (CNNs)
 
 Data augmentation is a crucial technique used to artificially expand the size of a training dataset by applying various transformations to the original data. This helps improve the generalization of CNNs and reduces overfitting. Here are some common data augmentation techniques:
 
@@ -1094,9 +1207,13 @@ Data augmentation helps increase the diversity of the training dataset, making C
 
 ---
 
+<a id="4-training-tuning-and-evaluation"></a>
+
+# 4. Training, Tuning and Evaluation
+
 <a id="handling-overfitting"></a>
 
-### **Handling Overfitting**:
+## 4.1 **Handling Overfitting**:
 1. **Data Augmentation**: Increase training data diversity (e.g., rotations, flipping, zoom, shifts, etc.) to expose the model to more variations.
 2. **Early Stopping**: Stop training when validation performance starts degrading to prevent the model from memorizing the training data.
 3. **Regularization (L2, Dropout, L1)**: 
@@ -1111,7 +1228,9 @@ Data augmentation helps increase the diversity of the training dataset, making C
 
 ---
 
-### **Handling Underfitting**:
+<a id="411-handling-underfitting"></a>
+
+### 4.1.1 **Handling Underfitting**:
 1. **Increase Model Complexity**: Use deeper or more complex architectures (more layers, neurons) to capture complex patterns.
 2. **Improve Feature Extraction**: Use better or more relevant features (e.g., CNN-based feature extraction) or pre-trained models.
 3. **Increase Training Time**: Train longer to allow the model to learn more complex patterns in the data.
@@ -1133,27 +1252,35 @@ Data augmentation helps increase the diversity of the training dataset, making C
 ---
 Yes, CNNs **do require hyperparameter tuning** to achieve optimal performance. Some key hyperparameters that impact CNN performance include:  
 
+---
+
 <a id="1-network-architecture-hyperparameters"></a>
 
-### **1. Network Architecture Hyperparameters**  
+## 4.2 **Network Architecture Hyperparameters**
 - **Number of Layers** → More layers increase capacity but may lead to overfitting.  
 - **Number of Filters (Channels) per Layer** → Affects feature extraction capability.  
 - **Kernel Size** → Larger kernels capture more context but reduce spatial resolution.  
 - **Pooling Size (e.g., MaxPooling(2x2))** → Controls downsampling strength.  
 
-### **2. Training Hyperparameters**  
+<a id="421-training-hyperparameters"></a>
+
+### 4.2.1 **Training Hyperparameters**
 - **Learning Rate (`lr`)** → Determines how fast weights update (too high = unstable, too low = slow convergence).  
 - **Batch Size** → Affects stability and GPU memory usage (small batches generalize better, large batches train faster).  
 - **Optimizer Choice** → (SGD, Adam, RMSprop, etc.).  
 - **Regularization (`L1/L2`, Dropout)** → Prevents overfitting.  
 
-### **3. Data Augmentation & Preprocessing Hyperparameters**  
+<a id="422-data-augmentation-preprocessing-hyperparameters"></a>
+
+### 4.2.2 **Data Augmentation & Preprocessing Hyperparameters**
 - **Augmentation Strength** (rotation, flipping, brightness adjustments).  
 - **Normalization Strategy** (Mean/Std normalization, Min-Max scaling).  
 
 ---
 
-### **Does PyTorch Lightning Handle Hyperparameter Tuning?**
+<a id="423-does-pytorch-lightning-handle-hyperparameter-tuning"></a>
+
+### 4.2.3 **Does PyTorch Lightning Handle Hyperparameter Tuning?**
 PyTorch Lightning **makes training easier** but does **not automatically tune hyperparameters**. However, it **integrates well** with hyperparameter tuning frameworks like:  
 - **Optuna** → Auto-optimizes learning rates, dropout rates, etc.  
 - **Ray Tune** → Scales tuning across multiple GPUs.  
@@ -1164,17 +1291,23 @@ PyTorch Lightning **makes training easier** but does **not automatically tune hy
 
 Here’s a brief explanation of **Rank-1** and **Rank-5 accuracy** without code:
 
+---
+
 <a id="rank-1-accuracy"></a>
 
-### **Rank-1 Accuracy**:
+## 4.3 **Rank-1 Accuracy**:
 - **Definition**: The **Rank-1 accuracy** measures how often the **top predicted class** is exactly the same as the true class label.
 - **Use Case**: Commonly used in classification tasks (e.g., image classification), where the model is expected to provide the most likely class label. If the top predicted class matches the true label, it's considered a correct prediction.
 
-### **Rank-5 Accuracy**:
+<a id="431-rank-5-accuracy"></a>
+
+### 4.3.1 **Rank-5 Accuracy**:
 - **Definition**: The **Rank-5 accuracy** measures how often the true class label is found among the **top-5 predicted classes**. This metric is especially useful in cases where the model might not get the top-1 prediction right but still has the correct class within the top-5 predictions.
 - **Use Case**: Often used in large-scale classification problems (e.g., ImageNet) where there are many possible classes. Even if the model's top prediction is incorrect, if the correct label is within the top-5 predictions, it counts as a correct result.
 
-### **Summary**:
+<a id="432-summary"></a>
+
+### 4.3.2 **Summary**:
 - **Rank-1 Accuracy**: Focuses on the model’s ability to predict the correct class as its top choice.
 - **Rank-5 Accuracy**: Evaluates if the correct class is among the model's top 5 predictions.
 
@@ -1184,10 +1317,12 @@ These metrics are used to understand how well a model is performing in terms of 
 
 <a id="evaluation-metrics-used-for-computer-vision-cv"></a>
 
-### **evaluation metrics** used for **computer vision (CV)** :
+## 4.4 **evaluation metrics** used for **computer vision (CV)** :
 
 
-## **1. Image Classification**
+<a id="441-image-classification"></a>
+
+### 4.4.1 **Image Classification**
 - **Accuracy**: Percentage of correctly classified images out of total images.
 - **Precision**: The proportion of true positives out of all predicted positives (how many predicted positive labels are correct).
 - **Recall (Sensitivity)**: The proportion of true positives out of all actual positives (how many actual positive labels were detected).
@@ -1195,14 +1330,18 @@ These metrics are used to understand how well a model is performing in terms of 
 - **Confusion Matrix**: A table showing the number of true positives, true negatives, false positives, and false negatives.
 
 
-## **2. Object Detection**
+<a id="442-object-detection"></a>
+
+### 4.4.2 **Object Detection**
 - **Mean Average Precision (mAP)**: Average precision across all classes and IoU thresholds, a standard for object detection tasks.
 - **Intersection over Union (IoU)**: Measures the overlap between the predicted bounding box and the ground truth bounding box.
 - **Precision at K (P@K)**: Measures how many true positives are in the top K predictions.
 - **Recall at K (R@K)**: Measures how many ground truths are covered by the top K predictions.
 
 
-## **3. Image Segmentation**
+<a id="443-image-segmentation"></a>
+
+### 4.4.3 **Image Segmentation**
 - **Dice Coefficient**: Measures overlap between predicted and true masks, similar to IoU.
 - **IoU (Intersection over Union)**: Measures the ratio of overlap between predicted and true masks divided by their union.
 - **Pixel Accuracy**: Proportion of correctly classified pixels.
@@ -1210,56 +1349,76 @@ These metrics are used to understand how well a model is performing in terms of 
 - **Boundary F1-Score**: Measures the quality of object boundaries between predicted and true segmentations.
 
 
-## **4. Image Retrieval**
+<a id="444-image-retrieval"></a>
+
+### 4.4.4 **Image Retrieval**
 - **Mean Average Precision (mAP)**: Average precision across all queries in a retrieval system.
 - **Recall at K**: Measures the number of relevant images retrieved in the top K search results.
 - **Precision at K**: Measures the proportion of retrieved images that are relevant.
 
 
-## **5. Face Recognition**
+<a id="445-face-recognition"></a>
+
+### 4.4.5 **Face Recognition**
 - **True Positive Rate (TPR)**: Proportion of correctly recognized faces.
 - **False Positive Rate (FPR)**: Proportion of incorrectly identified faces.
 - **Equal Error Rate (EER)**: The point at which the False Accept Rate (FAR) equals the False Reject Rate (FRR).
 
 
-## **6. Generative Models (e.g., GANs)**
+<a id="446-generative-models-eg-gans"></a>
+
+### 4.4.6 **Generative Models (e.g., GANs)**
 - **Inception Score (IS)**: Evaluates the quality of generated images based on the Inception model.
 - **Frechet Inception Distance (FID)**: Measures the distance between distributions of generated and real images, with lower values indicating better quality.
 
 ---
 
+<a id="5-encoding-and-autoencoders"></a>
+
+# 5. Encoding and Autoencoders
+
 <a id="encoding-is-often-required-in-image-eda-to-transfo"></a>
 
-### **Encoding is often required in Image EDA** to transform raw images into a form suitable for analysis.
+## 5.1 **Encoding is often required in Image EDA** to transform raw images into a form suitable for analysis.
 
 
  Here are key encoding techniques:  
 
-### **1. Pixel-Level Encoding**  
+<a id="511-pixel-level-encoding"></a>
+
+### 5.1.1 **Pixel-Level Encoding**
 - **Grayscale Conversion**: Converts RGB images to single-channel grayscale for easier analysis.  
 - **Color Spaces (RGB → HSV, LAB, YUV)**: Different representations help highlight specific features (e.g., HSV is good for color-based analysis).  
 - **Histogram Encoding**: Represents image intensity distribution for statistical analysis.  
 
-### **2. Feature Extraction (Encoding Images into Vectors)**  
+<a id="512-feature-extraction-encoding-images-into-vectors"></a>
+
+### 5.1.2 **Feature Extraction (Encoding Images into Vectors)**
 - **CNN Feature Maps**: Extract deep features using pre-trained models (ResNet, VGG, etc.).  
 - **Histogram of Oriented Gradients (HOG)**: Encodes shape and edge information.  
 - **Local Binary Patterns (LBP)**: Captures texture information.  
 - **SIFT, SURF, ORB**: Encodes keypoints and descriptors for object detection.  
 
-### **3. Dimensionality Reduction (Encoding High-Dimensional Features into Lower Dimensions)**  
+<a id="513-dimensionality-reduction-encoding-high-dimensional-featu"></a>
+
+### 5.1.3 **Dimensionality Reduction (Encoding High-Dimensional Features into Lower Dimensions)**
 - **PCA/t-SNE/UMAP**: Encodes image features into a lower-dimensional space for visualization and clustering.  
 
-### **4. Hashing & Compact Representations**  
+<a id="514-hashing-compact-representations"></a>
+
+### 5.1.4 **Hashing & Compact Representations**
 - **Perceptual Hashing (pHash, aHash, dHash)**: Converts images into hash values for similarity detection.  
 
-### **5. Autoencoder Representations**  
+<a id="515-autoencoder-representations"></a>
+
+### 5.1.5 **Autoencoder Representations**
 - **Latent Space Encoding**: Compress images into lower-dimensional embeddings using autoencoders for anomaly detection.  
 
 ---
 
 <a id="autoencoders-in-computer-vision-can-do-anything-fr"></a>
 
-### **Autoencoders in Computer Vision**  -- can do anything from features extraction to everything
+## 5.2 **Autoencoders in Computer Vision**  -- can do anything from features extraction to everything
   
 
 | **Autoencoder Type**       | **CNN Architectures**         | **Usage/Applications**                     |  
@@ -1275,7 +1434,9 @@ These metrics are used to understand how well a model is performing in terms of 
 | **3D Convolutional Autoencoder** | 3D CNN | Medical imaging (MRI, CT scan reconstruction) |  
 | **Adversarial Autoencoder (AAE)** | CNN-GAN Hybrid | Regularized latent space for better representation |  
 
-### **Key Takeaways**:  
+<a id="521-key-takeaways"></a>
+
+### 5.2.1 **Key Takeaways**:
 - **Basic Autoencoders** → Feature extraction, denoising  
 - **VAE & AAE** → Image generation & anomaly detection  
 - **CAE & Super-Resolution Autoencoders** → Image enhancement  
@@ -1285,7 +1446,9 @@ These metrics are used to understand how well a model is performing in terms of 
 **Autoencoders** are a type of neural network used for unsupervised learning, mainly for **dimensionality reduction, feature learning, and data reconstruction**. They work by encoding an input into a smaller latent representation and then decoding it back to reconstruct the original input.  
 
 
-### **1. How Autoencoders Work**  
+<a id="522-how-autoencoders-work"></a>
+
+### 5.2.2 **How Autoencoders Work**
 Autoencoders consist of two main components:  
 
 1. **Encoder**  
@@ -1298,48 +1461,60 @@ Autoencoders consist of two main components:
    - Attempts to minimize reconstruction loss (e.g., MSE loss).  
 
 
-### **2. Types of Autoencoders**  
+<a id="523-types-of-autoencoders"></a>
 
-#### **A. Vanilla Autoencoder (Basic Autoencoder)**  
+### 5.2.3 **Types of Autoencoders**
+
+<a id="524-a-vanilla-autoencoder-basic-autoencoder"></a>
+
+### 5.2.4 **A. Vanilla Autoencoder (Basic Autoencoder)**
 - Simple **encoder-decoder** structure with fully connected layers.  
 - Used for basic image compression and reconstruction.  
 
-#### **B. Convolutional Autoencoders (CAE)**  
+<a id="525-b-convolutional-autoencoders-cae"></a>
+
+### 5.2.5 **B. Convolutional Autoencoders (CAE)**
 - Uses **CNNs** instead of fully connected layers.  
 - Works well for image-related tasks like **denoising and feature extraction**.  
 
-#### **C. Denoising Autoencoder (DAE)**  
+<a id="526-c-denoising-autoencoder-dae"></a>
+
+### 5.2.6 **C. Denoising Autoencoder (DAE)**
 - Learns to remove noise from corrupted images.  
 - Takes a **noisy image** as input and reconstructs a clean version.  
 
-#### **D. Variational Autoencoder (VAE)**  
+<a id="527-d-variational-autoencoder-vae"></a>
+
+### 5.2.7 **D. Variational Autoencoder (VAE)**
 - Introduces **probabilistic encoding**, learning a smooth latent space distribution.  
 - Generates **new images similar** to the training data (used in image generation).  
 
-#### **E. Sparse Autoencoder**  
+<a id="528-e-sparse-autoencoder"></a>
+
+### 5.2.8 **E. Sparse Autoencoder**
 - Uses a sparsity constraint to learn **important features with fewer neurons**.  
 - Useful for learning meaningful representations without redundancy.  
 
-#### **F. Contractive Autoencoder**  
+<a id="529-f-contractive-autoencoder"></a>
+
+### 5.2.9 **F. Contractive Autoencoder**
 - Adds a regularization term to encourage **robust feature learning**.  
 
 
-### **3. Applications of Autoencoders in CV**  
+<a id="5210-applications-of-autoencoders-in-cv"></a>
+
+### 5.2.10 **Applications of Autoencoders in CV**
 ✅ **Image Denoising** – DAE helps remove noise from blurry images.  
 ✅ **Anomaly Detection** – Autoencoders detect outliers (e.g., in medical images).  
 ✅ **Dimensionality Reduction** – Encoders extract lower-dimensional feature representations.  
 ✅ **Image Generation** – VAEs generate new images from latent vectors.  
 ✅ **Super-Resolution** – Improve image quality by reconstructing high-resolution images.  
 
-
----
----
-
 ---
 
 <a id="eda-questions-for-cv-image-data"></a>
 
-### EDA Questions for CV (Image Data)
+# 6. EDA Questions for CV (Image Data)
 
 1. What are the common dimensions of the images (width, height)?
 2. How does the aspect ratio vary across the dataset?
@@ -1439,27 +1614,39 @@ After: Under dim lighting, the object’s HSV values might change to (0°, 100, 
 
 ---
 
+<a id="7-tools-dlib-opencv-pytorch-keras"></a>
+
+# 7. Tools: dlib, OpenCV, PyTorch, Keras
+
 <a id="how-dlib-detects-faces-and-facial-features-like-li"></a>
 
-## how **dlib** detects faces and facial features like lips and nose:
+## 7.1 how **dlib** detects faces and facial features like lips and nose:
 
-### 1. **Face Detection in dlib**:
+<a id="711-face-detection-in-dlib"></a>
+
+### 7.1.1 **Face Detection in dlib**:
    - **HOG-based or CNN-based detectors** are used for detecting faces.
    - The detector works by scanning the image for faces using a sliding window approach.
    - A **classifier** (typically an SVM) is applied to classify each region as a face or not.
    - It outputs **bounding boxes** around detected faces.
 
-### 2. **Facial Landmark Detection**:
+<a id="712-facial-landmark-detection"></a>
+
+### 7.1.2 **Facial Landmark Detection**:
    - After detecting the face, **dlib's shape predictor** (e.g., `shape_predictor_68_face_landmarks.dat`) detects specific **facial landmarks**.
    - The model identifies **68 key points** on the face, including eyes, eyebrows, nose, lips, and jawline.
 
-### 3. **Marking Facial Features**:
+<a id="713-marking-facial-features"></a>
+
+### 7.1.3 **Marking Facial Features**:
    - **Lips**: Points 48-67.
    - **Nose**: Points 27-35.
    - Each landmark point corresponds to a specific location on the face (e.g., corners of the lips, tip of the nose).
    - These points are marked by drawing small circles or used for further facial analysis.
 
-### 4. **Applications**:
+<a id="714-applications"></a>
+
+### 7.1.4 **Applications**:
    - **Emotion recognition** based on lip and facial expression analysis.
    - **Face alignment** for improving face recognition accuracy.
    - **Augmented Reality (AR)** for overlaying virtual makeup or other features.
@@ -1468,9 +1655,11 @@ After: Under dim lighting, the object’s HSV values might change to (0°, 100, 
 
 Here’s an updated list with multiple useful functions for each topic:
 
+---
+
 <a id="1-getting-started-with-opencv"></a>
 
-### 1. Getting Started with OpenCV  
+## 7.2 Getting Started with OpenCV
 **Definition:** OpenCV is an open-source computer vision library that provides tools for image and video processing.  
 ```python
 import cv2  # Import OpenCV
@@ -1480,7 +1669,9 @@ cv2.imwrite("output.jpg", image)  # Save an image
 cv2.waitKey(0)  # Wait for a key press
 ```  
 
-### 2. Grey-scaling Images  
+<a id="721-grey-scaling-images"></a>
+
+### 7.2.1 Grey-scaling Images
 **Definition:** Converting a color image to grayscale reduces it to a single intensity channel.  
 ```python
 gray = cv2.cvtColor(image, cv2.COLOR_BGR2GRAY)  # Convert to grayscale
@@ -1490,7 +1681,9 @@ blurred_gray = cv2.GaussianBlur(gray, (5,5), 0)  # Apply Gaussian blur
 cv2.waitKey(0)
 ```  
 
-### 3. Color Spaces (HSV & RGB)  
+<a id="722-color-spaces-hsv-rgb"></a>
+
+### 7.2.2 Color Spaces (HSV & RGB)
 **Definition:** Changing color representations between RGB, HSV, and other formats.  
 ```python
 hsv = cv2.cvtColor(image, cv2.COLOR_BGR2HSV)  # Convert to HSV
@@ -1500,7 +1693,9 @@ image_hue = cv2.merge([h, s, v])  # Reconstruct HSV image
 cv2.imshow("HSV Image", hsv)  # Show HSV image
 ```  
 
-### 4. Drawing on Images  
+<a id="723-drawing-on-images"></a>
+
+### 7.2.3 Drawing on Images
 **Definition:** OpenCV allows drawing shapes like lines, circles, and rectangles on images.  
 ```python
 cv2.line(image, (x1, y1), (x2, y2), (255, 0, 0), 2)  # Draw a line
@@ -1510,7 +1705,9 @@ cv2.putText(image, "Hello", (50, 50), cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 255, 0)
 cv2.imshow("Drawings", image)  # Show image with drawings
 ```  
 
-### 5. Transformations - Translations and Rotations  
+<a id="724-transformations-translations-and-rotations"></a>
+
+### 7.2.4 Transformations - Translations and Rotations
 **Definition:** Moving or rotating an image using affine transformations.  
 ```python
 M = cv2.getRotationMatrix2D((center_x, center_y), angle, scale)  # Get rotation matrix
@@ -1520,7 +1717,9 @@ translated = cv2.warpAffine(image, M_translation, (width, height))  # Apply tran
 cv2.imshow("Rotated", rotated)  # Show rotated image
 ```  
 
-### 6. Scaling, Resizing, and Cropping  
+<a id="725-scaling-resizing-and-cropping"></a>
+
+### 7.2.5 Scaling, Resizing, and Cropping
 **Definition:** Changing image size and extracting a region of interest.  
 ```python
 resized = cv2.resize(image, (width, height))  # Resize image
@@ -1530,7 +1729,9 @@ aspect_ratio_resized = cv2.resize(image, (width, int(height * 0.5)))  # Maintain
 cv2.imshow("Cropped Image", cropped)  # Show cropped image
 ```  
 
-### 7. Arithmetic and Bitwise Operations  
+<a id="726-arithmetic-and-bitwise-operations"></a>
+
+### 7.2.6 Arithmetic and Bitwise Operations
 **Definition:** Performing pixel-wise operations like addition, subtraction, AND, OR, XOR.  
 ```python
 result_add = cv2.add(image1, image2)  # Add two images
@@ -1540,7 +1741,9 @@ result_or = cv2.bitwise_or(image1, image2)  # Bitwise OR
 result_xor = cv2.bitwise_xor(image1, image2)  # Bitwise XOR
 ```  
 
-### 8. Convolutions, Blurring, and Sharpening  
+<a id="727-convolutions-blurring-and-sharpening"></a>
+
+### 7.2.7 Convolutions, Blurring, and Sharpening
 **Definition:** Applying filters to smooth or sharpen images using kernels.  
 ```python
 blurred = cv2.GaussianBlur(image, (5,5), 0)  # Apply Gaussian blur
@@ -1550,7 +1753,9 @@ bilateral_blurred = cv2.bilateralFilter(image, 9, 75, 75)  # Apply bilateral fil
 cv2.imshow("Blurred Image", blurred)  # Show blurred image
 ```  
 
-### 9. Thresholding & Binarization  
+<a id="728-thresholding-binarization"></a>
+
+### 7.2.8 Thresholding & Binarization
 **Definition:** Converting an image to binary using a threshold.  
 ```python
 _, binary = cv2.threshold(gray, 127, 255, cv2.THRESH_BINARY)  # Apply binary threshold
@@ -1560,7 +1765,9 @@ otsu_thresh, otsu_binary = cv2.threshold(gray, 0, 255, cv2.THRESH_BINARY + cv2.T
 cv2.imshow("Thresholded", binary)  # Show thresholded image
 ```  
 
-### 10. Dilation, Erosion, and Edge Detection  
+<a id="729-dilation-erosion-and-edge-detection"></a>
+
+### 7.2.9 Dilation, Erosion, and Edge Detection
 **Definition:** Morphological operations to enhance or remove image features.  
 ```python
 dilated = cv2.dilate(binary, None, iterations=2)  # Apply dilation
@@ -1570,7 +1777,9 @@ grad_x = cv2.Sobel(image, cv2.CV_64F, 1, 0, ksize=3)  # Apply Sobel edge detecti
 grad_y = cv2.Sobel(image, cv2.CV_64F, 0, 1, ksize=3)  # Apply Sobel edge detection in Y direction
 ```  
 
-### 11. Contours - Drawing, Hierarchy, and Modes  
+<a id="7210-contours-drawing-hierarchy-and-modes"></a>
+
+### 7.2.10 Contours - Drawing, Hierarchy, and Modes
 **Definition:** Finding and drawing contours (outlines) of objects in an image.  
 ```python
 contours, _ = cv2.findContours(thresh, cv2.RETR_TREE, cv2.CHAIN_APPROX_SIMPLE)  # Find contours
@@ -1579,7 +1788,9 @@ cv2.drawContours(image, contours, 2, (0, 0, 255), 2)  # Draw specific contour
 cv2.imshow("Contours", image)  # Show image with contours
 ```  
 
-### 12. Moments, Matching, and Sorting Contours  
+<a id="7211-moments-matching-and-sorting-contours"></a>
+
+### 7.2.11 Moments, Matching, and Sorting Contours
 **Definition:** Extracting shape features, matching contours, and sorting them.  
 ```python
 M = cv2.moments(contour)  # Get moments of a contour
@@ -1590,7 +1801,9 @@ cv2.drawContours(image, sorted_contours, 0, (255, 0, 0), 2)  # Draw sorted conto
 cv2.imshow("Sorted Contours", image)  # Show sorted contours
 ```  
 
-### 13. Line, Circle, Blob Detection  
+<a id="7212-line-circle-blob-detection"></a>
+
+### 7.2.12 Line, Circle, Blob Detection
 **Definition:** Detecting geometric shapes in an image.  
 ```python
 circles = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, 1, 20)  # Detect circles
@@ -1599,7 +1812,9 @@ lines = cv2.HoughLinesP(image, 1, np.pi / 180, 100, minLineLength=50, maxLineGap
 cv2.line(image, (x1, y1), (x2, y2), (255, 0, 0), 2)  # Draw detected line
 ```  
 
-### 14. Counting Circles, Ellipses, and Finding Waldo  
+<a id="7213-counting-circles-ellipses-and-finding-waldo"></a>
+
+### 7.2.13 Counting Circles, Ellipses, and Finding Waldo
 **Definition:** Identifying circular and elliptical objects using contour properties.  
 ```python
 ellipse = cv2.fitEllipse(contour)  # Fit ellipse to contour
@@ -1608,7 +1823,9 @@ circles = cv2.HoughCircles(gray, cv2.HOUGH_GRADIENT, 1, 20)  # Detect circles
 cv2.circle(image, (x, y), radius, (255, 0, 0), 2)  # Draw circle
 ```  
 
-### 15. Finding Corners  
+<a id="7214-finding-corners"></a>
+
+### 7.2.14 Finding Corners
 **Definition:** Detecting corners using Harris or Shi-Tomasi corner detection.  
 ```python
 corners = cv2.goodFeaturesToTrack(gray, 100, 0.01, 10)  # Shi-Tomasi corner detection
@@ -1618,7 +1835,9 @@ for corner in corners:
 cv2.imshow("Corners", image)  # Show image with corners
 ```  
 
-### 16. Face and Eye Detection with HAAR Cascade Classifiers  
+<a id="7215-face-and-eye-detection-with-haar-cascade-classifiers"></a>
+
+### 7.2.15 Face and Eye Detection with HAAR Cascade Classifiers
 **Definition:** Detecting faces and eyes using pre-trained HAAR cascades.  
 ```python
 faces = face_cascade.detectMultiScale(gray, 1.3, 5)  # Detect faces
@@ -1632,26 +1851,34 @@ for (ex, ey, ew, eh) in eyes:
 cv2.imshow("Face and Eye Detection", image)  # Show image with detections
 ```  
 
-### 17. Vehicle & Pedestrian Detection  
+<a id="7216-vehicle-pedestrian-detection"></a>
+
+### 7.2.16 Vehicle & Pedestrian Detection
 **Definition:** Identifying cars and people in images using pre-trained classifiers.  
 ```python
 pedestrians = hog.detectMultiScale(image, winStride=(4, 4))  # Detect pedestrians
 vehicles = car_cascade.detectMultiScale(gray, 1.1, 3)  # Detect vehicles
 ```  
 
-### 18. Perspective Transforms  
+<a id="7217-perspective-transforms"></a>
+
+### 7.2.17 Perspective Transforms
 **Definition:** Adjusting the perspective of an image using four points.  
 ```python
 warped = cv2.warpPerspective(image, M, (width, height))  # Apply perspective transform
 ```  
 
-### 19. Histograms and K-means Clustering for Finding Dominant Colors  
+<a id="7218-histograms-and-k-means-clustering-for-finding-dominant"></a>
+
+### 7.2.18 Histograms and K-means Clustering for Finding Dominant Colors
 **Definition:** Analyzing pixel distributions and clustering colors.  
 ```python
 hist = cv2.calcHist([image], [0], None, [256], [0,256])  # Calculate histogram
 ```  
 
-### 20. Comparing Images with MSE and Structural Similarity  
+<a id="7219-comparing-images-with-mse-and-structural-similarity"></a>
+
+### 7.2.19 Comparing Images with MSE and Structural Similarity
 **Definition:** Measuring the similarity between two images.  
 ```python
 score, diff = ssim(image1, image2, full=True)  # Compute SSIM
@@ -1845,13 +2072,15 @@ These are common approaches you can take for each topic. Let me know if you'd li
 
 <a id="pytorch"></a>
 
-# PYTORCH
+## 7.3 PYTORCH
 
 In computer vision tasks, PyTorch provides a range of **functions and utilities** that are commonly used across various stages of the **Exploratory Data Analysis (EDA)** and **model evaluation** pipelines. Below is a list of the most commonly used functions in each phase:
 
 ---
 
-### **1. Data Loading and Augmentation**
+<a id="731-data-loading-and-augmentation"></a>
+
+### 7.3.1 **Data Loading and Augmentation**
 - **`torchvision.datasets`**  
   - **`torchvision.datasets.ImageFolder`**: Loads datasets from directories with a folder structure.
   - **`torchvision.datasets.CIFAR10`, `CIFAR100`, `MNIST`, etc.**: Provides popular benchmark datasets for testing models.
@@ -1867,7 +2096,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
 
 ---
 
-### **2. Data Preparation (Preprocessing)**
+<a id="732-data-preparation-preprocessing"></a>
+
+### 7.3.2 **Data Preparation (Preprocessing)**
 - **`torch.utils.data.DataLoader`**  
   - **`DataLoader()`**: A class that combines a dataset and a sampler to load data in batches efficiently.
   - **`shuffle=True`**: Shuffles the data each epoch to avoid model bias.
@@ -1878,7 +2109,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
 
 ---
 
-### **3. Model Construction (CNNs, RNNs, etc.)**
+<a id="733-model-construction-cnns-rnns-etc"></a>
+
+### 7.3.3 **Model Construction (CNNs, RNNs, etc.)**
 - **`torch.nn.Module`**  
   - **`nn.Conv2d(in_channels, out_channels, kernel_size)`**: Defines a 2D convolution layer.
   - **`nn.MaxPool2d(kernel_size)`**: Defines a max-pooling layer.
@@ -1891,7 +2124,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
 
 ---
 
-### **4. Training (Loss Calculation and Optimizer)**
+<a id="734-training-loss-calculation-and-optimizer"></a>
+
+### 7.3.4 **Training (Loss Calculation and Optimizer)**
 - **`torch.optim`**  
   - **`optim.SGD(params, lr)`**: Implements the stochastic gradient descent optimizer.
   - **`optim.Adam(params, lr)`**: Implements the Adam optimizer (commonly used for CNNs).
@@ -1905,7 +2140,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
 
 ---
 
-### **5. Training Loop**
+<a id="735-training-loop"></a>
+
+### 7.3.5 **Training Loop**
 - **`torch.no_grad()`**  
   - **`torch.no_grad()`**: Used during inference to disable gradient calculation and save memory.
 
@@ -1924,7 +2161,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
 
 ---
 
-### **6. Evaluation and Metrics**
+<a id="736-evaluation-and-metrics"></a>
+
+### 7.3.6 **Evaluation and Metrics**
 - **Accuracy Calculation**
   - **`torch.max()`**: To get the predicted class label from the model’s output:  
     ```python
@@ -1944,7 +2183,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
 
 ---
 
-### **7. Visualization (For EDA & Debugging)**
+<a id="737-visualization-for-eda-debugging"></a>
+
+### 7.3.7 **Visualization (For EDA & Debugging)**
 - **`matplotlib` and `PIL`**  
   - **`matplotlib.pyplot.imshow()`**: To visualize images.
   - **`PIL.Image.open()`**: To load and display images.
@@ -1954,7 +2195,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
 
 ---
 
-### **8. Saving and Loading Models**
+<a id="738-saving-and-loading-models"></a>
+
+### 7.3.8 **Saving and Loading Models**
 - **`torch.save()`**  
   - **`torch.save(model.state_dict(), 'model.pth')`**: Saves model weights.
   - **`torch.save(model, 'model_complete.pth')`**: Saves the entire model (architecture + weights).
@@ -1968,7 +2211,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
 
 ---
 
-### **9. Transfer Learning**
+<a id="739-transfer-learning"></a>
+
+### 7.3.9 **Transfer Learning**
 - **`model.fc = nn.Linear(in_features, num_classes)`**  
   - Replaces the final classification layer with a new one for transfer learning.
 
@@ -1977,7 +2222,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
 
 ---
 
-### **Summary of Key PyTorch Functions for CV EDA and Evaluation:**
+<a id="7310-summary-of-key-pytorch-functions-for-cv-eda-and-evaluat"></a>
+
+### 7.3.10 **Summary of Key PyTorch Functions for CV EDA and Evaluation:**
 - **Data Loading**: `torchvision.datasets`, `torch.utils.data.DataLoader`, `transforms.Compose()`.
 - **Model Building**: `torch.nn.Conv2d`, `torch.nn.MaxPool2d`, `torch.nn.Linear`, `torch.nn.BatchNorm2d`.
 - **Training**: `torch.optim.SGD`, `torch.optim.Adam`, `loss.backward()`, `optimizer.step()`, `optimizer.zero_grad()`.
@@ -1991,10 +2238,11 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
 
  the **methods** and **functions** commonly used for plotting images and generating videos in computer vision with PyTorch and related libraries:
 
+---
 
 <a id="1-plotting-images-matplotlib-pytorch"></a>
 
-### **1. Plotting Images** (Matplotlib + PyTorch)
+## 7.4 **Plotting Images** (Matplotlib + PyTorch)
 
 - **Matplotlib Functions:**
   - `matplotlib.pyplot.imshow()` - Display an image.
@@ -2006,7 +2254,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
   
 
 
-### **2. Generating and Saving Videos** (OpenCV + imageio)
+<a id="741-generating-and-saving-videos-opencv-imageio"></a>
+
+### 7.4.1 **Generating and Saving Videos** (OpenCV + imageio)
 
 - **OpenCV Functions:**
   - `cv2.VideoWriter()` - Initialize video writer for saving videos.
@@ -2023,7 +2273,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
   
 
 
-### **3. Displaying and Manipulating Videos** (OpenCV)
+<a id="742-displaying-and-manipulating-videos-opencv"></a>
+
+### 7.4.2 **Displaying and Manipulating Videos** (OpenCV)
 
 - **OpenCV Functions:**
   - `cv2.VideoCapture()` - Open a video file for reading frames.
@@ -2031,7 +2283,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
   - `cv2.destroyAllWindows()` - Close all OpenCV windows.
 
 
-### **4. Annotating Videos** (OpenCV)
+<a id="743-annotating-videos-opencv"></a>
+
+### 7.4.3 **Annotating Videos** (OpenCV)
 
 - **OpenCV Functions:**
   - `cv2.rectangle()` - Draw a rectangle on a frame (e.g., for bounding boxes).
@@ -2042,9 +2296,11 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
 
 <a id="keras-tensorflow"></a>
 
-## KERAS-TENSORFLOW
+## 7.5 KERAS-TENSORFLOW
 
-### **1. Data Loading and Augmentation**
+<a id="751-data-loading-and-augmentation"></a>
+
+### 7.5.1 **Data Loading and Augmentation**
 - **`tensorflow.keras.preprocessing.image`**  
   - **`ImageDataGenerator()`**: Generates batches of image data with real-time augmentation.
   - **`flow_from_directory()`**: Loads image data from a directory with folder structure.
@@ -2056,7 +2312,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
   - **`zoom_range`**: Zoom in or out during augmentation.
 
 
-### **2. Data Preparation (Preprocessing)**
+<a id="752-data-preparation-preprocessing"></a>
+
+### 7.5.2 **Data Preparation (Preprocessing)**
 - **`tensorflow.keras.preprocessing.image.load_img()`**  
   - **`load_img(path, target_size=(width, height))`**: Loads an image and resizes it to the target size.
   
@@ -2067,7 +2325,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
   - **`preprocess_input()`**: Preprocesses the input for a specific pre-trained model (e.g., VGG16, ResNet50).
 
 
-### **3. Model Construction (CNNs, RNNs, etc.)**
+<a id="753-model-construction-cnns-rnns-etc"></a>
+
+### 7.5.3 **Model Construction (CNNs, RNNs, etc.)**
 - **`tensorflow.keras.models.Sequential`**  
   - **`Sequential()`**: A linear stack of layers for model construction.
   
@@ -2085,7 +2345,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
   - **`Activation('softmax')`**: Applies Softmax activation for multi-class classification.
 
 
-### **4. Training (Loss Calculation and Optimizer)**
+<a id="754-training-loss-calculation-and-optimizer"></a>
+
+### 7.5.4 **Training (Loss Calculation and Optimizer)**
 - **`tensorflow.keras.optimizers`**  
   - **`Adam(learning_rate)`**: Adam optimizer (commonly used for CNNs).
   - **`SGD(learning_rate)`**: Stochastic Gradient Descent optimizer.
@@ -2098,7 +2360,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
   
 
 
-### **5. Training Loop**
+<a id="755-training-loop"></a>
+
+### 7.5.5 **Training Loop**
 - **`model.fit()`**  
   - **`model.fit(x_train, y_train, epochs=10, batch_size=32)`**: Trains the model for a fixed number of epochs.
   
@@ -2113,7 +2377,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
   - **`tensorflow.keras.callbacks.ModelCheckpoint()`**: Saves the best model during training based on validation performance.
 
 
-### **6. Evaluation and Metrics**
+<a id="756-evaluation-and-metrics"></a>
+
+### 7.5.6 **Evaluation and Metrics**
 - **Accuracy Calculation**
   - **`tensorflow.keras.metrics.Accuracy()`**: Computes accuracy metric during training and evaluation.
   - **`confusion_matrix()`**: Creates a confusion matrix.
@@ -2126,7 +2392,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
   - **`tensorflow.keras.metrics.AveragePrecision()`**: Computes the average precision for object detection tasks.
 
 
-### **7. Visualization (For EDA & Debugging)**
+<a id="757-visualization-for-eda-debugging"></a>
+
+### 7.5.7 **Visualization (For EDA & Debugging)**
 - **`matplotlib.pyplot.imshow()`**  
   - **`imshow()`**: To visualize images.
   
@@ -2138,7 +2406,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
 
  
 
-### **8. Saving and Loading Models**
+<a id="758-saving-and-loading-models"></a>
+
+### 7.5.8 **Saving and Loading Models**
 - **`model.save()`**  
   - **`model.save('model.h5')`**: Saves the entire model (architecture + weights).
   
@@ -2147,7 +2417,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
 
  
 
-### **9. Transfer Learning**
+<a id="759-transfer-learning"></a>
+
+### 7.5.9 **Transfer Learning**
 - **`tensorflow.keras.applications`**  
   - **`VGG16(weights='imagenet')`**: Loads a pre-trained VGG16 model with ImageNet weights.
   - **`ResNet50(weights='imagenet')`**: Loads a pre-trained ResNet50 model with ImageNet weights.
@@ -2157,7 +2429,9 @@ In computer vision tasks, PyTorch provides a range of **functions and utilities*
 
  
 
-### **Summary of Key Keras Functions for CV EDA and Evaluation:**
+<a id="7510-summary-of-key-keras-functions-for-cv-eda-and-evaluatio"></a>
+
+### 7.5.10 **Summary of Key Keras Functions for CV EDA and Evaluation:**
 - **Data Loading**: `ImageDataGenerator()`, `flow_from_directory()`, `load_img()`, `img_to_array()`.
 - **Model Building**: `Conv2D`, `MaxPooling2D`, `Dense`, `Dropout`, `Activation('relu')`, `Sequential()`.
 - **Training**: `Adam()`, `SGD()`, `fit()`, `evaluate()`, `predict()`, `EarlyStopping()`, `ModelCheckpoint()`.
@@ -2179,15 +2453,19 @@ Here’s a breakdown of these topics:
 
 <a id="keras-lenet-and-alexnet"></a>
 
-## **Keras: LeNet and AlexNet**  
-### **LeNet (LeNet-5) in Keras**
+## 7.6 **Keras: LeNet and AlexNet**
+<a id="761-lenet-lenet-5-in-keras"></a>
+
+### 7.6.1 **LeNet (LeNet-5) in Keras**
 - Designed by **Yann LeCun** for digit classification (e.g., MNIST).  
 - Architecture:  
   - **2 Convolutional Layers** (with activation functions like tanh/ReLU).  
   - **2 Subsampling (Pooling) Layers**.  
   - **Fully Connected Layers** leading to softmax output.  
 
-### **AlexNet in Keras**
+<a id="762-alexnet-in-keras"></a>
+
+### 7.6.2 **AlexNet in Keras**
 - Developed by **Alex Krizhevsky** (2012) for ImageNet classification.  
 - Architecture:  
   - **5 Convolutional Layers** with ReLU activation.  
@@ -2198,7 +2476,9 @@ Here’s a breakdown of these topics:
 
 ---
 
-## **PyTorch Pretrained Networks**
+<a id="763-pytorch-pretrained-networks"></a>
+
+### 7.6.3 **PyTorch Pretrained Networks**
 PyTorch provides several **pre-trained models** via `torchvision.models`. These are trained on **ImageNet** and can be used for feature extraction or fine-tuning:
 - **Common Models in PyTorch**:  
   - **ResNet** (e.g., `resnet50`, `resnet101`)  
@@ -2214,7 +2494,9 @@ PyTorch provides several **pre-trained models** via `torchvision.models`. These 
 
 ---
 
-## **Keras Pretrained Networks**
+<a id="764-keras-pretrained-networks"></a>
+
+### 7.6.4 **Keras Pretrained Networks**
 Keras provides a variety of **pretrained models** in `tensorflow.keras.applications`:
 - **Common Pretrained Models**:  
   - **VGG** (`VGG16`, `VGG19`)  
@@ -2230,7 +2512,9 @@ Keras provides a variety of **pretrained models** in `tensorflow.keras.applicati
 
 ---
 
-## **Top-1 and Top-5 Accuracies**
+<a id="765-top-1-and-top-5-accuracies"></a>
+
+### 7.6.5 **Top-1 and Top-5 Accuracies**
 - **Top-1 Accuracy**: The model's highest probability prediction must match the correct class.  
 - **Top-5 Accuracy**: The correct class should be among the top 5 highest probability predictions.  
 
@@ -2242,7 +2526,9 @@ Keras provides a variety of **pretrained models** in `tensorflow.keras.applicati
 
 ---
 
-## **PyTorch Rank-N Accuracy**
+<a id="766-pytorch-rank-n-accuracy"></a>
+
+### 7.6.6 **PyTorch Rank-N Accuracy**
 - **Rank-N Accuracy**: Measures how often the correct class appears in the top N predictions.  
 - **PyTorch Implementation**:  
   - Uses `torch.topk()` to extract top-N predictions.  
@@ -2250,13 +2536,17 @@ Keras provides a variety of **pretrained models** in `tensorflow.keras.applicati
 
 ---
 
-## **Keras Rank-N Accuracy**
+<a id="767-keras-rank-n-accuracy"></a>
+
+### 7.6.7 **Keras Rank-N Accuracy**
 - **Keras handles Rank-N accuracy via `top_k_categorical_accuracy()`**.  
 - Example: `tensorflow.keras.metrics.top_k_categorical_accuracy(y_true, y_pred, k=5)` for **Top-5 accuracy**.  
 
 ---
 
-## **Callbacks with PyTorch**
+<a id="768-callbacks-with-pytorch"></a>
+
+### 7.6.8 **Callbacks with PyTorch**
 PyTorch **does not have built-in callbacks** like Keras, but similar functionality can be implemented using:
 - **Early Stopping** (custom loop with patience-based stopping).  
 - **Learning Rate Scheduler** (`torch.optim.lr_scheduler.StepLR`).  
@@ -2265,7 +2555,9 @@ PyTorch **does not have built-in callbacks** like Keras, but similar functionali
 
 ---
 
-## **Callbacks with Keras**
+<a id="769-callbacks-with-keras"></a>
+
+### 7.6.9 **Callbacks with Keras**
 Keras provides **built-in callbacks** for easy training control:
 - **`EarlyStopping(patience=3)`** → Stops training when validation loss stops improving.  
 - **`ModelCheckpoint(filepath, save_best_only=True)`** → Saves the best model.  
@@ -2292,12 +2584,13 @@ Here's the content condensed into a single table:
 
 ---
 
----
----
+<a id="8-other-techniques"></a>
+
+# 8. Other Techniques
 
 <a id="deep-dream"></a>
 
-### **Deep Dream** 
+## 8.1 **Deep Dream**
 
 is a technique developed by Google that uses convolutional neural networks (CNNs) to modify and enhance images in surreal, dream-like ways. It works by feeding an input image through a pre-trained CNN model and then maximizing the activation of specific neurons within the network using **gradient ascent**. The idea is to amplify the features that the network has learned to recognize, which often leads to visually striking and abstract images. The **loss function** in Deep Dream is designed to maximize the activations in certain layers of the network, with the result being an image where the features the network detects (e.g., edges, textures, shapes) become exaggerated and more pronounced. This process is repeated iteratively, gradually transforming the image into something that appears more "dream-like" or "hallucinatory." It’s often used for **visualizing the inner workings of neural networks**, creating **artistic images**, and **enhancing certain features** in a manner that reflects the network's learned representations.
 
@@ -2305,7 +2598,7 @@ is a technique developed by Google that uses convolutional neural networks (CNNs
 
 <a id="siamese-networks"></a>
 
-### **Siamese Networks** 
+## 8.2 **Siamese Networks**
 
 are a type of neural network architecture that consists of two or more identical subnetworks that share the same parameters. These networks are typically used for **similarity learning** tasks, where the goal is to determine how similar two input samples are. 
 
@@ -2345,14 +2638,18 @@ Deep learning models like **MiDaS, DPT, and NeRF** have improved depth estimatio
 
 **Point Cloud Segmentation** is the process of classifying or clustering individual points in a **3D point cloud** into meaningful regions or objects. It is widely used in **autonomous driving (LiDAR), robotics, AR/VR, and medical imaging**.  
 
+---
+
 <a id="types-of-point-cloud-segmentation"></a>
 
-### **Types of Point Cloud Segmentation**  
+## 8.3 **Types of Point Cloud Segmentation**
 1. **Semantic Segmentation** – Classifies each point into categories (e.g., road, car, pedestrian).  
 2. **Instance Segmentation** – Identifies individual objects in the scene (e.g., separate different cars).  
 3. **Panoptic Segmentation** – Combines both semantic and instance segmentation for a complete understanding.  
 
-### **Methods Used**  
+<a id="831-methods-used"></a>
+
+### 8.3.1 **Methods Used**
 - **Traditional Approaches** – K-Means Clustering, Region Growing, RANSAC.  
 - **Deep Learning-Based Approaches** – PointNet, PointNet++, RandLA-Net, KPConv, and Transformer-based models.  
 
@@ -2362,9 +2659,11 @@ Deep learning models like **MiDaS, DPT, and NeRF** have improved depth estimatio
 
 **DeepSORT (Deep Simple Online and Realtime Tracker)** is an advanced multi-object tracking (MOT) algorithm that builds upon **SORT (Simple Online and Realtime Tracker)** by integrating deep learning-based appearance features for improved tracking accuracy.  
 
+---
+
 <a id="key-features-of-deepsort"></a>
 
-### **Key Features of DeepSORT**  
+## 8.4 **Key Features of DeepSORT**
 1. **Kalman Filter** – Predicts object locations in subsequent frames based on motion.  
 2. **Hungarian Algorithm** – Matches detections to existing tracked objects efficiently.  
 3. **Appearance Embeddings** – Uses a **deep learning-based** feature extractor (e.g., CNN or ReID network) to improve tracking robustness in case of occlusions.  
@@ -2505,10 +2804,11 @@ Deep learning-based high accuracy	DeepLabV3+, SAM, U-Net
 AR/VR & 3D sensing	RGB-D (Kinect), LiDAR segmentation
 Gesture/traffic tracking	Optical Flow (Farneback, Lucas-Kanade)
 
+---
 
 <a id="shawdow-removal-techniques"></a>
 
-# shawdow removal techniques
+## 8.5 shawdow removal techniques
 
 
 Common Edge Detection Methods:

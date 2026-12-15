@@ -4,49 +4,91 @@
 
 ## Index
 
-1. [Complete Pandas Quick Reference](#complete-pandas-quick-reference)
-   - [Level 1: Beginner](#level-1-beginner)
-   - [Level 2: Intermediate](#level-2-intermediate)
-   - [Level 3: Advanced](#level-3-advanced)
-2. [Quick Reference Summary](#quick-reference-summary)
-3. [Complete NumPy Guide: Vectors, 2D Arrays, and 3D Arrays](#complete-numpy-guide-vectors-2d-arrays-and-3d-arra)
-   - [Understanding NumPy Array Dimensions](#understanding-numpy-array-dimensions)
-   - [LEVEL 1: Basic Vector Operations (1D Arrays)](#level-1-basic-vector-operations-1d-arrays)
-   - [LEVEL 1: Basic 2D Array Operations (Matrices)](#level-1-basic-2d-array-operations-matrices)
-   - [LEVEL 1: Basic 3D Array Operations](#level-1-basic-3d-array-operations)
-   - [LEVEL 2: Intermediate Vector/Matrix Operations](#level-2-intermediate-vector-matrix-operations)
-   - [LEVEL 2: Intermediate 3D Operations](#level-2-intermediate-3d-operations)
-   - [LEVEL 3: Advanced Operations](#level-3-advanced-operations)
-   - [Quick Reference: Axis Understanding](#quick-reference-axis-understanding)
-   - [Common Use Cases](#common-use-cases)
-4. [SciPy Library - Ordered Notes](#scipy-library-ordered-notes)
-   - [1. Visualization (scipy.misc - limited, use matplotlib/seaborn instead)](#1-visualization-scipy-misc-limited-use-matplotlib)
-   - [2. Filtering (scipy.signal)](#2-filtering-scipy-signal)
-   - [3. Spectral Analysis (scipy.signal, scipy.fft)](#3-spectral-analysis-scipy-signal-scipy-fft)
-   - [4. Optimization (scipy.optimize)](#4-optimization-scipy-optimize)
-   - [Quick Example Pipeline](#quick-example-pipeline)
-5. [Matplotlib Complete Guide - Level 1 to 3](#matplotlib-complete-guide-level-1-to-3)
-   - [📘 LEVEL 1: FUNDAMENTALS (Beginner)](#level-1-fundamentals-beginner)
-6. [barcharts and data from csv](#barcharts-and-data-from-csv)
-7. [1.3 Essential Customizations](#1-3-essential-customizations)
-8. [Scikit-Learn Complete Guide - Level 1 to 3](#scikit-learn-complete-guide-level-1-to-3)
-   - [📘 LEVEL 1: FUNDAMENTALS (Beginner)](#level-1-fundamentals-beginner-2)
-   - [📗 LEVEL 2: INTERMEDIATE](#level-2-intermediate-2)
-   - [📕 LEVEL 3: ADVANCED](#level-3-advanced-2)
-   - [🎯 KEY CONCEPTS TO REMEMBER](#key-concepts-to-remember)
-   - [📝 QUICK REFERENCE](#quick-reference)
-   - [🚀 BEST PRACTICES](#best-practices)
-   - [🎓 PRACTICE WORKFLOW](#practice-workflow)
+- [1. Complete Pandas Quick Reference](#complete-pandas-quick-reference)
+  - [1.1 Level 1: Beginner](#level-1-beginner)
+  - [1.2 Level 2: Intermediate](#level-2-intermediate)
+  - [1.3 Level 3: Advanced](#level-3-advanced)
+- [2. Quick Reference Summary](#quick-reference-summary)
+  - [2.1 Most Common Operations by Category](#21-most-common-operations-by-category)
+  - [2.2 Tips for Learning Pandas Efficiently](#22-tips-for-learning-pandas-efficiently)
+- [3. Complete NumPy Guide: Vectors, 2D Arrays, and 3D Arrays](#complete-numpy-guide-vectors-2d-arrays-and-3d-arra)
+  - [3.1 Understanding NumPy Array Dimensions](#understanding-numpy-array-dimensions)
+  - [3.2 LEVEL 1: Basic Vector Operations (1D Arrays)](#level-1-basic-vector-operations-1d-arrays)
+  - [3.3 LEVEL 1: Basic 2D Array Operations (Matrices)](#level-1-basic-2d-array-operations-matrices)
+  - [3.4 LEVEL 1: Basic 3D Array Operations](#level-1-basic-3d-array-operations)
+  - [3.5 LEVEL 2: Intermediate Vector/Matrix Operations](#level-2-intermediate-vector-matrix-operations)
+  - [3.6 LEVEL 2: Intermediate 3D Operations](#level-2-intermediate-3d-operations)
+  - [3.7 LEVEL 3: Advanced Operations](#level-3-advanced-operations)
+  - [3.8 Quick Reference: Axis Understanding](#quick-reference-axis-understanding)
+  - [3.9 Common Use Cases](#common-use-cases)
+- [4. SciPy Library - Ordered Notes](#scipy-library-ordered-notes)
+  - [4.1 Visualization (scipy.misc - limited, use matplotlib/seaborn instead)](#1-visualization-scipy-misc-limited-use-matplotlib)
+  - [4.2 Filtering (scipy.signal)](#2-filtering-scipy-signal)
+  - [4.3 Spectral Analysis (scipy.signal, scipy.fft)](#3-spectral-analysis-scipy-signal-scipy-fft)
+  - [4.4 Optimization (scipy.optimize)](#4-optimization-scipy-optimize)
+  - [4.5 Quick Example Pipeline](#quick-example-pipeline)
+- [5. Matplotlib Complete Guide - Level 1 to 3](#matplotlib-complete-guide-level-1-to-3)
+  - [5.1 📘 LEVEL 1: FUNDAMENTALS (Beginner)](#level-1-fundamentals-beginner)
+- [6. barcharts and data from csv](#barcharts-and-data-from-csv)
+- [7. Essential Customizations](#1-3-essential-customizations)
+  - [7.1 Saving Figures](#71-saving-figures)
+  - [7.2 📗 LEVEL 2: INTERMEDIATE](#72-level-2-intermediate)
+  - [7.3 Subplots and Layout](#73-subplots-and-layout)
+  - [7.4 Creating Multiple Subplots](#74-creating-multiple-subplots)
+  - [7.5 Custom Subplot Layout](#75-custom-subplot-layout)
+  - [7.6 Advanced Plot Types](#76-advanced-plot-types)
+  - [7.7 Contour Plot](#77-contour-plot)
+  - [7.8 Heatmap](#78-heatmap)
+  - [7.9 Box Plot](#79-box-plot)
+  - [7.10 Violin Plot](#710-violin-plot)
+  - [7.11 Customizing Axes](#711-customizing-axes)
+  - [7.12 Text and Annotations](#712-text-and-annotations)
+  - [7.13 Colors and Colormaps](#713-colors-and-colormaps)
+  - [7.14 📕 LEVEL 3: ADVANCED](#714-level-3-advanced)
+  - [7.15 Figure and Axes Architecture](#715-figure-and-axes-architecture)
+  - [7.16 Twin Axes (Multiple Y-axes)](#716-twin-axes-multiple-y-axes)
+  - [7.17 3D Plotting](#717-3d-plotting)
+  - [7.18 3D Scatter and Lines](#718-3d-scatter-and-lines)
+  - [7.19 Animation](#719-animation)
+  - [7.20 Style Sheets](#720-style-sheets)
+  - [7.21 Custom Styling with rcParams](#721-custom-styling-with-rcparams)
+  - [7.22 Complex Layouts with GridSpec](#722-complex-layouts-with-gridspec)
+  - [7.23 Interactive Features](#723-interactive-features)
+  - [7.24 Event Handling](#724-event-handling)
+  - [7.25 Professional Publication-Ready Plots](#725-professional-publication-ready-plots)
+  - [7.26 🎯 KEY CONCEPTS TO REMEMBER](#726-key-concepts-to-remember)
+  - [7.27 Figure vs Axes](#727-figure-vs-axes)
+  - [7.28 Common Patterns](#728-common-patterns)
+  - [7.29 Essential Methods](#729-essential-methods)
+  - [7.30 Customization Hierarchy](#730-customization-hierarchy)
+  - [7.31 📝 QUICK REFERENCE](#731-quick-reference)
+  - [7.32 Line Styles](#732-line-styles)
+  - [7.33 Markers](#733-markers)
+  - [7.34 Colors](#734-colors)
+  - [7.35 Common Arguments](#735-common-arguments)
+  - [7.36 🚀 PRACTICE EXERCISES](#736-practice-exercises)
+- [8. Scikit-Learn Complete Guide - Level 1 to 3](#scikit-learn-complete-guide-level-1-to-3)
+  - [8.1 📘 LEVEL 1: FUNDAMENTALS (Beginner)](#level-1-fundamentals-beginner-2)
+  - [8.2 📗 LEVEL 2: INTERMEDIATE](#level-2-intermediate-2)
+  - [8.3 📕 LEVEL 3: ADVANCED](#level-3-advanced-2)
+  - [8.4 🎯 KEY CONCEPTS TO REMEMBER](#key-concepts-to-remember)
+  - [8.5 📝 QUICK REFERENCE](#quick-reference)
+  - [8.6 🚀 BEST PRACTICES](#best-practices)
+  - [8.7 🎓 PRACTICE WORKFLOW](#practice-workflow)
+
+---
 
 <a id="complete-pandas-quick-reference"></a>
 
-# Complete Pandas Quick Reference
+# 1. Complete Pandas Quick Reference
 
 <a id="level-1-beginner"></a>
 
-## Level 1: Beginner
+## 1.1 Level 1: Beginner
 
-### Setup & Creation
+<a id="111-setup-creation"></a>
+
+### 1.1.1 Setup & Creation
 ```python
 import pandas as pd
 import numpy as np
@@ -56,7 +98,9 @@ df = pd.DataFrame({'A': [1,2,3], 'B': [4,5,6]})
 s = pd.Series([1,2,3], index=['a','b','c'])
 ```
 
-### Read/Write
+<a id="112-readwrite"></a>
+
+### 1.1.2 Read/Write
 ```python
 df = pd.read_csv('file.csv')
 df = pd.read_excel('file.xlsx')
@@ -66,7 +110,9 @@ df.to_excel('out.xlsx', index=False)
 df.to_json('out.json')
 ```
 
-### View Data
+<a id="113-view-data"></a>
+
+### 1.1.3 View Data
 ```python
 df.head()              # First 5 rows
 df.tail()              # Last 5 rows
@@ -78,7 +124,9 @@ df.index               # Row labels
 df.dtypes              # Data types
 ```
 
-### Select Data
+<a id="114-select-data"></a>
+
+### 1.1.4 Select Data
 ```python
 df['col']                        # One column (Series)
 df[['col1', 'col2']]            # Multiple columns (DataFrame)
@@ -88,7 +136,9 @@ df[df['age'] > 30]              # Boolean filter
 df[(df['age'] > 30) & (df['city'] == 'NYC')]
 ```
 
-### Basic Operations
+<a id="115-basic-operations"></a>
+
+### 1.1.5 Basic Operations
 ```python
 df.drop('col', axis=1)                    # Drop column
 df.drop([0,1,2], axis=0)                  # Drop rows
@@ -100,7 +150,9 @@ df.reset_index(drop=True)                 # Reset index
 df.set_index('col')                       # Set column as index
 ```
 
-### Missing Data
+<a id="116-missing-data"></a>
+
+### 1.1.6 Missing Data
 ```python
 df.isna()                      # Find NaN
 df.notna()                     # Find non-NaN
@@ -113,7 +165,9 @@ df.fillna(method='bfill')      # Backward fill
 df.fillna(df.mean())           # Fill with mean
 ```
 
-### Statistics
+<a id="117-statistics"></a>
+
+### 1.1.7 Statistics
 ```python
 df.mean()                      # Mean
 df.median()                    # Median
@@ -131,9 +185,11 @@ df['col'].nunique()            # Number of unique values
 
 <a id="level-2-intermediate"></a>
 
-## Level 2: Intermediate
+## 1.2 Level 2: Intermediate
 
-### Data Manipulation
+<a id="121-data-manipulation"></a>
+
+### 1.2.1 Data Manipulation
 ```python
 df['col'].apply(lambda x: x * 2)           # Apply to column
 df.apply(lambda x: x.max() - x.min())      # Apply to DataFrame
@@ -145,7 +201,9 @@ df.astype({'col1': int, 'col2': str})     # Multiple conversions
 df.copy()                                  # Deep copy
 ```
 
-### String Operations
+<a id="122-string-operations"></a>
+
+### 1.2.2 String Operations
 ```python
 df['col'].str.lower()                      # Lowercase
 df['col'].str.upper()                      # Uppercase
@@ -160,7 +218,9 @@ df['col'].str.len()                        # String length
 df['col'].str[:5]                          # Slice string
 ```
 
-### Date/Time
+<a id="123-datetime"></a>
+
+### 1.2.3 Date/Time
 ```python
 pd.to_datetime(df['date'])                 # Convert to datetime
 pd.to_datetime('2023-01-01')              
@@ -175,7 +235,9 @@ pd.date_range('2023-01-01', '2023-12-31') # Date range
 pd.date_range('2023-01-01', periods=10)   
 ```
 
-### Grouping & Aggregation
+<a id="124-grouping-aggregation"></a>
+
+### 1.2.4 Grouping & Aggregation
 ```python
 df.groupby('col')                          # Group by column
 df.groupby(['col1', 'col2'])              # Group by multiple
@@ -187,7 +249,9 @@ df.groupby('col').transform('mean')        # Transform (same shape)
 df.groupby('col').filter(lambda x: len(x) > 5)  # Filter groups
 ```
 
-### Combining DataFrames
+<a id="125-combining-dataframes"></a>
+
+### 1.2.5 Combining DataFrames
 ```python
 pd.concat([df1, df2])                      # Vertical stack
 pd.concat([df1, df2], axis=1)             # Horizontal stack
@@ -200,7 +264,9 @@ pd.merge(df1, df2, left_on='k1', right_on='k2')
 df1.join(df2)                              # Join on index
 ```
 
-### Reshaping
+<a id="126-reshaping"></a>
+
+### 1.2.6 Reshaping
 ```python
 df.pivot(index='date', columns='cat', values='val')
 df.pivot_table(values='val', index='row', columns='col', aggfunc='mean')
@@ -211,7 +277,9 @@ df.T                                       # Transpose
 df.transpose()
 ```
 
-### Duplicates
+<a id="127-duplicates"></a>
+
+### 1.2.7 Duplicates
 ```python
 df.duplicated()                            # Find duplicates
 df.duplicated(subset=['col'])             # Based on column
@@ -222,7 +290,9 @@ df.drop_duplicates()                      # Remove duplicates
 df.drop_duplicates(subset=['col'])       
 ```
 
-### Binning
+<a id="128-binning"></a>
+
+### 1.2.8 Binning
 ```python
 pd.cut(df['age'], bins=3)                 # Equal-width bins
 pd.cut(df['age'], bins=[0,18,65,100], labels=['Child','Adult','Senior'])
@@ -230,7 +300,9 @@ pd.qcut(df['value'], q=4)                 # Quartiles
 pd.qcut(df['value'], q=10)                # Deciles
 ```
 
-### Statistical Functions
+<a id="129-statistical-functions"></a>
+
+### 1.2.9 Statistical Functions
 ```python
 df.corr()                                  # Correlation matrix
 df.corr(method='pearson')
@@ -249,9 +321,11 @@ df['col'].cummin()                         # Cumulative min
 
 <a id="level-3-advanced"></a>
 
-## Level 3: Advanced
+## 1.3 Level 3: Advanced
 
-### Advanced Grouping
+<a id="131-advanced-grouping"></a>
+
+### 1.3.1 Advanced Grouping
 ```python
 df.groupby('col').size()                   # Group sizes
 df.groupby('col').nth(0)                   # First of each group
@@ -262,7 +336,9 @@ df.groupby('cat')['val'].rolling(3).mean() # Rolling within groups
 df.groupby('cat')['val'].expanding().mean() # Expanding within groups
 ```
 
-### Window Functions
+<a id="132-window-functions"></a>
+
+### 1.3.2 Window Functions
 ```python
 df['col'].rolling(window=3).mean()        # Rolling mean
 df['col'].rolling(3, min_periods=1).sum() # Rolling sum
@@ -272,7 +348,9 @@ df['col'].ewm(span=10).mean()             # Exponential weighted
 df['col'].ewm(alpha=0.5).mean()          
 ```
 
-### MultiIndex
+<a id="133-multiindex"></a>
+
+### 1.3.3 MultiIndex
 ```python
 idx = pd.MultiIndex.from_tuples([('A',1), ('A',2), ('B',1)])
 df = pd.DataFrame({'val': [1,2,3]}, index=idx)
@@ -282,14 +360,18 @@ df.xs(('A',1), level=[0,1])
 df.swaplevel(0, 1)                         # Swap levels
 ```
 
-### Advanced Merging
+<a id="134-advanced-merging"></a>
+
+### 1.3.4 Advanced Merging
 ```python
 pd.merge_asof(df1, df2, on='date')        # Merge on nearest key
 pd.merge_asof(df1, df2, on='date', by='cat')
 pd.merge_ordered(df1, df2, on='date', fill_method='ffill')
 ```
 
-### Categorical Data
+<a id="135-categorical-data"></a>
+
+### 1.3.5 Categorical Data
 ```python
 df['col'] = df['col'].astype('category')  # Convert to category
 df['col'].cat.categories                   # Get categories
@@ -300,7 +382,9 @@ df['col'].cat.add_categories(['new'])     # Add category
 df['col'].cat.remove_categories(['old'])  # Remove category
 ```
 
-### Performance
+<a id="136-performance"></a>
+
+### 1.3.6 Performance
 ```python
 df.memory_usage(deep=True)                # Memory usage
 df.select_dtypes(include=['int64'])       # Select by type
@@ -312,7 +396,9 @@ df.query('age > 30 and city == "NYC"')
 df.query('age > @threshold')              # Use variables
 ```
 
-### Advanced Indexing
+<a id="137-advanced-indexing"></a>
+
+### 1.3.7 Advanced Indexing
 ```python
 df.where(df > 0, 0)                       # Replace where False
 df.mask(df < 0, 0)                        # Replace where True
@@ -321,7 +407,9 @@ df.iat[0, 0]                              # Fast scalar access (position)
 df.get('col', default=None)               # Get with default
 ```
 
-### Sampling & Selection
+<a id="138-sampling-selection"></a>
+
+### 1.3.8 Sampling & Selection
 ```python
 df.sample(n=10)                           # Random n rows
 df.sample(frac=0.1)                       # Random 10%
@@ -331,7 +419,9 @@ df.nlargest(10, 'col')                    # N largest
 df.nsmallest(5, 'col')                    # N smallest
 ```
 
-### Advanced Strings
+<a id="139-advanced-strings"></a>
+
+### 1.3.9 Advanced Strings
 ```python
 df['col'].str.extract(r'(\d+)')           # Extract pattern
 df['col'].str.extract(r'(\w+)-(\d+)', expand=True)
@@ -341,7 +431,9 @@ df['col'].str.pad(10, side='left', fillchar='0')  # Pad
 df['col'].str.wrap(width=50)              # Wrap text
 ```
 
-### Time Series
+<a id="1310-time-series"></a>
+
+### 1.3.10 Time Series
 ```python
 df.resample('D').mean()                   # Daily resample
 df.resample('W').sum()                    # Weekly resample
@@ -354,13 +446,17 @@ df.between_time('09:00', '17:00')        # Time range
 df.at_time('10:30')                       # Specific time
 ```
 
-### Sparse Data
+<a id="1311-sparse-data"></a>
+
+### 1.3.11 Sparse Data
 ```python
 df['col'].astype(pd.SparseDtype('int', 0))  # Sparse type
 df.sparse.to_dense()                       # Convert to dense
 ```
 
-### Styling (Display)
+<a id="1312-styling-display"></a>
+
+### 1.3.12 Styling (Display)
 ```python
 df.style.highlight_max(color='lightgreen')
 df.style.highlight_min(color='lightcoral')
@@ -370,7 +466,9 @@ df.style.format({'col1': '{:.2%}', 'col2': '${:.2f}'})
 df.style.bar(color='lightblue')           # Bar in cells
 ```
 
-### Advanced I/O
+<a id="1313-advanced-io"></a>
+
+### 1.3.13 Advanced I/O
 ```python
 # SQL
 df = pd.read_sql('SELECT * FROM table', conn)
@@ -393,7 +491,9 @@ df = pd.read_clipboard()
 df.to_clipboard()
 ```
 
-### Advanced Aggregation
+<a id="1314-advanced-aggregation"></a>
+
+### 1.3.14 Advanced Aggregation
 ```python
 df.pipe(func1).pipe(func2)                # Chain functions
 df.assign(new=lambda x: x['a'] * 2)       # Add column (chainable)
@@ -404,7 +504,9 @@ pd.get_dummies(df, columns=['cat1', 'cat2'])
 pd.get_dummies(df['cat'], prefix='cat', drop_first=True)
 ```
 
-### Data Validation
+<a id="1315-data-validation"></a>
+
+### 1.3.15 Data Validation
 ```python
 df['col'].isin([1, 2, 3])                 # Check membership
 df.isin({'col1': [1,2], 'col2': ['a','b']})
@@ -415,14 +517,18 @@ df['col'].interpolate(method='linear')
 df['col'].interpolate(method='polynomial', order=2)
 ```
 
-### Boolean Operations
+<a id="1316-boolean-operations"></a>
+
+### 1.3.16 Boolean Operations
 ```python
 df.all()                                  # All True?
 df.any()                                  # Any True?
 df1.equals(df2)                           # DataFrames equal?
 ```
 
-### Memory Optimization
+<a id="1317-memory-optimization"></a>
+
+### 1.3.17 Memory Optimization
 ```python
 # Downcast numerics
 df['int_col'] = pd.to_numeric(df['int_col'], downcast='integer')
@@ -435,7 +541,9 @@ df['cat_col'] = df['cat_col'].astype('category')
 df['sparse'] = df['sparse'].astype(pd.SparseDtype('float', np.nan))
 ```
 
-### Advanced Index Operations
+<a id="1318-advanced-index-operations"></a>
+
+### 1.3.18 Advanced Index Operations
 ```python
 df.reindex([0,1,2,3])                     # Conform to new index
 df.reindex(columns=['col1', 'col2'])     
@@ -445,7 +553,9 @@ df1.reindex_like(df2)                     # Match another DF
 df1_aligned, df2_aligned = df1.align(df2, join='inner')
 ```
 
-### Iteration
+<a id="1319-iteration"></a>
+
+### 1.3.19 Iteration
 ```python
 for col_name, col_data in df.items():     # Iterate columns
     print(col_name, col_data.sum())
@@ -457,14 +567,18 @@ for row in df.itertuples():               # Iterate rows (fast)
     print(row.Index, row.col_name)
 ```
 
-### JSON Operations
+<a id="1320-json-operations"></a>
+
+### 1.3.20 JSON Operations
 ```python
 df = pd.json_normalize(json_data)         # Flatten JSON
 df = pd.json_normalize(json_data, record_path='items')
 df = pd.json_normalize(json_data, record_path='items', meta=['id'])
 ```
 
-### Options & Settings
+<a id="1321-options-settings"></a>
+
+### 1.3.21 Options & Settings
 ```python
 pd.set_option('display.max_rows', 100)
 pd.set_option('display.max_columns', None)
@@ -477,7 +591,9 @@ with pd.option_context('display.max_rows', 10):
     print(df)
 ```
 
-### Type Conversion
+<a id="1322-type-conversion"></a>
+
+### 1.3.22 Type Conversion
 ```python
 pd.to_numeric(df['col'], errors='coerce') # Invalid → NaN
 pd.to_numeric(df['col'], errors='ignore') # Keep invalid
@@ -486,14 +602,18 @@ df.convert_dtypes()                       # Best possible dtypes
 df.infer_objects()                        # Infer better dtypes
 ```
 
-### Nullable Types
+<a id="1323-nullable-types"></a>
+
+### 1.3.23 Nullable Types
 ```python
 df['col'].astype('Int64')                 # Nullable int
 df['col'].astype('boolean')               # Nullable bool
 df['col'].astype('string')                # String type
 ```
 
-### Advanced Accessors
+<a id="1324-advanced-accessors"></a>
+
+### 1.3.24 Advanced Accessors
 ```python
 # String
 df['text'].str.extractall(r'(\d+)')
@@ -511,7 +631,9 @@ df['cat'].cat.set_categories(['low','med','high'], ordered=True)
 df['cat'].cat.as_ordered()
 ```
 
-### Plotting
+<a id="1325-plotting"></a>
+
+### 1.3.25 Plotting
 ```python
 df.plot()                                 # Line plot
 df.plot(kind='bar')                       # Bar chart
@@ -525,27 +647,35 @@ df.hist()                                 # Histogram
 df.boxplot()                              # Box plot
 ```
 
-### Intervals
+<a id="1326-intervals"></a>
+
+### 1.3.26 Intervals
 ```python
 interval = pd.Interval(left=0, right=5)
 intervals = pd.interval_range(start=0, end=5)
 pd.IntervalIndex.from_tuples([(0,1), (1,2)])
 ```
 
-### Fill Methods
+<a id="1327-fill-methods"></a>
+
+### 1.3.27 Fill Methods
 ```python
 df.ffill()                                # Forward fill
 df.bfill()                                # Backward fill
 df.ffill(limit=2)                         # Limit fills
 ```
 
-### Testing
+<a id="1328-testing"></a>
+
+### 1.3.28 Testing
 ```python
 pd.testing.assert_frame_equal(df1, df2)   # Assert DFs equal
 pd.testing.assert_series_equal(s1, s2)    # Assert Series equal
 ```
 
-### Utilities
+<a id="1329-utilities"></a>
+
+### 1.3.29 Utilities
 ```python
 codes, uniques = pd.factorize(df['col'])  # Encode as integers
 pd.wide_to_long(df, stubnames='val', i='id', j='year')
@@ -556,7 +686,9 @@ for chunk in pd.read_csv('big.csv', chunksize=10000):
     process(chunk)
 ```
 
-### Best Practices
+<a id="1330-best-practices"></a>
+
+### 1.3.30 Best Practices
 ```python
 # Method chaining
 result = (df
@@ -581,9 +713,11 @@ df['new'] = df['a'] + df['b']  # Good
 
 <a id="quick-reference-summary"></a>
 
-## Quick Reference Summary
+# 2. Quick Reference Summary
 
-### Most Common Operations by Category
+<a id="21-most-common-operations-by-category"></a>
+
+## 2.1 Most Common Operations by Category
 
 **Data Import/Export:** `read_csv()`, `read_excel()`, `to_csv()`, `to_excel()`, `read_sql()`, `to_sql()`
 
@@ -613,7 +747,9 @@ df['new'] = df['a'] + df['b']  # Good
 
 ---
 
-## Tips for Learning Pandas Efficiently
+<a id="22-tips-for-learning-pandas-efficiently"></a>
+
+## 2.2 Tips for Learning Pandas Efficiently
 
 1. **Start with Level 1** - Master basic operations before moving to advanced features
 2. **Practice with real datasets** - Use Kaggle datasets or create your own
@@ -630,13 +766,15 @@ df['new'] = df['a'] + df['b']  # Good
 
 <a id="complete-numpy-guide-vectors-2d-arrays-and-3d-arra"></a>
 
-# Complete NumPy Guide: Vectors, 2D Arrays, and 3D Arrays
+# 3. Complete NumPy Guide: Vectors, 2D Arrays, and 3D Arrays
 
 <a id="understanding-numpy-array-dimensions"></a>
 
-## Understanding NumPy Array Dimensions
+## 3.1 Understanding NumPy Array Dimensions
 
-### What are Vectors, 2D Arrays, and 3D Arrays?
+<a id="311-what-are-vectors-2d-arrays-and-3d-arrays"></a>
+
+### 3.1.1 What are Vectors, 2D Arrays, and 3D Arrays?
 
 **1D Array (Vector)**
 - Single row or column of numbers
@@ -660,9 +798,11 @@ df['new'] = df['a'] + df['b']  # Good
 
 <a id="level-1-basic-vector-operations-1d-arrays"></a>
 
-## LEVEL 1: Basic Vector Operations (1D Arrays)
+## 3.2 LEVEL 1: Basic Vector Operations (1D Arrays)
 
-### Creating Vectors
+<a id="321-creating-vectors"></a>
+
+### 3.2.1 Creating Vectors
 
 **np.array() - Create from list**
 ```python
@@ -703,7 +843,9 @@ vec = np.random.rand(5)
 # Result: [0.23 0.67 0.45 0.89 0.12]  # random values
 ```
 
-### Accessing Vector Elements
+<a id="322-accessing-vector-elements"></a>
+
+### 3.2.2 Accessing Vector Elements
 
 **Indexing (starts from 0)**
 ```python
@@ -722,7 +864,9 @@ vec[2:]     # From index 2 onwards: [30 40 50]
 vec[::2]    # Every 2nd element: [10 30 50]
 ```
 
-### Vector Operations
+<a id="323-vector-operations"></a>
+
+### 3.2.3 Vector Operations
 
 **Addition**
 ```python
@@ -768,9 +912,11 @@ result = np.dot(vec1, vec2)
 
 <a id="level-1-basic-2d-array-operations-matrices"></a>
 
-## LEVEL 1: Basic 2D Array Operations (Matrices)
+## 3.3 LEVEL 1: Basic 2D Array Operations (Matrices)
 
-### Creating 2D Arrays
+<a id="331-creating-2d-arrays"></a>
+
+### 3.3.1 Creating 2D Arrays
 
 **np.array() - From nested list**
 ```python
@@ -816,7 +962,9 @@ matrix = np.arange(12).reshape(3, 4)
 #  [ 8  9 10 11]]
 ```
 
-### Understanding 2D Array Shape
+<a id="332-understanding-2d-array-shape"></a>
+
+### 3.3.2 Understanding 2D Array Shape
 
 ```python
 matrix = np.array([[1, 2, 3],
@@ -827,7 +975,9 @@ matrix.ndim         # 2 → 2 dimensions
 matrix.size         # 6 → total elements
 ```
 
-### Accessing 2D Array Elements
+<a id="333-accessing-2d-array-elements"></a>
+
+### 3.3.3 Accessing 2D Array Elements
 
 **Single Element**
 ```python
@@ -865,7 +1015,9 @@ matrix[:2, :]       # First 2 rows, all columns
 matrix[:, 1:]       # All rows, from column 1 onwards
 ```
 
-### 2D Array Operations
+<a id="334-2d-array-operations"></a>
+
+### 3.3.4 2D Array Operations
 
 **Row-wise Operations (axis=1)**
 ```python
@@ -919,9 +1071,11 @@ transposed = matrix.T
 
 <a id="level-1-basic-3d-array-operations"></a>
 
-## LEVEL 1: Basic 3D Array Operations
+## 3.4 LEVEL 1: Basic 3D Array Operations
 
-### Creating 3D Arrays
+<a id="341-creating-3d-arrays"></a>
+
+### 3.4.1 Creating 3D Arrays
 
 **np.zeros() - 3D array of zeros**
 ```python
@@ -952,7 +1106,9 @@ arr_3d = np.array([
 # Shape: (2, 2, 2)
 ```
 
-### Understanding 3D Array Structure
+<a id="342-understanding-3d-array-structure"></a>
+
+### 3.4.2 Understanding 3D Array Structure
 
 ```python
 arr_3d = np.arange(24).reshape(2, 3, 4)
@@ -964,7 +1120,9 @@ print(arr_3d.ndim)      # 3
 print(arr_3d.size)      # 24
 ```
 
-### Accessing 3D Array Elements
+<a id="343-accessing-3d-array-elements"></a>
+
+### 3.4.3 Accessing 3D Array Elements
 
 **Single Element**
 ```python
@@ -991,7 +1149,9 @@ arr_3d[:, :, 0]     # First column from all layers
 arr_3d[0, :, 1]     # Second column from first layer
 ```
 
-### 3D Array Operations
+<a id="344-3d-array-operations"></a>
+
+### 3.4.4 3D Array Operations
 
 **Operations along different axes**
 ```python
@@ -1018,9 +1178,11 @@ flat = arr_3d.flatten()
 
 <a id="level-2-intermediate-vector-matrix-operations"></a>
 
-## LEVEL 2: Intermediate Vector/Matrix Operations
+## 3.5 LEVEL 2: Intermediate Vector/Matrix Operations
 
-### Vector Advanced Operations
+<a id="351-vector-advanced-operations"></a>
+
+### 3.5.1 Vector Advanced Operations
 
 **Vector Magnitude (Length)**
 ```python
@@ -1055,7 +1217,9 @@ outer = np.outer(vec1, vec2)
 #  [12 15]]
 ```
 
-### 2D Array Reshaping
+<a id="352-2d-array-reshaping"></a>
+
+### 3.5.2 2D Array Reshaping
 
 **Reshape**
 ```python
@@ -1073,7 +1237,9 @@ flat1 = matrix.flatten()    # Creates copy
 flat2 = matrix.ravel()      # Creates view (when possible)
 ```
 
-### Stacking and Splitting
+<a id="353-stacking-and-splitting"></a>
+
+### 3.5.3 Stacking and Splitting
 
 **Vertical Stack (vstack) - Stack rows**
 ```python
@@ -1121,7 +1287,9 @@ left, right = np.hsplit(matrix, 2)
 # right: [[3 4], [7 8]]
 ```
 
-### Matrix Operations
+<a id="354-matrix-operations"></a>
+
+### 3.5.4 Matrix Operations
 
 **Determinant**
 ```python
@@ -1156,9 +1324,11 @@ squared = np.linalg.matrix_power(matrix, 2)
 
 <a id="level-2-intermediate-3d-operations"></a>
 
-## LEVEL 2: Intermediate 3D Operations
+## 3.6 LEVEL 2: Intermediate 3D Operations
 
-### Stacking 2D Arrays into 3D
+<a id="361-stacking-2d-arrays-into-3d"></a>
+
+### 3.6.1 Stacking 2D Arrays into 3D
 
 **Stack along new axis**
 ```python
@@ -1176,7 +1346,9 @@ arr_3d = np.dstack((matrix1, matrix2))
 # Stacks along third dimension
 ```
 
-### Transposing 3D Arrays
+<a id="362-transposing-3d-arrays"></a>
+
+### 3.6.2 Transposing 3D Arrays
 
 ```python
 arr_3d = np.arange(24).reshape(2, 3, 4)
@@ -1187,7 +1359,9 @@ transposed = np.transpose(arr_3d, (1, 0, 2))
 # Axes reordered: axis 1 → axis 0, axis 0 → axis 1, axis 2 → axis 2
 ```
 
-### Swapping Axes
+<a id="363-swapping-axes"></a>
+
+### 3.6.3 Swapping Axes
 
 ```python
 arr_3d = np.arange(24).reshape(2, 3, 4)
@@ -1200,9 +1374,11 @@ swapped = np.swapaxes(arr_3d, 0, 1)
 
 <a id="level-3-advanced-operations"></a>
 
-## LEVEL 3: Advanced Operations
+## 3.7 LEVEL 3: Advanced Operations
 
-### Broadcasting
+<a id="371-broadcasting"></a>
+
+### 3.7.1 Broadcasting
 
 **What is Broadcasting?**
 Broadcasting allows operations on arrays of different shapes.
@@ -1232,7 +1408,9 @@ result = matrix + vec
 #  [24 25 26]]
 ```
 
-### Advanced Indexing
+<a id="372-advanced-indexing"></a>
+
+### 3.7.2 Advanced Indexing
 
 **Boolean Masking (2D)**
 ```python
@@ -1264,7 +1442,9 @@ elements = matrix[[0, 1, 2], [0, 1, 2]]
 # Result: [1 5 9]
 ```
 
-### Advanced 3D Operations
+<a id="373-advanced-3d-operations"></a>
+
+### 3.7.3 Advanced 3D Operations
 
 **Meshgrid - Creating coordinate arrays**
 ```python
@@ -1295,7 +1475,9 @@ C_batch = np.einsum('bij,bjk->bik', A_batch, B_batch)
 # Result: 10 matrices of 3x5
 ```
 
-### Tensor Operations (3D+)
+<a id="374-tensor-operations-3d"></a>
+
+### 3.7.4 Tensor Operations (3D+)
 
 **Batched Operations**
 ```python
@@ -1322,9 +1504,11 @@ print(batch[0].shape)   # (64, 64, 3) - First image
 
 <a id="quick-reference-axis-understanding"></a>
 
-## Quick Reference: Axis Understanding
+## 3.8 Quick Reference: Axis Understanding
 
-### For 2D Arrays (Matrix)
+<a id="381-for-2d-arrays-matrix"></a>
+
+### 3.8.1 For 2D Arrays (Matrix)
 ```python
 matrix = np.array([[1, 2, 3],
                    [4, 5, 6]])
@@ -1336,7 +1520,9 @@ matrix.sum(axis=0)  # [5 7 9] - sum each column
 matrix.sum(axis=1)  # [6 15] - sum each row
 ```
 
-### For 3D Arrays
+<a id="382-for-3d-arrays"></a>
+
+### 3.8.2 For 3D Arrays
 ```python
 arr_3d = np.arange(24).reshape(2, 3, 4)
 # Shape: (2, 3, 4)
@@ -1346,7 +1532,9 @@ arr_3d = np.arange(24).reshape(2, 3, 4)
 # axis=2 → across columns
 ```
 
-### Memory Rule
+<a id="383-memory-rule"></a>
+
+### 3.8.3 Memory Rule
 - **axis=0** → First dimension (outermost)
 - **axis=1** → Second dimension (middle)
 - **axis=2** → Third dimension (innermost)
@@ -1356,16 +1544,20 @@ arr_3d = np.arange(24).reshape(2, 3, 4)
 
 <a id="common-use-cases"></a>
 
-## Common Use Cases
+## 3.9 Common Use Cases
 
-### Image as 2D Array (Grayscale)
+<a id="391-image-as-2d-array-grayscale"></a>
+
+### 3.9.1 Image as 2D Array (Grayscale)
 ```python
 image = np.random.randint(0, 256, (100, 100))
 # 100x100 grayscale image
 # Each value is pixel intensity (0-255)
 ```
 
-### Image as 3D Array (RGB)
+<a id="392-image-as-3d-array-rgb"></a>
+
+### 3.9.2 Image as 3D Array (RGB)
 ```python
 image = np.random.randint(0, 256, (100, 100, 3))
 # 100x100 RGB image
@@ -1373,14 +1565,18 @@ image = np.random.randint(0, 256, (100, 100, 3))
 # channels: 0=Red, 1=Green, 2=Blue
 ```
 
-### Video as 4D Array
+<a id="393-video-as-4d-array"></a>
+
+### 3.9.3 Video as 4D Array
 ```python
 video = np.random.randint(0, 256, (30, 1920, 1080, 3))
 # Shape: (frames, height, width, channels)
 # 30 frames, 1920x1080 resolution, RGB
 ```
 
-### Dataset as 2D Array
+<a id="394-dataset-as-2d-array"></a>
+
+### 3.9.4 Dataset as 2D Array
 ```python
 data = np.array([[25, 170, 1],    # age, height, gender
                  [30, 165, 0],
@@ -1395,11 +1591,11 @@ This guide covers everything about vectors, 2D arrays, and 3D arrays in a clear,
 
 <a id="scipy-library-ordered-notes"></a>
 
-# SciPy Library - Ordered Notes
+# 4. SciPy Library - Ordered Notes
 
 <a id="1-visualization-scipy-misc-limited-use-matplotlib"></a>
 
-## 1. Visualization (scipy.misc - limited, use matplotlib/seaborn instead)
+## 4.1 Visualization (scipy.misc - limited, use matplotlib/seaborn instead)
 
 **Note:** SciPy has minimal visualization. Use `matplotlib` or `seaborn` for plotting.
 
@@ -1418,40 +1614,52 @@ plt.show()
 
 <a id="2-filtering-scipy-signal"></a>
 
-## 2. Filtering (scipy.signal)
+## 4.2 Filtering (scipy.signal)
 
-### `signal.butter(N, Wn, btype='low')`
+<a id="421-signalbuttern-wn-btypelow"></a>
+
+### 4.2.1 `signal.butter(N, Wn, btype='low')`
 Design Butterworth filter (N=order, Wn=cutoff frequency)
 ```python
 from scipy import signal
 b, a = signal.butter(4, 0.2, 'low')
 ```
 
-### `signal.filtfilt(b, a, data)`
+<a id="422-signalfiltfiltb-a-data"></a>
+
+### 4.2.2 `signal.filtfilt(b, a, data)`
 Zero-phase digital filtering (forward-backward)
 ```python
 filtered = signal.filtfilt(b, a, data)
 ```
 
-### `signal.lfilter(b, a, data)`
+<a id="423-signallfilterb-a-data"></a>
+
+### 4.2.3 `signal.lfilter(b, a, data)`
 One-directional digital filter
 ```python
 filtered = signal.lfilter(b, a, data)
 ```
 
-### `signal.medfilt(data, kernel_size)`
+<a id="424-signalmedfiltdata-kernelsize"></a>
+
+### 4.2.4 `signal.medfilt(data, kernel_size)`
 Median filter for noise reduction
 ```python
 filtered = signal.medfilt(data, kernel_size=5)
 ```
 
-### `signal.savgol_filter(data, window_length, polyorder)`
+<a id="425-signalsavgolfilterdata-windowlength-polyorder"></a>
+
+### 4.2.5 `signal.savgol_filter(data, window_length, polyorder)`
 Savitzky-Golay smoothing filter
 ```python
 smoothed = signal.savgol_filter(data, 51, 3)
 ```
 
-### `signal.wiener(data)`
+<a id="426-signalwienerdata"></a>
+
+### 4.2.6 `signal.wiener(data)`
 Wiener filter for denoising
 ```python
 denoised = signal.wiener(data)
@@ -1461,53 +1669,69 @@ denoised = signal.wiener(data)
 
 <a id="3-spectral-analysis-scipy-signal-scipy-fft"></a>
 
-## 3. Spectral Analysis (scipy.signal, scipy.fft)
+## 4.3 Spectral Analysis (scipy.signal, scipy.fft)
 
-### `fft.fft(signal)`
+<a id="431-fftfftsignal"></a>
+
+### 4.3.1 `fft.fft(signal)`
 Fast Fourier Transform
 ```python
 from scipy.fft import fft, fftfreq
 spectrum = fft(signal)
 ```
 
-### `fft.ifft(spectrum)`
+<a id="432-fftifftspectrum"></a>
+
+### 4.3.2 `fft.ifft(spectrum)`
 Inverse FFT
 ```python
 reconstructed = fft.ifft(spectrum)
 ```
 
-### `fft.fftfreq(n, d)`
+<a id="433-fftfftfreqn-d"></a>
+
+### 4.3.3 `fft.fftfreq(n, d)`
 Frequency bins for FFT (n=samples, d=sample spacing)
 ```python
 freqs = fft.fftfreq(len(signal), 1/fs)
 ```
 
-### `signal.periodogram(data, fs)`
+<a id="434-signalperiodogramdata-fs"></a>
+
+### 4.3.4 `signal.periodogram(data, fs)`
 Power spectral density estimation
 ```python
 f, Pxx = signal.periodogram(data, fs=1000)
 ```
 
-### `signal.welch(data, fs)`
+<a id="435-signalwelchdata-fs"></a>
+
+### 4.3.5 `signal.welch(data, fs)`
 Welch's method for PSD (reduces noise)
 ```python
 f, Pxx = signal.welch(data, fs=1000, nperseg=256)
 ```
 
-### `signal.spectrogram(data, fs)`
+<a id="436-signalspectrogramdata-fs"></a>
+
+### 4.3.6 `signal.spectrogram(data, fs)`
 Time-frequency spectrogram
 ```python
 f, t, Sxx = signal.spectrogram(data, fs=1000)
 plt.pcolormesh(t, f, 10*np.log10(Sxx))
 ```
 
-### `signal.stft(data, fs)`
+<a id="437-signalstftdata-fs"></a>
+
+### 4.3.7 `signal.stft(data, fs)`
 Short-Time Fourier Transform
 ```python
 f, t, Zxx = signal.stft(data, fs=1000)
 ```
 
-### `signal.istft(Zxx, fs)`
+<a id="438-signalistftzxx-fs"></a>
+
+### 4.3.8 `signal.istft(Zxx, fs)`
 Inverse STFT
 ```python
 t, reconstructed = signal.istft(Zxx, fs=1000)
@@ -1517,52 +1741,68 @@ t, reconstructed = signal.istft(Zxx, fs=1000)
 
 <a id="4-optimization-scipy-optimize"></a>
 
-## 4. Optimization (scipy.optimize)
+## 4.4 Optimization (scipy.optimize)
 
-### `optimize.minimize(fun, x0, method)`
+<a id="441-optimizeminimizefun-x0-method"></a>
+
+### 4.4.1 `optimize.minimize(fun, x0, method)`
 Minimize scalar/vector function
 ```python
 from scipy import optimize
 result = optimize.minimize(lambda x: x**2, x0=2)
 ```
 
-### `optimize.minimize_scalar(fun)`
+<a id="442-optimizeminimizescalarfun"></a>
+
+### 4.4.2 `optimize.minimize_scalar(fun)`
 Minimize single-variable function
 ```python
 result = optimize.minimize_scalar(lambda x: (x-2)**2)
 ```
 
-### `optimize.curve_fit(f, xdata, ydata)`
+<a id="443-optimizecurvefitf-xdata-ydata"></a>
+
+### 4.4.3 `optimize.curve_fit(f, xdata, ydata)`
 Fit function to data (nonlinear least squares)
 ```python
 params, cov = optimize.curve_fit(lambda x, a, b: a*x+b, xdata, ydata)
 ```
 
-### `optimize.root(fun, x0)`
+<a id="444-optimizerootfun-x0"></a>
+
+### 4.4.4 `optimize.root(fun, x0)`
 Find roots of equations
 ```python
 sol = optimize.root(lambda x: x**2 - 4, x0=1)
 ```
 
-### `optimize.fsolve(func, x0)`
+<a id="445-optimizefsolvefunc-x0"></a>
+
+### 4.4.5 `optimize.fsolve(func, x0)`
 Solve nonlinear equations
 ```python
 solution = optimize.fsolve(lambda x: x**2 - 4, x0=1)
 ```
 
-### `optimize.least_squares(fun, x0)`
+<a id="446-optimizeleastsquaresfun-x0"></a>
+
+### 4.4.6 `optimize.least_squares(fun, x0)`
 Solve nonlinear least-squares problems
 ```python
 result = optimize.least_squares(lambda x: x**2 - 4, x0=1)
 ```
 
-### `optimize.linprog(c, A_ub, b_ub)`
+<a id="447-optimizelinprogc-aub-bub"></a>
+
+### 4.4.7 `optimize.linprog(c, A_ub, b_ub)`
 Linear programming minimization
 ```python
 result = optimize.linprog([1, 2], A_ub=[[-1, 1]], b_ub=[1])
 ```
 
-### `optimize.differential_evolution(func, bounds)`
+<a id="448-optimizedifferentialevolutionfunc-bounds"></a>
+
+### 4.4.8 `optimize.differential_evolution(func, bounds)`
 Global optimization using genetic algorithm
 ```python
 result = optimize.differential_evolution(lambda x: x**2, bounds=[(-5, 5)])
@@ -1572,7 +1812,7 @@ result = optimize.differential_evolution(lambda x: x**2, bounds=[(-5, 5)])
 
 <a id="quick-example-pipeline"></a>
 
-## Quick Example Pipeline
+## 4.5 Quick Example Pipeline
 
 ```python
 import numpy as np
@@ -1610,15 +1850,17 @@ plt.tight_layout(); plt.show()
 
 <a id="matplotlib-complete-guide-level-1-to-3"></a>
 
-# Matplotlib Complete Guide - Level 1 to 3
+# 5. Matplotlib Complete Guide - Level 1 to 3
 
 ---
 
 <a id="level-1-fundamentals-beginner"></a>
 
-## 📘 LEVEL 1: FUNDAMENTALS (Beginner)
+## 5.1 📘 LEVEL 1: FUNDAMENTALS (Beginner)
 
-### 1.1 Basic Plotting Structure
+<a id="511-basic-plotting-structure"></a>
+
+### 5.1.1 Basic Plotting Structure
 
 **Two Ways to Plot:**
 1. **Pyplot Interface** (MATLAB-style, quick and easy)
@@ -1634,7 +1876,7 @@ plt of funtion like legend, grid, right_layout [padding]
 
 <a id="barcharts-and-data-from-csv"></a>
 
-### barcharts and data from csv
+# 6. barcharts and data from csv
 
 > Code example 2 is in [python_libraries_code.ipynb](python_libraries_code.ipynb)
 
@@ -1646,7 +1888,7 @@ plt of funtion like legend, grid, right_layout [padding]
 
 <a id="1-3-essential-customizations"></a>
 
-### 1.3 Essential Customizations
+# 7. Essential Customizations
 
 ```python
 fig, ax = plt.subplots(figsize=(8, 6))
@@ -1672,7 +1914,9 @@ ax.legend(loc='upper right')
 plt.show()
 ```
 
-### 1.4 Saving Figures
+<a id="71-saving-figures"></a>
+
+## 7.1 Saving Figures
 
 ```python
 # Save in different formats
@@ -1683,11 +1927,17 @@ fig.savefig('plot.svg', bbox_inches='tight')
 
 ---
 
-## 📗 LEVEL 2: INTERMEDIATE
+<a id="72-level-2-intermediate"></a>
 
-### 2.1 Subplots and Layout
+## 7.2 📗 LEVEL 2: INTERMEDIATE
 
-#### Creating Multiple Subplots
+<a id="73-subplots-and-layout"></a>
+
+## 7.3 Subplots and Layout
+
+<a id="74-creating-multiple-subplots"></a>
+
+## 7.4 Creating Multiple Subplots
 ```python
 # Method 1: Regular grid
 fig, axes = plt.subplots(2, 2, figsize=(10, 8))
@@ -1708,7 +1958,9 @@ plt.tight_layout()
 plt.show()
 ```
 
-#### Custom Subplot Layout
+<a id="75-custom-subplot-layout"></a>
+
+## 7.5 Custom Subplot Layout
 ```python
 # Using subplot2grid for custom layouts
 fig = plt.figure(figsize=(10, 8))
@@ -1723,9 +1975,13 @@ plt.tight_layout()
 plt.show()
 ```
 
-### 2.2 Advanced Plot Types
+<a id="76-advanced-plot-types"></a>
 
-#### Contour Plot
+## 7.6 Advanced Plot Types
+
+<a id="77-contour-plot"></a>
+
+## 7.7 Contour Plot
 ```python
 x = np.linspace(-5, 5, 100)
 y = np.linspace(-5, 5, 100)
@@ -1739,7 +1995,9 @@ ax.set_title('Contour Plot')
 plt.show()
 ```
 
-#### Heatmap
+<a id="78-heatmap"></a>
+
+## 7.8 Heatmap
 ```python
 data = np.random.rand(10, 10)
 
@@ -1750,7 +2008,9 @@ ax.set_title('Heatmap')
 plt.show()
 ```
 
-#### Box Plot
+<a id="79-box-plot"></a>
+
+## 7.9 Box Plot
 ```python
 data = [np.random.normal(0, std, 100) for std in range(1, 4)]
 
@@ -1760,7 +2020,9 @@ ax.set_ylabel('Values')
 plt.show()
 ```
 
-#### Violin Plot
+<a id="710-violin-plot"></a>
+
+## 7.10 Violin Plot
 ```python
 fig, ax = plt.subplots()
 parts = ax.violinplot(data, showmeans=True, showmedians=True)
@@ -1769,7 +2031,9 @@ ax.set_xticklabels(['A', 'B', 'C'])
 plt.show()
 ```
 
-### 2.3 Customizing Axes
+<a id="711-customizing-axes"></a>
+
+## 7.11 Customizing Axes
 
 ```python
 fig, ax = plt.subplots()
@@ -1794,7 +2058,9 @@ ax.spines['right'].set_visible(False)
 plt.show()
 ```
 
-### 2.4 Text and Annotations
+<a id="712-text-and-annotations"></a>
+
+## 7.12 Text and Annotations
 
 ```python
 fig, ax = plt.subplots()
@@ -1812,7 +2078,9 @@ ax.annotate('Maximum',
 plt.show()
 ```
 
-### 2.5 Colors and Colormaps
+<a id="713-colors-and-colormaps"></a>
+
+## 7.13 Colors and Colormaps
 
 ```python
 # Using colormaps
@@ -1832,9 +2100,13 @@ plt.show()
 
 ---
 
-## 📕 LEVEL 3: ADVANCED
+<a id="714-level-3-advanced"></a>
 
-### 3.1 Figure and Axes Architecture
+## 7.14 📕 LEVEL 3: ADVANCED
+
+<a id="715-figure-and-axes-architecture"></a>
+
+## 7.15 Figure and Axes Architecture
 
 ```python
 # Complete control over figure creation
@@ -1852,7 +2124,9 @@ ax3.scatter(x[:10], np.sin(x[:10]))
 plt.show()
 ```
 
-### 3.2 Twin Axes (Multiple Y-axes)
+<a id="716-twin-axes-multiple-y-axes"></a>
+
+## 7.16 Twin Axes (Multiple Y-axes)
 
 ```python
 fig, ax1 = plt.subplots()
@@ -1873,7 +2147,9 @@ fig.tight_layout()
 plt.show()
 ```
 
-### 3.3 3D Plotting
+<a id="717-3d-plotting"></a>
+
+## 7.17 3D Plotting
 
 ```python
 from mpl_toolkits.mplot3d import Axes3D
@@ -1898,7 +2174,9 @@ ax.set_title('3D Surface')
 plt.show()
 ```
 
-#### 3D Scatter and Lines
+<a id="718-3d-scatter-and-lines"></a>
+
+## 7.18 3D Scatter and Lines
 ```python
 fig = plt.figure(figsize=(10, 8))
 ax = fig.add_subplot(111, projection='3d')
@@ -1918,7 +2196,9 @@ ax.plot(np.sin(t), np.cos(t), t, 'r-', linewidth=2)
 plt.show()
 ```
 
-### 3.4 Animation
+<a id="719-animation"></a>
+
+## 7.19 Animation
 
 ```python
 from matplotlib.animation import FuncAnimation
@@ -1938,7 +2218,9 @@ plt.show()
 # ani.save('animation.gif', writer='pillow', fps=20)
 ```
 
-### 3.5 Style Sheets
+<a id="720-style-sheets"></a>
+
+## 7.20 Style Sheets
 
 ```python
 # View available styles
@@ -1956,7 +2238,9 @@ plt.show()
 plt.style.use('default')
 ```
 
-### 3.6 Custom Styling with rcParams
+<a id="721-custom-styling-with-rcparams"></a>
+
+## 7.21 Custom Styling with rcParams
 
 ```python
 # Temporarily modify settings
@@ -1973,7 +2257,9 @@ plt.rcParams['axes.grid'] = True
 plt.rcParams['grid.alpha'] = 0.3
 ```
 
-### 3.7 Complex Layouts with GridSpec
+<a id="722-complex-layouts-with-gridspec"></a>
+
+## 7.22 Complex Layouts with GridSpec
 
 ```python
 import matplotlib.gridspec as gridspec
@@ -1997,7 +2283,9 @@ ax5.bar(range(10), np.random.rand(10))
 plt.show()
 ```
 
-### 3.8 Interactive Features
+<a id="723-interactive-features"></a>
+
+## 7.23 Interactive Features
 
 ```python
 # Enable interactive mode
@@ -2018,7 +2306,9 @@ plt.ioff()
 plt.show()
 ```
 
-### 3.9 Event Handling
+<a id="724-event-handling"></a>
+
+## 7.24 Event Handling
 
 ```python
 def onclick(event):
@@ -2034,7 +2324,9 @@ cid = fig.canvas.mpl_connect('button_press_event', onclick)
 plt.show()
 ```
 
-### 3.10 Professional Publication-Ready Plots
+<a id="725-professional-publication-ready-plots"></a>
+
+## 7.25 Professional Publication-Ready Plots
 
 ```python
 # Set publication style
@@ -2073,13 +2365,19 @@ plt.show()
 
 ---
 
-## 🎯 KEY CONCEPTS TO REMEMBER
+<a id="726-key-concepts-to-remember"></a>
 
-### Figure vs Axes
+## 7.26 🎯 KEY CONCEPTS TO REMEMBER
+
+<a id="727-figure-vs-axes"></a>
+
+## 7.27 Figure vs Axes
 - **Figure**: The entire window/page (container)
 - **Axes**: The actual plot area (can have multiple per figure)
 
-### Common Patterns
+<a id="728-common-patterns"></a>
+
+## 7.28 Common Patterns
 ```python
 # Always use this pattern for control
 fig, ax = plt.subplots()
@@ -2088,7 +2386,9 @@ fig, ax = plt.subplots()
 fig, axes = plt.subplots(2, 2)
 ```
 
-### Essential Methods
+<a id="729-essential-methods"></a>
+
+## 7.29 Essential Methods
 - **ax.plot()** - line plots
 - **ax.scatter()** - scatter plots
 - **ax.bar()** - bar charts
@@ -2096,7 +2396,9 @@ fig, axes = plt.subplots(2, 2)
 - **ax.imshow()** - images/heatmaps
 - **ax.contour()** - contour plots
 
-### Customization Hierarchy
+<a id="730-customization-hierarchy"></a>
+
+## 7.30 Customization Hierarchy
 1. Figure level (size, dpi)
 2. Axes level (limits, labels, title)
 3. Plot level (color, style, markers)
@@ -2104,15 +2406,21 @@ fig, axes = plt.subplots(2, 2)
 
 ---
 
-## 📝 QUICK REFERENCE
+<a id="731-quick-reference"></a>
 
-### Line Styles
+## 7.31 📝 QUICK REFERENCE
+
+<a id="732-line-styles"></a>
+
+## 7.32 Line Styles
 - `'-'` solid
 - `'--'` dashed
 - `'-.'` dash-dot
 - `':'` dotted
 
-### Markers
+<a id="733-markers"></a>
+
+## 7.33 Markers
 - `'o'` circle
 - `'s'` square
 - `'^'` triangle up
@@ -2120,13 +2428,17 @@ fig, axes = plt.subplots(2, 2)
 - `'+'` plus
 - `'x'` x-mark
 
-### Colors
+<a id="734-colors"></a>
+
+## 7.34 Colors
 - Named: `'red'`, `'blue'`, `'green'`
 - Hex: `'#FF5733'`
 - RGB tuple: `(0.1, 0.2, 0.5)`
 - Short codes: `'r'`, `'b'`, `'g'`, `'c'`, `'m'`, `'y'`, `'k'`, `'w'`
 
-### Common Arguments
+<a id="735-common-arguments"></a>
+
+## 7.35 Common Arguments
 - **figsize**: `(width, height)` in inches
 - **dpi**: dots per inch (resolution)
 - **alpha**: transparency (0-1)
@@ -2136,7 +2448,9 @@ fig, axes = plt.subplots(2, 2)
 
 ---
 
-## 🚀 PRACTICE EXERCISES
+<a id="736-practice-exercises"></a>
+
+## 7.36 🚀 PRACTICE EXERCISES
 
 1. **Level 1**: Create a line plot with custom colors, labels, and grid
 2. **Level 2**: Create a 2x2 subplot with different plot types in each
@@ -2148,15 +2462,17 @@ fig, axes = plt.subplots(2, 2)
 
 <a id="scikit-learn-complete-guide-level-1-to-3"></a>
 
-# Scikit-Learn Complete Guide - Level 1 to 3
+# 8. Scikit-Learn Complete Guide - Level 1 to 3
 
 ---
 
 <a id="level-1-fundamentals-beginner-2"></a>
 
-## 📘 LEVEL 1: FUNDAMENTALS (Beginner)
+## 8.1 📘 LEVEL 1: FUNDAMENTALS (Beginner)
 
-### 1.1 Basic Workflow
+<a id="811-basic-workflow"></a>
+
+### 8.1.1 Basic Workflow
 
 ```python
 from sklearn.model_selection import train_test_split
@@ -2187,7 +2503,9 @@ accuracy = accuracy_score(y_test, y_pred)
 print(f'Accuracy: {accuracy:.2f}')
 ```
 
-### 1.2 Loading Sample Datasets
+<a id="812-loading-sample-datasets"></a>
+
+### 8.1.2 Loading Sample Datasets
 
 ```python
 from sklearn.datasets import load_iris, load_diabetes, load_wine, make_classification
@@ -2200,7 +2518,9 @@ X, y = iris.data, iris.target
 X, y = make_classification(n_samples=1000, n_features=20, n_classes=2, random_state=42)
 ```
 
-### 1.3 Train-Test Split
+<a id="813-train-test-split"></a>
+
+### 8.1.3 Train-Test Split
 
 ```python
 from sklearn.model_selection import train_test_split
@@ -2212,7 +2532,9 @@ X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_
 X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, stratify=y, random_state=42)
 ```
 
-### 1.4 Basic Preprocessing
+<a id="814-basic-preprocessing"></a>
+
+### 8.1.4 Basic Preprocessing
 
 #### StandardScaler (Z-score normalization)
 ```python
@@ -2240,7 +2562,9 @@ y_encoded = le.fit_transform(['cat', 'dog', 'cat', 'bird'])
 # Output: [0, 2, 0, 1]
 ```
 
-### 1.5 Basic Models
+<a id="815-basic-models"></a>
+
+### 8.1.5 Basic Models
 
 #### Linear Regression
 ```python
@@ -2282,7 +2606,9 @@ model.fit(X_train, y_train)
 y_pred = model.predict(X_test)
 ```
 
-### 1.6 Basic Evaluation Metrics
+<a id="816-basic-evaluation-metrics"></a>
+
+### 8.1.6 Basic Evaluation Metrics
 
 #### Classification Metrics
 ```python
@@ -2327,9 +2653,11 @@ plt.show()
 
 <a id="level-2-intermediate-2"></a>
 
-## 📗 LEVEL 2: INTERMEDIATE
+## 8.2 📗 LEVEL 2: INTERMEDIATE
 
-### 2.1 Cross-Validation
+<a id="821-cross-validation"></a>
+
+### 8.2.1 Cross-Validation
 
 #### K-Fold Cross-Validation
 ```python
@@ -2357,7 +2685,9 @@ from sklearn.model_selection import cross_val_predict
 y_pred = cross_val_predict(model, X, y, cv=5)
 ```
 
-### 2.2 Hyperparameter Tuning
+<a id="822-hyperparameter-tuning"></a>
+
+### 8.2.2 Hyperparameter Tuning
 
 #### GridSearchCV (Exhaustive search)
 ```python
@@ -2398,7 +2728,9 @@ random_search.fit(X_train, y_train)
 print(f'Best parameters: {random_search.best_params_}')
 ```
 
-### 2.3 Advanced Preprocessing
+<a id="823-advanced-preprocessing"></a>
+
+### 8.2.3 Advanced Preprocessing
 
 #### One-Hot Encoding
 ```python
@@ -2441,7 +2773,9 @@ X_selected = selector.fit_transform(X_train, y_train)
 selected_features = selector.get_support(indices=True)
 ```
 
-### 2.4 Ensemble Methods
+<a id="824-ensemble-methods"></a>
+
+### 8.2.4 Ensemble Methods
 
 #### Random Forest
 ```python
@@ -2489,7 +2823,9 @@ voting = VotingClassifier(
 voting.fit(X_train, y_train)
 ```
 
-### 2.5 Support Vector Machines
+<a id="825-support-vector-machines"></a>
+
+### 8.2.5 Support Vector Machines
 
 ```python
 from sklearn.svm import SVC, SVR
@@ -2505,7 +2841,9 @@ svr.fit(X_train, y_train)
 # Kernels: 'linear', 'poly', 'rbf', 'sigmoid'
 ```
 
-### 2.6 Clustering (Unsupervised)
+<a id="826-clustering-unsupervised"></a>
+
+### 8.2.6 Clustering (Unsupervised)
 
 #### K-Means
 ```python
@@ -2535,7 +2873,9 @@ model = AgglomerativeClustering(n_clusters=3, linkage='ward')
 labels = model.fit_predict(X)
 ```
 
-### 2.7 Dimensionality Reduction
+<a id="827-dimensionality-reduction"></a>
+
+### 8.2.7 Dimensionality Reduction
 
 #### PCA (Principal Component Analysis)
 ```python
@@ -2561,9 +2901,11 @@ X_tsne = tsne.fit_transform(X)
 
 <a id="level-3-advanced-2"></a>
 
-## 📕 LEVEL 3: ADVANCED
+## 8.3 📕 LEVEL 3: ADVANCED
 
-### 3.1 Pipelines
+<a id="831-pipelines"></a>
+
+### 8.3.1 Pipelines
 
 #### Basic Pipeline
 ```python
@@ -2614,7 +2956,9 @@ pipeline = Pipeline([
 pipeline.fit(X_train, y_train)
 ```
 
-### 3.2 Custom Transformers
+<a id="832-custom-transformers"></a>
+
+### 8.3.2 Custom Transformers
 
 ```python
 from sklearn.base import BaseEstimator, TransformerMixin
@@ -2642,7 +2986,9 @@ pipeline = Pipeline([
 ])
 ```
 
-### 3.3 Model Persistence
+<a id="833-model-persistence"></a>
+
+### 8.3.3 Model Persistence
 
 ```python
 import joblib
@@ -2662,7 +3008,9 @@ with open('model.pkl', 'rb') as f:
     model = pickle.load(f)
 ```
 
-### 3.4 Advanced Cross-Validation
+<a id="834-advanced-cross-validation"></a>
+
+### 8.3.4 Advanced Cross-Validation
 
 #### Time Series Split
 ```python
@@ -2683,7 +3031,9 @@ loo = LeaveOneOut()
 scores = cross_val_score(model, X, y, cv=loo)
 ```
 
-### 3.5 Calibration
+<a id="835-calibration"></a>
+
+### 8.3.5 Calibration
 
 ```python
 from sklearn.calibration import CalibratedClassifierCV
@@ -2696,7 +3046,9 @@ calibrated_model.fit(X_train, y_train)
 proba = calibrated_model.predict_proba(X_test)
 ```
 
-### 3.6 Multi-Output Models
+<a id="836-multi-output-models"></a>
+
+### 8.3.6 Multi-Output Models
 
 ```python
 from sklearn.multioutput import MultiOutputClassifier, MultiOutputRegressor
@@ -2706,7 +3058,9 @@ model = MultiOutputClassifier(RandomForestClassifier())
 model.fit(X_train, y_train_multi)  # y_train_multi has multiple columns
 ```
 
-### 3.7 Imbalanced Data Handling
+<a id="837-imbalanced-data-handling"></a>
+
+### 8.3.7 Imbalanced Data Handling
 
 #### Class Weights
 ```python
@@ -2724,7 +3078,9 @@ smote = SMOTE(random_state=42)
 X_resampled, y_resampled = smote.fit_resample(X_train, y_train)
 ```
 
-### 3.8 Learning Curves
+<a id="838-learning-curves"></a>
+
+### 8.3.8 Learning Curves
 
 ```python
 from sklearn.model_selection import learning_curve
@@ -2745,7 +3101,9 @@ plt.legend()
 plt.show()
 ```
 
-### 3.9 Partial Dependence Plots
+<a id="839-partial-dependence-plots"></a>
+
+### 8.3.9 Partial Dependence Plots
 
 ```python
 from sklearn.inspection import PartialDependenceDisplay
@@ -2755,7 +3113,9 @@ PartialDependenceDisplay.from_estimator(model, X_train, features=[0, 1, (0, 1)],
 plt.show()
 ```
 
-### 3.10 Advanced Metrics
+<a id="8310-advanced-metrics"></a>
+
+### 8.3.10 Advanced Metrics
 
 #### ROC Curve and AUC
 ```python
@@ -2794,7 +3154,9 @@ from sklearn.metrics import classification_report
 print(classification_report(y_test, y_pred, target_names=['Class 0', 'Class 1']))
 ```
 
-### 3.11 Neural Networks (MLPClassifier/Regressor)
+<a id="8311-neural-networks-mlpclassifierregressor"></a>
+
+### 8.3.11 Neural Networks (MLPClassifier/Regressor)
 
 ```python
 from sklearn.neural_network import MLPClassifier
@@ -2810,7 +3172,9 @@ model = MLPClassifier(
 model.fit(X_train, y_train)
 ```
 
-### 3.12 Bayesian Optimization
+<a id="8312-bayesian-optimization"></a>
+
+### 8.3.12 Bayesian Optimization
 
 ```python
 from sklearn.model_selection import cross_val_score
@@ -2829,9 +3193,11 @@ result = minimize(objective, x0=[100, 10], bounds=[(50, 200), (5, 20)], method='
 
 <a id="key-concepts-to-remember"></a>
 
-## 🎯 KEY CONCEPTS TO REMEMBER
+## 8.4 🎯 KEY CONCEPTS TO REMEMBER
 
-### Sklearn API Pattern
+<a id="841-sklearn-api-pattern"></a>
+
+### 8.4.1 Sklearn API Pattern
 All estimators follow the same pattern:
 ```python
 model = Model(parameters)      # Initialize
@@ -2839,18 +3205,24 @@ model.fit(X_train, y_train)    # Train
 predictions = model.predict(X_test)  # Predict
 ```
 
-### Transformers vs Estimators
+<a id="842-transformers-vs-estimators"></a>
+
+### 8.4.2 Transformers vs Estimators
 - **Transformers**: Transform data (`.fit_transform()`, `.transform()`)
 - **Estimators**: Make predictions (`.fit()`, `.predict()`)
 - **Both**: Can be chained in pipelines
 
-### Cross-Validation Best Practices
+<a id="843-cross-validation-best-practices"></a>
+
+### 8.4.3 Cross-Validation Best Practices
 - Always use CV for model evaluation
 - Use `stratified` splits for classification
 - Use `TimeSeriesSplit` for time-series data
 - Never use test data during CV
 
-### Pipeline Benefits
+<a id="844-pipeline-benefits"></a>
+
+### 8.4.4 Pipeline Benefits
 - Prevents data leakage
 - Simplifies code
 - Easy to deploy
@@ -2860,9 +3232,11 @@ predictions = model.predict(X_test)  # Predict
 
 <a id="quick-reference"></a>
 
-## 📝 QUICK REFERENCE
+## 8.5 📝 QUICK REFERENCE
 
-### Model Selection Guide
+<a id="851-model-selection-guide"></a>
+
+### 8.5.1 Model Selection Guide
 
 **Classification:**
 - Small dataset: Logistic Regression, SVM
@@ -2880,7 +3254,9 @@ predictions = model.predict(X_test)  # Predict
 - Unknown clusters: DBSCAN, Hierarchical
 - High dimensional: Spectral Clustering
 
-### Common Hyperparameters
+<a id="852-common-hyperparameters"></a>
+
+### 8.5.2 Common Hyperparameters
 
 **Random Forest:**
 - `n_estimators`: 100-500
@@ -2897,7 +3273,9 @@ predictions = model.predict(X_test)  # Predict
 - `gamma`: 'scale' or 0.001-1
 - `kernel`: 'rbf', 'linear', 'poly'
 
-### Metrics Cheat Sheet
+<a id="853-metrics-cheat-sheet"></a>
+
+### 8.5.3 Metrics Cheat Sheet
 
 **Classification:**
 - Balanced classes: Accuracy
@@ -2913,7 +3291,7 @@ predictions = model.predict(X_test)  # Predict
 
 <a id="best-practices"></a>
 
-## 🚀 BEST PRACTICES
+## 8.6 🚀 BEST PRACTICES
 
 1. **Always split data before any preprocessing**
 2. **Use pipelines to prevent data leakage**
@@ -2928,7 +3306,7 @@ predictions = model.predict(X_test)  # Predict
 
 <a id="practice-workflow"></a>
 
-## 🎓 PRACTICE WORKFLOW
+## 8.7 🎓 PRACTICE WORKFLOW
 
 ```python
 # 1. Load and explore data

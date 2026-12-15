@@ -1,15 +1,38 @@
 # Web_overview
 
+## Index
+
+  - [0.1 Hardware → OS → Node.js runtime → Express.js](#hardware-os-node-js-runtime-express-js)
+  - [0.2 Hardware → OS → Python + WSGI server → Django](#02-hardware-os-python-wsgi-server-django)
+  - [0.3 Hardware → OS → JVM + Tomcat → Spring Boot](#03-hardware-os-jvm-tomcat-spring-boot)
+- [1. 🔄 Synchronous vs Asynchronous Nature](#1-synchronous-vs-asynchronous-nature)
+  - [1.1 ✅ The Reality](#11-the-reality)
+  - [1.2 🧠 Important Distinction](#12-important-distinction)
+  - [1.3 🎯 Detailed Breakdown](#13-detailed-breakdown)
+  - [1.4 💡 Web Framework Behavior](#14-web-framework-behavior)
+  - [1.5 🔑 Key Takeaway](#15-key-takeaway)
+
+---
+
+
 <a id="hardware-os-node-js-runtime-express-js"></a>
 
-### Hardware → OS → Node.js runtime → Express.js
-### Hardware → OS → Python + WSGI server → Django
-### Hardware → OS → JVM + Tomcat → Spring Boot
+## 0.1 Hardware → OS → Node.js runtime → Express.js
+<a id="02-hardware-os-python-wsgi-server-django"></a>
+
+## 0.2 Hardware → OS → Python + WSGI server → Django
+<a id="03-hardware-os-jvm-tomcat-spring-boot"></a>
+
+## 0.3 Hardware → OS → JVM + Tomcat → Spring Boot
 
 
-## 🔄 **Synchronous vs Asynchronous Nature**
+<a id="1-synchronous-vs-asynchronous-nature"></a>
 
-### ✅ **The Reality:**
+# 1. 🔄 **Synchronous vs Asynchronous Nature**
+
+<a id="11-the-reality"></a>
+
+## 1.1 ✅ **The Reality:**
 
 | Language | **Nature** | **Key Point** |
 |----------|------------|---------------|
@@ -19,7 +42,9 @@
 
 ---
 
-### 🧠 **Important Distinction:**
+<a id="12-important-distinction"></a>
+
+## 1.2 🧠 **Important Distinction:**
 
 **Languages themselves aren't inherently sync/async** - it's about:
 1. **Default behavior** 
@@ -28,7 +53,9 @@
 
 ---
 
-### 🎯 **Detailed Breakdown:**
+<a id="13-detailed-breakdown"></a>
+
+## 1.3 🎯 **Detailed Breakdown:**
 
 **JavaScript (Node.js)**:
 - **Naturally asynchronous** - everything is non-blocking by default
@@ -47,7 +74,9 @@
 
 ---
 
-### 💡 **Web Framework Behavior:**
+<a id="14-web-framework-behavior"></a>
+
+## 1.4 💡 **Web Framework Behavior:**
 
 | Framework | Default Behavior | Async Support |
 |-----------|------------------|---------------|
@@ -58,7 +87,9 @@
 
 ---
 
-### 🔑 **Key Takeaway:**
+<a id="15-key-takeaway"></a>
+
+## 1.5 🔑 **Key Takeaway:**
 
 - **JavaScript** = Async by nature
 - **Java & Python** = Sync by default, async when needed

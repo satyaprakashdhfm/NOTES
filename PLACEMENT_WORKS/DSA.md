@@ -2,18 +2,29 @@
 
 ## Index
 
-1. [Oracle financial services](#oracle-financial-services)
-2. [Problem: Minimum Total Weight](#problem-minimum-total-weight)
+- [1. Oracle financial services](#oracle-financial-services)
+- [2. Problem: Minimum Total Weight](#problem-minimum-total-weight)
+    - [2.0.1 Function Description](#201-function-description)
+    - [2.0.2 Returns](#202-returns)
+    - [2.0.3 Constraints](#203-constraints)
+    - [2.0.4 Input Format For Custom Testing](#204-input-format-for-custom-testing)
+  - [2.1 Examples](#21-examples)
+    - [2.1.1 Example 1](#211-example-1)
+    - [2.1.2 Example 2](#212-example-2)
+    - [2.1.3 Example 3](#213-example-3)
+
+---
 
 <a id="oracle-financial-services"></a>
 
-## Oracle financial services:
+# 1. Oracle financial services:
 one coding question only
+
 ---
 
 <a id="problem-minimum-total-weight"></a>
 
-# Problem: **Minimum Total Weight**
+# 2. Problem: **Minimum Total Weight**
 
 You have $n$ chocolates with weights given by an array `weights[n]`, where `weights[i]` is the weight of the $i$-th chocolate. Each day, you can pick a chocolate, eat half of it (calculated as $\text{floor(weights[i] / 2)}$), and return the remaining half.
 
@@ -21,7 +32,9 @@ Determine the **minimum possible total weight** of the chocolates after $d$ days
 
 ---
 
-### Function Description
+<a id="201-function-description"></a>
+
+### 2.0.1 Function Description
 
 Complete the function **`findMinWeight`** in the editor below.
 
@@ -32,13 +45,17 @@ Complete the function **`findMinWeight`** in the editor below.
 
 ---
 
-### Returns
+<a id="202-returns"></a>
+
+### 2.0.2 Returns
 
 - **`int`**: the minimum total weight of chocolates after $d$ days.
 
 ---
 
-### Constraints
+<a id="203-constraints"></a>
+
+### 2.0.3 Constraints
 
 1. $1 \leq n \leq 10^5$
 2. $1 \leq \text{weights}[i] \leq 10^4$ (where $0 \leq i < n$)
@@ -46,7 +63,9 @@ Complete the function **`findMinWeight`** in the editor below.
 
 ---
 
-### Input Format For Custom Testing
+<a id="204-input-format-for-custom-testing"></a>
+
+### 2.0.4 Input Format For Custom Testing
 
 - The first line contains an integer $n$, denoting the number of elements in `weights`.
 - Each of the $n$ subsequent lines (where $0 \leq i < n$) contains an integer describing `weights[i]`.
@@ -54,11 +73,15 @@ Complete the function **`findMinWeight`** in the editor below.
 
 ---
 
-## Examples
+<a id="21-examples"></a>
+
+## 2.1 Examples
 
 ---
 
-### **Example 1**
+<a id="211-example-1"></a>
+
+### 2.1.1 **Example 1**
 
 **Input**
 ```
@@ -85,7 +108,9 @@ The total weight of chocolates after 4 days is $8 + 10 + 13 = 31$.
 
 ---
 
-### **Example 2**
+<a id="212-example-2"></a>
+
+### 2.1.2 **Example 2**
 
 **Input**
 ```
@@ -105,7 +130,9 @@ Weights are reduced systematically as you eat the heaviest chocolate first. Afte
 
 ---
 
-### **Example 3**
+<a id="213-example-3"></a>
+
+### 2.1.3 **Example 3**
 
 **Input**
 ```
