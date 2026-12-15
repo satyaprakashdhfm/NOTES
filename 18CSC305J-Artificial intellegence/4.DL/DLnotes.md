@@ -2,7 +2,7 @@
 
 # Classic ML: you build the features and the model learns the weights.
 # Deep learning: the model learns the features and the weights together, from raw input.
-
+# with limited data deep learning won't work and classic ML is fine, and for simple tabular data classic ML is still the better choice.
 ## Index
 
 - [1. Foundations](#1-foundations)
