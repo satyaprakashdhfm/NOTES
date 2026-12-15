@@ -1,5 +1,8 @@
 # DLnotes
 
+# Classic ML: you build the features and the model learns the weights.
+# Deep learning: the model learns the features and the weights together, from raw input.
+
 ## Index
 
 - [1. Foundations](#1-foundations)
