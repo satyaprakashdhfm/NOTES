@@ -1,4 +1,5 @@
 # cnn_eda
+# A plain network (ANN) throws away the one thing that makes an image an image, which is which pixels are next to which, and it needs far too many weights: a 224 × 224 colour image is 150,528 numbers, so connecting it to just 1,000 neurons needs about 150 million weights in the first layer. A CNN is built to keep that grid structure and reuses small filters across the whole image, so it needs far fewer weights than an ANN and finds a pattern wherever it appears.
 
 ## Index
 
