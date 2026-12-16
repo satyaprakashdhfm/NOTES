@@ -32,6 +32,12 @@
   - [5.3 GPT Model Evolution Overview](#gpt-model-evolution-overview)
   - [5.4 DeepSeek R1 Overview](#deepseek-r1-overview)
   - [5.5 now](#now)
+- [6. LLM Training: Pretraining, Fine-tuning and Distillation](#6-llm-training)
+  - [6.1 Pretraining](#llm-pretraining)
+  - [6.2 Post-training (Fine-tuning)](#llm-post-training-fine-tuning)
+  - [6.3 Knowledge Distillation](#knowledge-distillation)
+  - [6.4 Tokens, Not Characters: Why LLMs Should Use Tools](#llm-tokens-not-characters)
+  - [6.5 Related Model Notes](#llm-related-model-notes)
 
 ---
 
@@ -2313,3 +2319,133 @@ $$
 
 ### 5.5.3 Summary
 This equation captures the essence of RAG as a synthesis of knowledge graphs and ontologies, facilitated by a robust graph database like Neo4j. This combination allows RAG to retrieve structured, relevant information that enhances the generative capabilities of NLP models.
+
+---
+
+<a id="6-llm-training"></a>
+
+# 6. LLM Training: Pretraining, Fine-tuning and Distillation
+
+<a id="llm-pretraining"></a>
+
+## 6.1 Pretraining:
+**Definition:** Training a model on a large amount of text data to learn general language patterns (like grammar and word relationships) without focusing on a specific task.
+
+**Usage in NLP:** 
+- Helps the model understand language structure (syntax, semantics).
+- Example: A model like BERT is pretrained on vast text sources like books and articles.
+---
+
+<a id="llm-post-training-fine-tuning"></a>
+
+## 6.2 Post-training (Fine-tuning):
+**Definition:** After pretraining, the model is further trained on a smaller, task-specific dataset to adapt it to a specific NLP task (like sentiment analysis or translation).
+
+**Usage in NLP:** 
+- Tailors the pretrained model to perform well on a particular task.
+- Example: Fine-tuning BERT for sentiment analysis by training it on a dataset with labeled positive/negative reviews.
+
+
+| **Aspect**                | **Base Model**                                               | **Instruction-Tuned Model**                                        |
+|---------------------------|--------------------------------------------------------------|--------------------------------------------------------------------|
+| **Definition**             | A language model pre-trained on a broad range of general data without specific task optimization. | A language model fine-tuned with specific instructions to improve its performance on certain tasks. |
+| **Training Method**        | Trained using unsupervised learning on diverse, general text data. | Further trained with labeled datasets containing task-specific instructions and responses. |
+| **Output Type**            | Can be random, general, or diverse but lacks focus.         | More structured, coherent, and aligned with human expectations for specific tasks. |
+| **Performance**            | Can generate text for a wide range of tasks but may be imprecise or inconsistent. | Provides more reliable, precise, and controlled outputs, particularly in tasks like Q&A and chat. |
+| **Use Cases**              | Text generation, summarization, translation, general queries. | Chatbots, question answering, structured outputs like code generation, summarization, and customer support. |
+| **Flexibility**            | Highly flexible but may struggle with task-specific precision. | Less flexible but excels at task-specific applications. |
+| **Real-Life Example**      | OpenAI GPT-2 (without specific instruction tuning).         | OpenAI GPT-3.5 or GPT-4 (fine-tuned for conversational tasks or specific use cases). |
+
+
+Base model to post-trained on chatting is good model...they are post trained on data of chat like
+https://atlas.nomic.ai/data/stingning/ultrachat
+
+<a id="llm-lora"></a>
+
+### 6.2.1 LoRA (Low-Rank Adaptation)
+
+LoRA (Low-Rank Adaptation) is a technique for efficiently fine-tuning large language models (LLMs) for specific tasks by adding low-rank matrices to the frozen, pre-trained model, thereby adapting it without retraining all parameters[1]. This approach significantly reduces the number of trainable parameters, leading to reduced memory footprint, faster training, and the feasibility of using less powerful hardware[2][3]. LoRA decomposes weight update matrices into smaller matrices, reducing computational overhead and allowing a base model to be shared across multiple tasks with small LoRA modules[3][4]. The technique's linear design introduces no inference latency and can be applied across various types of neural networks, though it is predominantly showcased within NLP[2][3]. LoRA is versatile and supported for use in various applications and can be combined with other training techniques[6]. It offers a balance between adaptation and computational efficiency, making it a practical approach for adapting large pre-trained models[3][4][5].
+
+---
+
+<a id="knowledge-distillation"></a>
+
+## 6.3 Knowledge Distillation
+
+<a id="kd-definition"></a>
+
+### 6.3.1 Definition
+Knowledge Distillation (KD) is a model compression technique where a smaller **student** model learns to replicate the behavior of a larger **teacher** model. The goal is to reduce computational cost while maintaining high performance.
+
+<a id="kd-process-overview"></a>
+
+### 6.3.2 Process Overview
+1. **Train the Teacher Model**: A large, well-performing neural network is trained on the dataset.  
+2. **Generate Soft Labels**: The teacher produces probability distributions instead of hard labels.  
+3. **Train the Student Model**: The student learns using both:  
+   - True labels (cross-entropy loss).  
+   - Soft labels (KL-divergence loss).  
+
+<a id="kd-loss-function"></a>
+
+### 6.3.3 Loss Function
+$$
+L = (1-\alpha) H(y, S) + \alpha D_{KL}(T, S)
+$$
+where:  
+- `H(y, S)`: Cross-entropy loss with true labels.  
+- `D_{KL}(T, S)`: KL divergence loss between teacher (`T`) and student (`S`).  
+- `α`: Balance factor between hard and soft label learning.  
+
+<a id="kd-advantages"></a>
+
+### 6.3.4 Advantages
+| Feature        | Benefit                                    |
+|---------------|-------------------------------------------|
+| **Compression** | Reduces model size significantly       |
+| **Efficiency** | Faster inference on edge devices       |
+| **Performance** | Retains most of the teacher's accuracy |
+
+<a id="kd-use-cases"></a>
+
+### 6.3.5 Use Cases
+1. **Natural Language Processing (NLP)**
+   - BERT → TinyBERT  
+   - GPT-3 → DistilGPT  
+
+2. **Computer Vision**
+   - ResNet-152 → MobileNet  
+   - EfficientNet → EfficientNet-Lite  
+
+3. **Speech Recognition**
+   - Large ASR models → Small ASR models  
+
+<a id="kd-summary"></a>
+
+### 6.3.6 Summary
+- Knowledge Distillation allows a smaller model to learn from a larger one.  
+- It helps in model compression without significant accuracy loss.  
+- Commonly used in NLP, computer vision, and speech recognition.  
+
+---
+
+<a id="llm-tokens-not-characters"></a>
+
+## 6.4 Tokens, Not Characters: Why LLMs Should Use Tools
+
+never trust model but ask it to use tool like coding or web search because model can't see character of strings but they can see only tokens... thats y strabarry has two r's in previous it is sayin..now it is trained with way of answering by openai employees......
+
+<img src="../../assets/llm_nevertrust.png" alt="Sample Image" width="400"/>
+
+why the fuck??? can we change architecture
+
+LLM visualisation: https://bbycroft.net/llm
+
+---
+
+<a id="llm-related-model-notes"></a>
+
+## 6.5 Related Model Notes
+
+DeepSeek-V3 Technical Report - reasoning model
+(DeepSeek-V3 is the base mixture-of-experts chat model; DeepSeek-R1, covered in 5.4, is the reasoning model built on top of it.)
